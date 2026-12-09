@@ -69,6 +69,36 @@ export type ServiceCategory = {
   metaDescription: string;
   /** Generic, non-client-specific photography for the service's card/hero image. */
   image: StaticImageData;
+
+  // ---- Optional per-service overrides ----
+  // Every field below is optional and falls back to the shared/platform-level default in
+  // app/services/[slug]/page.tsx and components/services/ServiceCTA.tsx, so a service that
+  // doesn't set them renders exactly as before. Used where client-supplied page copy gives
+  // a service its own version of a section.
+  /** Page H1, when it should differ from `title` (which also drives nav and card labels). */
+  heading?: string;
+  /** Supporting paragraph shown under the `problem` heading. */
+  problemDetail?: string;
+  /** Label above the use-case list (default "Common use cases"). */
+  useCasesLabel?: string;
+  /** Heading above the tool cards (default "Capabilities"). */
+  toolsHeading?: string;
+  /** Intro line under the tool cards' heading. */
+  toolsIntro?: string;
+  /** Short note shown below the tool cards. */
+  toolsNote?: { heading: string; text: string };
+  /** Service-specific flow for "How it fits together" (default: the platform architecture). */
+  flow?: string[];
+  /** Description under "How it fits together" when `flow` is set. */
+  flowDescription?: string;
+  /** Label above the implementation steps (default "Implementation approach"). */
+  implementationLabel?: string;
+  /** Service-specific implementation steps (default: the platform profile's steps). */
+  implementation?: { step: string; detail: string }[];
+  /** Contextual CTA overrides (defaults: platform profile heading/label, generic text). */
+  ctaHeading?: string;
+  ctaText?: string;
+  ctaLabel?: string;
 };
 
 export const platforms: Platform[] = [
@@ -165,10 +195,9 @@ export const platformProfiles: Record<PlatformSlug, PlatformProfile> = {
 
 export const serviceCategories: ServiceCategory[] = [
   // ---- Zoho ----
-  // Zoho intro/tools content preserved verbatim from before Workstream 4 — per
-  // ai-optimization/reports/SERVICE-CONTENT-RESEARCH.md, this was already the strongest,
-  // most specific content on the site and was not rewritten. Only problem/useCases/
-  // integrations were added.
+  // Sales, IT & Support, Zoho Finance and Human Resources use the client-supplied page copy
+  // (the "ZOHO SALES" content document), including the optional per-service overrides.
+  // Zoho Bundled Suite has its own dedicated route and design.
   {
     slug: "zoho-bundled-suite",
     image: ZohoBundledSuiteImage,
@@ -227,41 +256,58 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Sales",
     short: "Pipeline automation, lead capture and reporting built around your process.",
     intro:
-      "Accelerate revenue growth and streamline your sales process with powerful Zoho sales applications. From lead capture to deal closure and customer engagement, these tools help businesses automate workflows, improve conversions, and deliver exceptional customer experiences.",
-    problem:
-      "Leads get lost between first contact and a closed deal when there's no shared pipeline, so follow-ups depend on memory rather than a system.",
+      "We set up Zoho CRM, SalesIQ, Bigin and Bookings so your sales team spends less time on admin and more time talking to buyers. Enquiries from your website and chat go straight into the CRM, follow-ups go out on time, and every deal sits in one pipeline your managers can rely on.",
+    problem: "Most sales teams don't lose deals because of price or product.",
+    problemDetail:
+      "They lose them between the first call and the close, when follow-ups depend on someone's inbox or memory. Sales operations automation fixes that gap by letting the system handle lead assignment, reminders, stage updates and reporting.",
     useCases: [
-      "A sales team without a shared CRM today",
-      "A business that wants automated lead capture from its website",
-      "A team that needs live pipeline reporting for management",
+      "A team working from spreadsheets or personal inboxes, with no shared CRM",
+      "A business that wants website forms and chat enquiries to create leads automatically",
+      "Management that needs a live view of the pipeline without chasing reps for updates",
     ],
-    integrations: ["Zoho Finance (quote-to-invoice)", "Website & landing pages", "WhatsApp / live chat", "Email"],
+    integrations: ["Zoho Finance (quote to invoice)", "Website and landing pages", "WhatsApp and live chat", "Email"],
     icon: "users",
     metaTitle: "Zoho Sales Tools | Capture Leads & Close Deals Faster",
     metaDescription:
       "VectorWave sets up Zoho CRM, SalesIQ, Bigin, and Bookings to help your team capture more leads, automate follow-ups, and grow revenue faster.",
+    toolsHeading: "The Zoho apps we set up",
+    toolsIntro:
+      "Zoho's sales management software is spread across a few apps. Here's what each one does and when we recommend it.",
     tools: [
       {
         name: "Zoho CRM",
-        desc: "Manage leads, contacts, and sales pipelines with automation, analytics, and AI insights that help teams close deals faster.",
+        desc: "The centre of most setups. We build your Zoho CRM sales pipeline around the stages your team actually uses. Then we add Zoho CRM sales automation: assignment rules, lead scoring, email sequences and task reminders, so routine steps run on their own. Dashboards show where deals slow down and which reps need support.",
       },
       {
         name: "Zoho Bigin",
-        desc: "A straightforward CRM built for small businesses. Track deals, manage pipelines, and stay on top of customer interactions without the complexity.",
+        desc: "A simpler CRM for small teams that need deal tracking and pipelines without the depth of Zoho CRM. It's a sensible first step if you're moving off spreadsheets, and you can upgrade to Zoho CRM later without starting over.",
       },
       {
         name: "Zoho SalesIQ",
-        desc: "Chat with website visitors in real time, track their behaviour, and turn prospects into qualified leads using automation and live chat tools.",
+        desc: "Live chat and visitor tracking for your website. Once we connect Zoho CRM and SalesIQ, every chat creates or updates a lead record. Reps can also see which pages a prospect visited before they pick up the phone.",
       },
       {
         name: "Zoho Bookings",
-        desc: "Let customers book appointments online, sync with the calendar automatically, and send instant confirmations, no back and forth needed.",
+        desc: "Prospects book meetings online from your team's real availability. Calendars sync automatically, and confirmations and reminders go out without anyone sending them by hand.",
       },
       {
-        name: "Zoho Canvas",
-        desc: "Redesign the CRM interface to match the way the team actually works, more intuitive, more visual, easier to use every day.",
+        name: "Canvas for Zoho CRM",
+        desc: "Canvas lets us redesign CRM record pages so reps see the information they need first. It helps when the default layout is getting in the way of the team using the CRM at all.",
       },
     ],
+    toolsNote: {
+      heading: "Already on Zoho One?",
+      text: "Zoho One sales apps, including CRM, Bigin, SalesIQ and Bookings, come with your licence. If you're paying for them but only using one or two, we can review your setup and switch on what makes sense for your team.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      { step: "Map", detail: "We walk through how a lead moves today, from first enquiry to signed deal, and note where things slip." },
+      { step: "Configure", detail: "We set up pipelines, fields, automation rules and user permissions in the apps you need." },
+      { step: "Connect", detail: "We link Zoho to your website forms, emails, WhatsApp and Zoho Finance, so quotes and invoices follow the deal." },
+      { step: "Go live and support", detail: "We move your existing data, train the team and stay available even after the launch for changes." },
+    ],
+    ctaText:
+      "Tell us how your sales team works today, and we'll show you where Zoho sales automation can save time.",
   },
   {
     slug: "it-support",
@@ -269,38 +315,58 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "zoho",
     title: "IT & Support",
     short: "Infrastructure, helpdesk and reliable uptime for your team.",
+    heading: "Zoho Desk Implementation and IT Support",
     intro:
-      "Good support keeps customers happy and businesses running. Zoho's tools enable teams to handle tickets faster, resolve issues remotely, and deliver customer experiences people actually appreciate.",
+      "We set up Zoho Desk, Assist, Lens and FSM for teams that handle customer queries, internal IT requests or on-site service work. Every request is logged and assigned, response times are tracked, and many issues get fixed remotely instead of needing a visit.",
     problem:
-      "Support requests spread across email and chat make it hard to track response times or spot recurring issues.",
+      "When requests arrive by email, phone and chat with nothing linking them, tickets slip through and nobody can say how long customers are waiting.",
+    problemDetail:
+      "A Zoho support desk puts every request in one queue, shows who owns it, and makes repeat problems easy to spot.",
     useCases: [
-      "A support team without a shared ticketing system",
-      "A business that needs SLA tracking on response times",
-      "Field teams that need remote-access troubleshooting",
+      "A support team with no shared ticketing system",
+      "A business that has response-time commitments (SLAs) and needs to report on them",
+      "Field technicians who need job details, schedules and expert help on their phones",
     ],
-    integrations: ["Zoho CRM (customer context)", "Email & phone", "Remote-access tools", "Knowledge base / website"],
+    integrations: ["Zoho CRM (customer context)", "Email and phone", "Remote access tools", "Help centre and website"],
     icon: "headset",
     metaTitle: "Zoho IT & Support | Helpdesk & Remote Support Tools",
     metaDescription:
       "VectorWave implements Zoho Desk, Assist, Lens, and FSM to help your support team resolve issues faster and keep customers satisfied.",
+    toolsHeading: "The Zoho apps we set up",
     tools: [
       {
         name: "Zoho Desk",
-        desc: "Manages customer tickets with automated workflows, SLA tracking, and multi-channel support to prevent missed requests and maintain response times.",
+        desc: "Most projects start here. We set up Zoho Desk customer support around the channels your customers already use. Email, phone, chat, social and web forms all feed one ticket queue. Assignment rules, SLA timers, escalations and saved replies take care of routine work.",
       },
       {
         name: "Zoho Assist",
-        desc: "Provides remote system connectivity for instant issue resolution, reducing downtime and accelerating IT team response capabilities.",
+        desc: "Remote access to a customer's or employee's computer, whether or not they're at the desk. Technicians can fix software problems, install updates and move files without a site visit. Sessions can be started straight from a Desk ticket.",
       },
       {
         name: "Zoho Lens",
-        desc: "Delivers augmented reality guidance for real-time problem resolution without requiring on-site visits.",
+        desc: "For problems with physical equipment. The technician sees what the customer sees through their phone camera and adds arrows and notes on the live view to guide them through the fix.",
       },
       {
         name: "Zoho FSM",
-        desc: "Coordinates field service teams through intelligent scheduling, work order management, and mobile access for technicians.",
+        desc: "For teams that send technicians on site. FSM handles work orders, scheduling and dispatch. Technicians use the mobile app to check job details, record what they did and collect the customer's sign-off.",
       },
     ],
+    toolsNote: {
+      heading: "Already on Zoho One?",
+      text: "Desk, Assist and Lens are part of the Zoho One licence, but many teams never get past the default setup. We can configure them properly and provide Zoho One support after launch, so changes don't sit in a general queue.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      { step: "Map", detail: "We look at how requests reach your team today, who handles them and where they stall." },
+      { step: "Configure", detail: "We set up departments, ticket fields, SLA rules, escalations and agent roles in the apps you need." },
+      { step: "Connect", detail: "We link Zoho to your email, phone system, website and Zoho CRM, so every ticket carries the customer's history." },
+      {
+        step: "Go live and support",
+        detail: "We move your existing tickets and contacts, train your agents, and stay available after launch. If you run Zoho CRM too, our Zoho CRM support covers both apps, so a change on one side doesn't break the other.",
+      },
+    ],
+    ctaText:
+      "Tell us how your team handles support requests today, and we'll show you what a Zoho Desk implementation would change.",
   },
   {
     slug: "zoho-finance",
@@ -309,49 +375,72 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Zoho Finance",
     short: "Invoicing, expenses, compliance and reporting, kept in sync.",
     intro:
-      "Zoho's financial tools consolidate accounting, billing, expenses, and inventory management into one unified platform, automating routine tasks and giving real-time visibility into business financial performance.",
+      "Your accounts, invoices, stock and expense claims in one Zoho setup, configured around the way your business already sells, buys and gets paid. We handle the setup, the data migration and the training.",
     problem:
-      "Manual invoicing and expense tracking make it hard to know real-time cash position or stay ahead of compliance deadlines.",
+      "If month end means chasing payments, matching bank statements line by line and asking the warehouse what's actually in stock, this is for you.",
+    useCasesLabel: "Signs it's time",
     useCases: [
-      "A business still invoicing manually or from spreadsheets",
-      "A company that needs GST/VAT-compliant accounting",
-      "A team that wants automated payment reminders and reconciliation",
+      "Invoices are still made in Excel, Word or Tally and emailed one at a time",
+      "GST filing means a week of pulling numbers together before the deadline",
+      "Someone spends hours every month matching bank entries by hand",
+      "Sales says an item is in stock and the warehouse says it isn't",
+      "Expense claims arrive as WhatsApp photos of receipts",
     ],
-    integrations: ["Zoho CRM (quote-to-cash)", "Bank feeds", "Payment gateways", "Zoho Inventory"],
+    integrations: ["Zoho CRM", "Bank feeds", "Payment gateways", "Zoho Inventory", "Zoho Payroll"],
     icon: "calculator",
     metaTitle: "Zoho Finance Solutions | Accounting, Billing & Inventory",
     metaDescription:
       "Zoho Books, Invoice, Inventory, and more all connected in one system. VectorWave sets it up so you always know exactly where your business stands financially.",
+    toolsHeading: "What we set up",
     tools: [
       {
         name: "Zoho Books",
-        desc: "Accounting, GST/VAT compliance, invoicing, and bank reconciliation are all handled from one cloud-based platform.",
-      },
-      {
-        name: "Zoho Invoice",
-        desc: "Create professional invoices, automate payment reminders, and enable online payments to improve cash flow management.",
-      },
-      {
-        name: "Zoho Expense",
-        desc: "Employee expenses are tracked, approvals are automated, and spending stays under control with real-time reporting and policy rules.",
-      },
-      {
-        name: "Zoho Inventory",
-        desc: "Maintain accurate stock levels, purchase orders, and order fulfilment with up-to-date inventory data.",
-      },
-      {
-        name: "Zoho Checkout",
-        desc: "Collect one-time and recurring payments through secure, branded payment pages.",
+        desc: "The core of your accounting. GST compliant invoices, e-invoicing and e-way bills, bank feeds that suggest matches for you, and a separate login for your CA so you stop emailing files back and forth.",
       },
       {
         name: "Zoho Billing",
-        desc: "Subscription billing, recurring invoices, and revenue tracking are automated so managing the customer billing cycle becomes effortless.",
+        desc: "For anything you charge on repeat: retainers, AMCs, rentals, software plans. Recurring invoices, upgrades, renewals and failed payment retries run on their own. You also get hosted payment pages for one-time or recurring collections.",
       },
       {
-        name: "Zoho Subscriptions",
-        desc: "Manage subscription plans, handle upgrades and renewals, and automate billing with flexible pricing options.",
+        name: "Zoho Inventory",
+        desc: "Stock across warehouses, purchase orders, batch and serial number tracking, and reorder levels. Sales orders check live stock, so you don't sell what you don't have.",
+      },
+      {
+        name: "Zoho Expense",
+        desc: "Employees photograph the receipt, the app reads it, and the claim goes to the right approver. Policy limits are checked before anything reaches finance.",
+      },
+      {
+        name: "Zoho Invoice",
+        desc: "If all you need is to bill clients and get paid, Zoho Invoice is free and does the job well. We'll tell you if that's the case.",
       },
     ],
+    flow: [
+      "Quote in Zoho CRM",
+      "Sales order",
+      "Invoice in Books",
+      "Customer pays online",
+      "Bank feed reconciles it",
+      "Stock updates in Inventory",
+    ],
+    flowDescription:
+      "A closed deal becomes an invoice without anyone retyping it, and the payment lands in your books the day it clears.",
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Understand",
+        detail: "We sit with your accounts team and walk through how invoicing, purchasing, collections and month end close work today, workarounds included.",
+      },
+      { step: "Set up", detail: "Chart of accounts, tax rules, invoice templates, approval rules and user roles, configured for your business." },
+      { step: "Connect", detail: "Bank feeds, payment gateways, Zoho CRM and any tools you're keeping." },
+      {
+        step: "Migrate and go live",
+        detail: "Opening balances, customers, vendors, items and open invoices moved over from Tally, Excel or your current system. Your team trains on their own data, and we stay on after launch.",
+      },
+    ],
+    ctaHeading: "Not sure where to start?",
+    ctaText:
+      "Tell us how you invoice, collect and reconcile today. We'll show you what to keep, what to move into Zoho, and what it would take.",
+    ctaLabel: "Book a free Call",
   },
   {
     slug: "human-resources",
@@ -360,33 +449,62 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Human Resources",
     short: "Recruitment, onboarding, attendance and payroll workflows.",
     intro:
-      "Managing people is one of the most important parts of running a business. Zoho's HR tools bring recruitment, onboarding, attendance, payroll, and performance management into one connected system.",
+      "Hiring, onboarding, attendance, leave and payroll in one Zoho system, set up around your policies instead of Zoho's defaults. Your HR team stops reconciling spreadsheets, and employees stop messaging HR to ask how much leave they have left.",
     problem:
-      "Recruitment, attendance and payroll tracked in spreadsheets create errors and slow down every people process.",
+      "Payroll shouldn't depend on someone copying attendance from one sheet into another every month.",
+    useCasesLabel: "Signs it's time",
     useCases: [
-      "A growing team outgrowing spreadsheet-based HR",
-      "A business that needs compliant, automated payroll",
-      "A company that wants a self-service portal for leave and attendance",
+      "Attendance comes from a biometric machine, but someone still exports it to Excel to run payroll",
+      "Leave balances live in a sheet only HR can open",
+      "Candidates sit in an inbox and nobody's sure who interviewed whom",
+      "PF, ESI, TDS and professional tax are worked out by hand or by an agency you have to chase",
+      "New joiners fill in the same details on three different forms",
     ],
-    integrations: ["Zoho Finance (payroll postings)", "Biometric / attendance devices", "Email", "Job boards"],
+    integrations: ["Zoho Books", "Biometric and attendance devices", "Email", "Job boards"],
     icon: "user-cog",
     metaTitle: "Zoho HR Solutions | People, Recruit & Payroll",
     metaDescription:
       "Manage your team from hire to retire. VectorWave implements Zoho People, Recruit, and Payroll to simplify HR - accurately, automatically, and compliantly.",
+    toolsHeading: "What we set up",
     tools: [
       {
         name: "Zoho People",
-        desc: "A complete HR platform that manages the full employee journey, from the day someone joins to the day they leave, with automated workflows and real-time reporting built in.",
+        desc: "Employee records, onboarding checklists, attendance, shifts, leave and appraisals. Employees apply for leave, check balances and download letters themselves from the web portal or the app.",
       },
       {
         name: "Zoho Recruit",
-        desc: "A recruitment management system that simplifies hiring for businesses and staffing agencies, from posting jobs to scheduling interviews and making offers.",
+        desc: "Post jobs to your career page and job boards, track every candidate in one pipeline, schedule interviews and send offers. Works for in house hiring and for staffing agencies. Once an offer is accepted, the candidate moves into Zoho People without anyone re-entering their details.",
       },
       {
         name: "Zoho Payroll",
-        desc: "A reliable payroll solution that automates salary processing, tax calculations, and statutory compliance so every team member gets paid accurately and on time, every time.",
+        desc: "Salary runs that pull attendance and leave straight from Zoho People. PF, ESI, professional tax, LWF and TDS are calculated for you, payslips are generated automatically and salary entries post directly to Zoho Books.",
       },
     ],
+    flow: [
+      "Job posted in Recruit",
+      "Offer accepted",
+      "Onboarding in People",
+      "Attendance and leave tracked",
+      "Payroll processed",
+      "Payslips sent and entries posted to Books",
+    ],
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Understand",
+        detail: "We go through your leave policy, shift patterns, salary structures and approval chains, including the exceptions nobody wrote down.",
+      },
+      { step: "Set up", detail: "Policies, salary components, workflows and access roles built in Zoho to match how you actually work." },
+      { step: "Connect", detail: "Biometric devices, email, job boards and Zoho Books." },
+      {
+        step: "Migrate and go live",
+        detail: "Employee records, leave balances and year to date payroll moved in. We run your first payroll cycle alongside your old method so you can check every number before switching over.",
+      },
+    ],
+    ctaHeading: "Not sure where to start?",
+    ctaText:
+      "Tell us how you hire, track attendance and run payroll today. We'll show you where Zoho fits and what the setup would involve.",
+    ctaLabel: "Book a free Call",
   },
 
   // ---- Odoo ----

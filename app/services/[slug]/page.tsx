@@ -82,7 +82,7 @@ export default async function ServiceDetailPage(props: {
               </span>
             )}
             <h1 className="mx-auto text-[26px] font-bold leading-tight text-ink sm:text-3xl">
-              {service.title}
+              {service.heading ?? service.title}
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-sm text-ink-muted sm:text-base">
               {service.intro}
@@ -96,10 +96,13 @@ export default async function ServiceDetailPage(props: {
             <Reveal>
               <span className="section-eyebrow section-eyebrow--light">Where this fits</span>
               <h2 className="section-heading mt-4 text-ink">{service.problem}</h2>
+              {service.problemDetail && (
+                <p className="mt-3 text-sm leading-relaxed text-ink-muted">{service.problemDetail}</p>
+              )}
             </Reveal>
             <Reveal delay={80}>
               <div className="mb-2.5 text-[10.5px] font-bold uppercase tracking-wide text-primary">
-                Common use cases
+                {service.useCasesLabel ?? "Common use cases"}
               </div>
               <ul className="flex flex-col gap-2.5">
                 {service.useCases.map((useCase) => (
@@ -117,7 +120,11 @@ export default async function ServiceDetailPage(props: {
         <section className="bg-surface-alt px-4 py-14 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-5xl">
             <Reveal className="mb-8">
-              <SectionHeading heading="Capabilities" align="center" />
+              <SectionHeading
+                heading={service.toolsHeading ?? "Capabilities"}
+                description={service.toolsIntro}
+                align="center"
+              />
             </Reveal>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {service.tools.map((tool, i) => (
@@ -129,6 +136,12 @@ export default async function ServiceDetailPage(props: {
                 </Reveal>
               ))}
             </div>
+            {service.toolsNote && (
+              <Reveal className="mx-auto mt-8 max-w-2xl text-center">
+                <div className="text-sm font-bold text-ink">{service.toolsNote.heading}</div>
+                <p className="mt-1 text-sm leading-relaxed text-ink-muted">{service.toolsNote.text}</p>
+              </Reveal>
+            )}
           </div>
         </section>
 
@@ -138,11 +151,15 @@ export default async function ServiceDetailPage(props: {
             <Reveal className="mb-8">
               <SectionHeading
                 heading="How it fits together"
-                description={`${platform?.name ?? "This platform"}'s real architecture — the platform is one stage in the work, not the whole of it.`}
+                description={
+                  service.flow
+                    ? service.flowDescription
+                    : `${platform?.name ?? "This platform"}'s real architecture — the platform is one stage in the work, not the whole of it.`
+                }
                 align="center"
               />
             </Reveal>
-            <PlatformArchitectureFlow stages={profile.architecture} />
+            <PlatformArchitectureFlow stages={service.flow ?? profile.architecture} />
           </div>
         </section>
 
@@ -150,9 +167,11 @@ export default async function ServiceDetailPage(props: {
         <section className="bg-surface-alt px-4 py-14 sm:px-6 lg:px-10">
           <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2">
             <Reveal>
-              <span className="section-eyebrow section-eyebrow--light">Implementation approach</span>
+              <span className="section-eyebrow section-eyebrow--light">
+                {service.implementationLabel ?? "Implementation approach"}
+              </span>
               <div className="mt-5 flex flex-col gap-4">
-                {profile.implementation.map((step, i) => (
+                {(service.implementation ?? profile.implementation).map((step, i) => (
                   <div key={step.step} className="flex gap-3">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink-inverse text-[11px] font-bold text-on-inverse">
                       {i + 1}
@@ -203,7 +222,13 @@ export default async function ServiceDetailPage(props: {
         </section>
 
         {/* 7. Contextual CTA */}
-        <ServiceCTA platform={service.platform} serviceTitle={service.title} />
+        <ServiceCTA
+          platform={service.platform}
+          serviceTitle={service.title}
+          heading={service.ctaHeading}
+          text={service.ctaText}
+          label={service.ctaLabel}
+        />
       </main>
     </>
   );

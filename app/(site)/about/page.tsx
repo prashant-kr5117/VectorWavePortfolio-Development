@@ -36,12 +36,12 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const whatWeDo = [
-  { icon: Boxes, label: "Zoho Services" },
-  { icon: Code2, label: "Website Development" },
-  { icon: Headset, label: "IT Solutions" },
-  { icon: Calculator, label: "Finance Services" },
-  { icon: Users, label: "Human Resources" },
-  { icon: GraduationCap, label: "Tech Support & Trainings" },
+  { icon: Boxes, label: "Zoho Implementation and Customization" },
+  { icon: Code2, label: "Custom Website and Web App Development" },
+  { icon: Headset, label: "End-to-End IT Solutions" },
+  { icon: Calculator, label: "Accounting and Finance Systems" },
+  { icon: Users, label: "HR and Payroll Setup" },
+  { icon: GraduationCap, label: "Ongoing Tech Support and Team Training" },
 ];
 
 const leadership: {
@@ -52,69 +52,69 @@ const leadership: {
   {
     icon: Briefcase,
     role: "Chief Executive Officer",
-    desc: "A strategic ERP transformation leader with extensive experience in enterprise systems and digital change. Leads VectorWave with a clear focus on structured growth, operational clarity, and financial governance.",
+    desc: "Brings years of enterprise systems and digital transformation experience to VectorWave. Focuses on helping clients achieve structured growth, clear operations, and strong financial governance.",
   },
   {
     icon: Cpu,
     role: "Head of ERP Development",
-    desc: "An enterprise systems architect who leads our technical team, specialising in Zoho architecture, system integrations, automation, and scalable ERP design.",
+    desc: "Leads our technical engineering team with deep expertise in Zoho architecture, third-party integrations, custom automation, and scalable system design.",
   },
   {
     icon: Calculator,
     role: "Finance Advisory Lead",
-    desc: "Makes sure your chart of accounts is structured correctly, your reports are accurate, and your system holds up during audits and compliance reviews.",
+    desc: "Ensures your chart of accounts makes sense, your financial reports stay accurate, and your books hold up smoothly during tax filings, audits, and compliance reviews.",
   },
   {
     icon: Truck,
-    role: "Supply Chain & Operations Lead",
-    desc: "Handles the practical side of ERP: inventory management, procurement workflows, warehouse structure, and fulfilment logic that reflects how your business actually runs.",
+    role: "Supply Chain and Operations Lead",
+    desc: "Handles the ground-level realities of operations, including inventory tracking, purchasing workflows, warehouse layouts, and order fulfillment logic that mirror your physical floor.",
   },
 ];
 
 const departments = [
   {
     icon: Layers,
-    title: "Zoho Consultants & Implementation Experts",
-    desc: "Our Zoho Consulting Team has extensive experience implementing and customizing the complete Zoho ecosystem: CRM, Books, Zoho One deployment, workflow automation, and advanced integrations. From requirement gathering and solution architecture to data migration and optimization, the team ensures structured and seamless Zoho implementation.",
+    title: "Zoho Consultants and Implementation Specialists",
+    desc: "Our Zoho team handles the full ecosystem, from Zoho CRM and Zoho Books to complete Zoho One rollouts. They manage everything from initial requirement mapping and data migration to custom workflow rules and ongoing optimization.",
   },
   {
     icon: Users,
-    title: "CRM Consulting & Business Automation Specialists",
-    desc: "The CRM Implementation Team builds CRM systems that are structured, scalable, and fully customised around how the business actually operates, with customer data centralised and workflows running automatically. The team specialises in Zoho CRM implementation, lead management, sales automation, and reporting dashboards.",
+    title: "CRM and Automation Specialists",
+    desc: "We build CRM setups around your actual sales cycle. Instead of cluttered dashboards, your team gets centralized customer records, automated follow-ups, and clear pipeline reporting.",
   },
   {
     icon: Scale,
-    title: "Finance & Compliance Team",
-    desc: "Qualified accounting and taxation professionals with strong expertise in corporate finance, GST compliance, payroll management, statutory reporting, and financial planning, keeping your finances accurate and operations transparent.",
+    title: "Finance and Compliance Team",
+    desc: "Qualified accounting and tax professionals who specialize in corporate finance, GST compliance, payroll, and statutory reporting so your numbers remain transparent and reliable.",
   },
   {
     icon: Code2,
     title: "Web Development Team",
-    desc: "Builds digital platforms that are fast, responsive, and built to perform: custom websites, business web applications, portal systems, and SEO-optimised architecture, with a focus on clean code, mobile responsiveness, and seamless integration with CRM and business systems.",
+    desc: "Builds fast, mobile-friendly websites, customer portals, and custom web applications with clean code and direct integration into your CRM and back-office tools.",
   },
   {
     icon: BrainCircuit,
-    title: "AI Team",
-    desc: "Builds intelligent, data-driven systems that help businesses work smarter: AI, machine learning, automation, and predictive analytics that optimise workflows and support better decision-making, integrated directly into CRM and finance platforms.",
+    title: "AI and Analytics Team",
+    desc: "Creates practical AI integrations, predictive analytics, and smart automations inside your existing CRM and finance platforms to cut down repetitive manual work.",
   },
 ];
 
 const process = [
-  { n: "01", title: "Discover & Define", desc: "Every project starts with a conversation. Goals, challenges, and opportunities are mapped out clearly." },
-  { n: "02", title: "Plan with Purpose", desc: "A clear roadmap built around your business with realistic timelines and the right tools." },
-  { n: "03", title: "Design for Impact", desc: "Crafting intuitive, user-focused designs that align with your brand and business needs." },
-  { n: "04", title: "Build & Integrate", desc: "Solid builds, smooth integrations, and architecture that holds up as business scales." },
-  { n: "05", title: "Test & Optimise", desc: "Before anything goes live, it's tested thoroughly for quality, security, and efficiency." },
-  { n: "06", title: "Launch & Support", desc: "The launch is managed carefully, with ongoing support, monitoring, and improvements after." },
+  { n: "01", title: "Discover and Define", desc: "Every project starts with an honest conversation about where things are slowing down. We map your current bottlenecks, goals, and requirements before touching any software." },
+  { n: "02", title: "Plan with Purpose", desc: "We put together a clear implementation roadmap with realistic timelines and the right mix of tools for your budget and team size." },
+  { n: "03", title: "Design for Impact", desc: "We structure clean, intuitive interfaces and workflows that feel natural to your staff and align with your brand." },
+  { n: "04", title: "Build and Integrate", desc: "Our developers configure the system, migrate your historical data cleanly, and connect your existing apps so information flows automatically." },
+  { n: "05", title: "Test and Optimize", desc: "Before launch, we run thorough checks on data accuracy, user permissions, security, and speed to catch issues early." },
+  { n: "06", title: "Launch and Support", desc: "We guide your team through go-live day with hands-on training, then stay on board for continuous support, monitoring, and updates as your needs evolve." },
 ];
 
 const whyChooseUs = [
-  "Clean, Purposeful Design",
-  "24x7 Live Support",
-  "Result Oriented Projects",
-  "Dedicated, Hands-On Support",
-  "ROI-Focused Delivery",
-  "Experienced Professionals",
+  { title: "Practical, Clean Setups", desc: "Systems built for real users, not bloated with features nobody touches." },
+  { title: "24/7 Live Support", desc: "Real engineers available whenever your team runs into a roadblock." },
+  { title: "Outcome-Driven Delivery", desc: "We measure success by hours saved and errors eliminated, not just tickets closed." },
+  { title: "Dedicated Hands-On Guidance", desc: "Direct access to specialists who know your business inside out." },
+  { title: "Focus on ROI", desc: "Every automation and integration is designed to pay for itself in saved time and better control." },
+  { title: "Experienced Specialists", desc: "Functional consultants, developers, and chartered finance experts working together on your account." },
 ];
 
 /**
@@ -123,14 +123,15 @@ const whyChooseUs = [
  * pattern, same reasoning: a code-derived count can't drift out of sync or need a
  * source no one can point to. "10 Satisfied Clients", "4 Accolades Earned", and
  * "56K+ Lines of Code" were removed — none had a source anywhere in the codebase
- * (ai-optimization/reports/TRUST-FACT-AUDIT.md). "15 Projects Completed" is kept:
- * it's the same human-verified figure as the Hero's "15+ Projects delivered".
+ * (ai-optimization/reports/TRUST-FACT-AUDIT.md). "15+ Projects Completed" is kept:
+ * it's the same human-verified figure as the Hero's "15+ Projects delivered", and the
+ * "15+" wording comes from the client-supplied About content.
  */
 const stats = [
-  { value: "15", label: "Projects Completed" },
-  { value: String(platforms.length), label: "Technology Platforms" },
+  { value: "15+", label: "Projects Completed" },
+  { value: String(platforms.length), label: "Core Technology Platforms" },
   { value: String(industries.length), label: "Industries Served" },
-  { value: String(serviceCategories.length), label: "Services Offered" },
+  { value: String(serviceCategories.length), label: "Specialized Services" },
 ];
 
 const aboutJsonLd = {
@@ -171,13 +172,12 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-ink-inverse via-ink-inverse/75 to-ink-inverse/45" />
           <Reveal className="relative">
             <span className="section-eyebrow section-eyebrow--light">About Us</span>
-            <h1 className="mx-auto mt-5 min-h-[68px] max-w-2xl text-[26px] font-bold leading-tight text-on-inverse sm:min-h-[80px] sm:text-3xl">
-              <Typewriter text="Engineering ERP systems that drive business performance" speed={70} />
+            <h1 className="mx-auto mt-5 min-h-[98px] max-w-2xl text-[26px] font-bold leading-tight text-on-inverse sm:min-h-[80px] sm:text-3xl">
+              <Typewriter text="ERP Systems Built Around How Your Business Actually Works" speed={70} />
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-sm text-on-inverse-muted sm:text-base">
-              We specialize in ERP implementation and CRM automation, with deep
-              hands-on expertise in Zoho and Odoo, helping growing businesses
-              bring sales, finance, HR, and operations together into one system.
+              We implement and customize Zoho, Odoo, and Microsoft Dynamics 365 to
+              connect your sales, finance, HR, and daily operations under one roof.
             </p>
           </Reveal>
         </section>
@@ -187,22 +187,23 @@ export default function AboutPage() {
         <section className="px-4 py-14 sm:px-6 lg:px-10">
           <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-2">
             <Reveal>
-              <h2 className="text-lg font-bold text-ink">Who are we</h2>
+              <h2 className="text-lg font-bold text-ink">Who We Are</h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                We are a technology-driven solutions partner delivering
-                innovative digital services, Zoho expertise, and reliable IT
-                support, helping businesses streamline operations, scale
-                efficiently, and achieve sustainable growth through smart,
-                future-ready solutions.
+                VectorWave Technologies is a hands-on technology partner for
+                growing companies. Most businesses buy great software and then
+                struggle to get their teams to actually use it. We fix that gap
+                by configuring your ERP, CRM, and internal tools to match your
+                real workflows instead of forcing you to change how you run your
+                company.
               </p>
             </Reveal>
             <Reveal delay={100}>
-              <h2 className="text-lg font-bold text-ink">Our mission</h2>
+              <h2 className="text-lg font-bold text-ink">Our Mission</h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                Technology should make your business simpler, not more
-                complicated. Our mission is to help growing businesses get the
-                right systems in place, set up properly, used confidently, and
-                built to grow with you.
+                Software should remove friction from your workday, not create new
+                headaches. Our goal is to set up the right systems properly from
+                day one, train your team so they feel confident using them, and
+                build a foundation that scales as you grow.
               </p>
             </Reveal>
           </div>
@@ -211,7 +212,7 @@ export default function AboutPage() {
         <section className="bg-surface-alt px-4 py-14 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-5xl">
             <Reveal className="mb-8">
-              <SectionHeading heading="What we Provide" align="center" />
+              <SectionHeading heading="What We Do" align="center" />
             </Reveal>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               {whatWeDo.map((item, i) => (
@@ -229,26 +230,33 @@ export default function AboutPage() {
         </section>
 
         <section className="px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-2">
-            <Reveal>
-              <h2 className="text-lg font-bold text-ink">Our position</h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                Many businesses invest in ERP software but fail to realize its
-                full potential because it isn&apos;t tailored to their specific
-                operations. We view ERP differently: it&apos;s the foundation of
-                your business, connecting departments, ensuring data accuracy,
-                and providing a comprehensive overview of company activities.
-              </p>
+          <div className="mx-auto max-w-5xl">
+            <Reveal className="mb-8">
+              <SectionHeading heading="Our Perspective on ERP" align="center" />
             </Reveal>
-            <Reveal delay={100}>
-              <h2 className="text-lg font-bold text-ink">Why it matters</h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                A well implemented ERP system enables smarter decision making,
-                improves efficiency, reduces operational risk, and provides the
-                visibility required to scale confidently in a competitive
-                environment.
-              </p>
-            </Reveal>
+            <div className="grid gap-10 sm:grid-cols-2">
+              <Reveal>
+                <h3 className="text-lg font-bold text-ink">The Problem with Off-the-Shelf Setups</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                  Many companies invest heavily in ERP software only to end up
+                  back in spreadsheets because the system was never tailored to
+                  their day-to-day reality. We treat your ERP as the central
+                  backbone of your business. When configured properly, it keeps
+                  every department on the same page, protects your data
+                  accuracy, and gives you a clear view of your entire operation
+                  without chasing people for updates.
+                </p>
+              </Reveal>
+              <Reveal delay={100}>
+                <h3 className="text-lg font-bold text-ink">Why Getting It Right Matters</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                  A clean ERP setup takes the guesswork out of daily management.
+                  You catch bottlenecks early, reduce manual errors, keep your
+                  books audit-ready, and gain the visibility you need to expand
+                  into new markets with confidence.
+                </p>
+              </Reveal>
+            </div>
           </div>
         </section>
 
@@ -256,8 +264,8 @@ export default function AboutPage() {
           <div className="mx-auto max-w-6xl">
             <Reveal className="mb-8">
               <SectionHeading
-                heading="Meet the team"
-                description="Behind every solution we deliver is a group of people who genuinely care about getting it right."
+                heading="Meet the Team"
+                description="Good software only works when experienced people set it up. Behind every project is a practical team that cares about getting the details right."
                 align="center"
               />
             </Reveal>
@@ -281,7 +289,7 @@ export default function AboutPage() {
             </div>
 
             <Reveal className="mb-4 mt-10 text-xs font-bold uppercase tracking-wide text-ink-faint">
-              Departments
+              Our Teams
             </Reveal>
             <div className="flex flex-col gap-4">
               {departments.map((dept, i) => (
@@ -308,7 +316,7 @@ export default function AboutPage() {
         <section className="px-4 py-14 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-5xl">
             <Reveal className="mb-8">
-              <SectionHeading heading="Our 6-D process" align="center" />
+              <SectionHeading heading="How We Work: Our 6-D Process" align="center" />
             </Reveal>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {process.map((step, i) => (
@@ -328,18 +336,20 @@ export default function AboutPage() {
           <div className="mx-auto max-w-5xl">
             <Reveal className="mb-8">
               <SectionHeading
-                heading="Why choose us"
-                description="Intelligent, dependable, and scalable solutions that enhance operational efficiency and foster sustainable growth."
+                heading="Why Companies Work With Us"
                 tone="inverse"
                 align="center"
               />
             </Reveal>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {whyChooseUs.map((item, i) => (
-                <Reveal key={item} delay={i * 50}>
-                  <div className="flex items-center gap-3 rounded-lg border border-ink-inverse-alt px-4 py-3 transition-colors duration-200 hover:border-primary">
-                    <CheckCircle2 size={18} className="shrink-0 text-primary" />
-                    <span className="text-sm font-bold text-on-inverse">{item}</span>
+                <Reveal key={item.title} delay={i * 50} className="h-full">
+                  <div className="flex h-full items-start gap-3 rounded-lg border border-ink-inverse-alt px-4 py-3 transition-colors duration-200 hover:border-primary">
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-primary" />
+                    <div>
+                      <span className="text-sm font-bold text-on-inverse">{item.title}</span>
+                      <p className="mt-1 text-xs leading-relaxed text-on-inverse-muted">{item.desc}</p>
+                    </div>
                   </div>
                 </Reveal>
               ))}

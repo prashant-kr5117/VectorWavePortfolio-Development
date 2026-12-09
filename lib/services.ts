@@ -508,50 +508,82 @@ export const serviceCategories: ServiceCategory[] = [
   },
 
   // ---- Odoo ----
-  // intro/tools refined against current official Odoo sources — see
-  // ai-optimization/reports/SERVICE-CONTENT-RESEARCH.md for exact sources and what changed.
+  // All five Odoo pages use the client-supplied page copy (the "Odoo" content document),
+  // including the optional per-service overrides. None of them sets `flow`, so they keep
+  // the shared Odoo architecture diagram.
   {
     slug: "odoo-business-suite",
     image: OdooBusinessSuiteImage,
     platform: "odoo",
     title: "Odoo Business Suite",
     short: "CRM, inventory, accounting and HR running on one connected database.",
+    heading: "Odoo Business Suite Implementation and Migration",
     intro:
-      "Odoo's modular design — 50+ integrated apps sharing one database — means you only run what your business needs. We implement and connect the right combination of Odoo apps so sales, finance, inventory, and HR share the same data instead of living in separate systems.",
+      "We plan, configure, and roll out end-to-end Odoo systems for businesses that have outgrown fragmented tools. Instead of running accounting in one app, sales in another, and spreadsheets in between, your team works out of a single database where numbers always match.",
     problem:
-      "Running CRM, inventory, accounting and HR on separate systems means the same data gets entered more than once and drifts out of sync.",
+      "When teams spend hours reconciling numbers across different software, decisions get delayed and mistakes slip through.",
+    problemDetail:
+      "An integrated Odoo setup connects your finances, pipeline, procurement, and daily operations so data moves automatically as work gets done.",
     useCases: [
-      "A business consolidating multiple disconnected tools onto one database",
-      "A company that wants sales, inventory and finance to update each other automatically",
-      "A team planning to add modules, like manufacturing, as it grows",
+      "A growing company replacing disjointed software like QuickBooks, spreadsheets, and separate CRM tools",
+      "A business moving from legacy on-premise ERP systems to Odoo Community or Odoo Enterprise",
+      "Companies that need real-time financial reporting across departments without manual data entry",
     ],
-    integrations: ["Odoo Website & eCommerce", "Bank feeds", "Barcode scanners", "Third-party apps via Odoo's API"],
+    integrations: ["Banks and payment gateways", "Third-party logistics", "External CRMs", "Email platforms"],
     icon: "boxes",
     metaTitle: "Odoo Business Suite | Odoo ERP Implementation Services",
     metaDescription:
       "VectorWave implements Odoo's CRM, Inventory, Accounting, and HR apps on one database, so every part of your business shares the same data.",
+    toolsHeading: "The core apps we configure",
     tools: [
       {
+        name: "Odoo Accounting & Invoicing",
+        desc: "Automated bank feeds, customized invoice templates, multi-currency accounting, and fiscal localization. Invoices trigger automatically from sales orders or delivery slips.",
+      },
+      {
         name: "Odoo CRM & Sales",
-        desc: "Captures leads automatically from your website, email or database imports, and manages the full pipeline from first contact through to quotation and order.",
+        desc: "Lead capture, deal pipelines, quotes with online signatures, and automated handoffs directly to delivery or billing teams.",
       },
       {
-        name: "Odoo Inventory",
-        desc: "Updates stock in real time as products are received, moved or sold, with barcode scanning and multi-warehouse support visible instantly in Sales and Accounting.",
+        name: "Odoo Purchase & Vendor Management",
+        desc: "Purchase orders linked to stock levels, vendor price lists, 3-way matching for vendor bills, and automated approval rules.",
       },
       {
-        name: "Odoo Accounting",
-        desc: "Handles invoicing, bank reconciliation, tax compliance, and financial reporting in one place.",
-      },
-      {
-        name: "Odoo Employees",
-        desc: "Centralises employee profiles, contracts and org structure, with onboarding and offboarding plans that trigger the right steps automatically.",
+        name: "Odoo HR & Timesheets",
+        desc: "Employee profiles, expense approvals, leave management, and project timesheets that tie back into payroll and project invoicing.",
       },
       {
         name: "Odoo Studio",
-        desc: "A no-code, drag-and-drop builder for custom forms, views, reports and workflows — configuration changes without a full development cycle.",
+        desc: "Tailored fields, custom approval stages, and unique print layouts built directly inside Odoo without breaking future upgrades.",
       },
     ],
+    toolsNote: {
+      heading: "Upgrading or already on Odoo?",
+      text: "If you already use Odoo but struggle with slow performance, broken automations, or an incomplete rollout, we audit your database, clean up faulty workflows, and handle safe version migrations.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Audit and workflow mapping",
+        detail: "We map your existing operations, uncover bottlenecks, and define clear requirements before touching any software.",
+      },
+      {
+        step: "Setup and customization",
+        detail: "We configure modules, charts of accounts, approval hierarchies, and user access levels around your actual business rules.",
+      },
+      {
+        step: "Data migration and integration",
+        detail: "We clean and import your master data (customers, products, open balances) and connect external tools like payment gateways and email systems.",
+      },
+      {
+        step: "Testing, training, and go-live",
+        detail: "We train your team on their daily tasks, run trial cutovers, and provide hands-on post-launch support to resolve issues immediately.",
+      },
+    ],
+    ctaHeading: "See how Odoo fits your business",
+    ctaText:
+      "Tell us what tools your company uses today, and we will show you what a unified Odoo implementation looks like for your workflow.",
+    ctaLabel: "Book a free Odoo discovery call",
   },
   {
     slug: "odoo-sales-ecommerce",
@@ -559,38 +591,73 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "odoo",
     title: "Sales & eCommerce",
     short: "Quotes, storefronts and subscriptions connected to the same data.",
+    heading: "Odoo Sales and eCommerce Setup",
     intro:
-      "Odoo blurs the line between CRM and storefront, letting you sell however your customers show up — in a shop, online, or through a sales rep — without juggling separate systems for each. We configure the tools that fit how you actually sell.",
+      "We build and connect Odoo eCommerce stores, Point of Sale systems, and sales pipelines so every order instantly reserves stock, creates an invoice, and updates your customer records.",
     problem:
-      "Selling in-store, online and through reps on separate systems means stock and pricing can go out of sync between channels.",
+      "Selling across a website, a physical store, and a direct sales team often leads to double data entry and oversold inventory.",
+    problemDetail:
+      "Setting up Odoo Sales and eCommerce links your digital storefront and retail registers directly to back-office order fulfillment.",
     useCases: [
-      "A business selling through more than one channel today",
-      "A company launching a subscription or recurring-revenue product",
-      "A team that wants quotes to flow straight into fulfilment and invoicing",
+      "Businesses tired of syncing WooCommerce, Shopify, or Magento orders into separate inventory tools",
+      "Retail locations needing a fast Point of Sale that works online and offline without losing transaction logs",
+      "B2B teams managing customer-specific pricing, custom quotations, and online payment links",
     ],
-    integrations: ["Odoo Inventory (stock sync)", "Payment gateways", "Shipping carriers", "Odoo Accounting"],
+    integrations: ["Payment processors (Stripe, PayPal)", "Major shipping carriers", "Retail POS hardware", "External marketplaces"],
     icon: "shopping-cart",
     metaTitle: "Odoo Sales & eCommerce | CRM, Storefront & Subscriptions",
     metaDescription:
       "VectorWave sets up Odoo CRM, Sales, Website & eCommerce, and Subscriptions so you can sell in-store, online, or through a rep from one system.",
+    toolsHeading: "The sales apps we set up",
     tools: [
       {
-        name: "Odoo CRM",
-        desc: "Tracks leads, opportunities, and pipeline stages with activity reminders and win/loss reporting.",
+        name: "Odoo eCommerce",
+        desc: "Product catalogs with multiple variants, real-time inventory visibility on product pages, customer portals, and seamless checkout flows.",
       },
       {
-        name: "Odoo Sales",
-        desc: "Generates quotations, sales orders, and contracts that flow straight into invoicing and delivery.",
+        name: "Odoo Point of Sale (POS)",
+        desc: "Fast barcode scanning, receipt printing, cash drawer handling, and offline reliability for physical stores, pop-ups, or restaurant counters.",
       },
       {
-        name: "Odoo Website & eCommerce",
-        desc: "Builds your online storefront with real-time stock sync across web, marketplace and POS, plus support for subscriptions and downloadable products.",
+        name: "Odoo Sales & Subscriptions",
+        desc: "Professional quote templates with e-signatures, customer price tiers, recurring billing, and automated renewal reminders.",
       },
       {
-        name: "Odoo Subscriptions",
-        desc: "Automates recurring billing, renewals, and customer upgrades for subscription revenue.",
+        name: "Odoo Marketing Automation",
+        desc: "Automated follow-up emails for abandoned carts, order status updates, and targeted promotions based on past purchase history.",
+      },
+      {
+        name: "Payment & Shipping Integrations",
+        desc: "Built-in gateways like Stripe, PayPal, and Authorize.Net, paired with direct shipping carrier rate calculators like FedEx, UPS, or DHL.",
       },
     ],
+    toolsNote: {
+      heading: "Already using Shopify or WooCommerce?",
+      text: "You do not have to rebuild your storefront if it already works well. We can keep your current frontend and use Odoo as the central back-end brain for order management, stock reservation, and accounting.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Catalog and channel audit",
+        detail: "We review your product lines, variant structures, payment processors, and sales channels.",
+      },
+      {
+        step: "Store and POS configuration",
+        detail: "We set up payment gateways, shipping rules, tax settings, discounts, and register hardware.",
+      },
+      {
+        step: "Backend workflow automation",
+        detail: "We connect sales channels so an order generates an invoice and delivery slip immediately without staff re-typing details.",
+      },
+      {
+        step: "Team training and launch",
+        detail: "We walk your store managers, sales reps, and warehouse packers through order processing, then monitor operations live during launch.",
+      },
+    ],
+    ctaHeading: "Make your sales operations run smoothly",
+    ctaText:
+      "Let us know where your sales process currently stalls, and we will show you how Odoo connects your storefront to your warehouse.",
+    ctaLabel: "Schedule a sales workflow consultation",
   },
   {
     slug: "odoo-inventory-operations",
@@ -598,42 +665,73 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "odoo",
     title: "Inventory & Operations",
     short: "Stock, purchasing and manufacturing kept accurate and in sync.",
+    heading: "Odoo Inventory and Operations Implementation",
     intro:
-      "This is where Odoo pulls ahead of most CRM-first platforms, real operational control. We set up inventory, purchasing, and manufacturing so stock levels, production runs, and vendor orders are always accurate and always in sync.",
+      "We configure Odoo Inventory, Manufacturing, and Barcode for businesses that need precise stock counts, faster warehouse picking, and clear production tracking across every location.",
     problem:
-      "Manual stock counts and disconnected purchasing lead to stockouts, overstock, or production delays waiting on components.",
+      "When stock counts in your software do not match what sits on warehouse shelves, shipping mistakes happen and cash gets tied up in excess stock.",
+    problemDetail:
+      "Odoo Inventory uses double-entry stock tracking to account for every item from supplier receiving to customer delivery.",
     useCases: [
-      "A business with multiple warehouses to keep in sync",
-      "A manufacturer that needs BoM-driven production planning",
-      "A team that wants automated reordering instead of manual purchase requests",
+      "Warehouses experiencing shipping errors, lost inventory, or slow picking cycles",
+      "Manufacturers that need multi-level Bills of Materials (BOM), work center routing, and scrap tracking",
+      "Distributors running multiple warehouses or drop-shipping directly from suppliers",
     ],
-    integrations: ["Odoo Sales & eCommerce", "Odoo Accounting", "Barcode scanners", "Vendor / supplier systems"],
+    integrations: ["Barcode scanners and mobile terminals", "Shipping carriers", "Manufacturing equipment", "Supplier ordering portals"],
     icon: "package",
     metaTitle: "Odoo Inventory & Operations | Stock, Manufacturing & Purchase",
     metaDescription:
       "VectorWave configures Odoo Inventory, Manufacturing, Purchase, Quality, and Maintenance for accurate stock levels and reliable production runs.",
+    toolsHeading: "The operations apps we configure",
     tools: [
       {
         name: "Odoo Inventory",
-        desc: "Double-entry stock tracking across multiple warehouses, with barcode scanning and transfers.",
+        desc: "Real-time stock levels, multi-warehouse routing, automated reordering rules, serial number and batch/lot tracking with expiration management.",
       },
       {
-        name: "Odoo Manufacturing",
-        desc: "Brings production planning, Bills of Materials and work-order tracking into one interface, with built-in quality checks.",
+        name: "Odoo Barcode",
+        desc: "Mobile scanning for receiving, internal transfers, batch picking, packing, and physical cycle counts using standard handheld barcode scanners.",
       },
       {
-        name: "Odoo Purchase",
-        desc: "Automates vendor orders and reordering rules based on real stock levels.",
+        name: "Odoo Manufacturing (MRP)",
+        desc: "Multi-level Bills of Materials, production order tracking, work order scheduling, equipment capacity management, and scrap recording.",
       },
       {
-        name: "Odoo Quality",
-        desc: "Sets checkpoints and inspection rules to catch issues before products ship.",
+        name: "Odoo Purchase & Landed Costs",
+        desc: "Automated replenishment triggers based on minimum stock rules, supplier lead times, and landed-cost calculations to know exact unit profitability.",
       },
       {
-        name: "Odoo Maintenance",
-        desc: "Tracks equipment upkeep and preventive maintenance schedules to reduce downtime.",
+        name: "Odoo Maintenance & Quality",
+        desc: "Scheduled preventative equipment maintenance and automated quality checks at goods receipt, manufacturing steps, or pre-dispatch.",
       },
     ],
+    toolsNote: {
+      heading: "Moving off manual count sheets?",
+      text: "We design your physical locations and bin hierarchies directly inside Odoo so your warehouse team can walk the shortest pick paths and scan every barcode on the go.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Warehouse and routing review",
+        detail: "We examine your physical layout, supplier lead times, picking methods, and manufacturing operations.",
+      },
+      {
+        step: "System and rule setup",
+        detail: "We define locations, putaway strategies, pick-pack-ship routes, and reordering rules.",
+      },
+      {
+        step: "Hardware and barcode setup",
+        detail: "We test your barcode scanners, configure product labels, and set up mobile interfaces for warehouse staff.",
+      },
+      {
+        step: "Data loading and go-live",
+        detail: "We load starting stock counts, run mock order cycles with your team, and stand by on the floor during launch to keep goods moving.",
+      },
+    ],
+    ctaHeading: "Fix your inventory inaccuracies",
+    ctaText:
+      "Tell us about your warehouse setup and pain points, and we will walk you through an Odoo Inventory configuration built for your operation.",
+    ctaLabel: "Request an inventory workflow review",
   },
   {
     slug: "odoo-accounting",
@@ -641,42 +739,74 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "odoo",
     title: "Odoo Accounting",
     short: "Invoicing, reconciliation and reporting that update the moment you sell.",
+    heading: "Odoo Accounting Implementation and Support",
     intro:
-      "Odoo's finance apps keep invoicing, expenses, and reporting in sync with the rest of your business, so your numbers are accurate the moment a sale or purchase happens, not days later.",
+      "We set up Odoo Accounting, Invoicing, and Expenses so your books update the moment a sale, bill, or payment happens. Your finance team stops waiting on exports and month-end clean-ups, and management reads numbers that are already reconciled.",
     problem:
-      "Books that update days after a sale or purchase make it hard to trust the numbers management is looking at.",
+      "When invoices are raised in one tool, payments tracked in another, and reports stitched together by hand each month, the figures leadership sees are always a few days old.",
+    problemDetail:
+      "Odoo links accounting to sales, purchase, and inventory, so every transaction posts to the ledger as the work gets done.",
     useCases: [
-      "A business closing the books manually or with delayed exports",
-      "A company that needs multicurrency accounting",
-      "A team that wants live financial dashboards instead of static reports",
+      "A business that closes its books manually or depends on delayed exports",
+      "A company billing in multiple currencies that needs exchange gains and losses handled correctly",
+      "A finance team that wants live dashboards instead of static monthly reports",
+      "A business moving from Tally, QuickBooks, or spreadsheet-based books to Odoo",
     ],
-    integrations: ["Odoo Sales / Inventory / Manufacturing", "Bank feeds", "Odoo Spreadsheet (BI)", "E-signature for approvals"],
+    integrations: ["Odoo Sales, Purchase and Inventory", "Bank feeds", "Odoo Spreadsheet (BI)", "E-signature for approvals"],
     icon: "calculator",
     metaTitle: "Odoo Accounting | Invoicing, Reconciliation & Reporting",
     metaDescription:
       "VectorWave implements Odoo Accounting, Invoicing, Expenses, and BI so your financial reporting reflects real-time business activity.",
+    toolsHeading: "What we configure",
     tools: [
       {
         name: "Odoo Accounting",
-        desc: "Full double-entry accounting with bank sync, reconciliation, and multicurrency support.",
+        desc: "Chart of accounts, bank feeds, reconciliation rules, taxes, multi-currency, and fiscal localization for your country, including GST setup for Indian entities.",
       },
       {
         name: "Odoo Invoicing",
-        desc: "Creates and sends invoices automatically from sales orders, delivery, or contracts.",
+        desc: "Invoices generated from sales orders, delivery slips, or recurring contracts, with your payment terms, automated reminders, and branded templates.",
       },
       {
         name: "Odoo Expenses",
-        desc: "Lets staff submit and route expense claims for approval, synced directly to the books.",
+        desc: "Employees submit claims with receipt photos, managers approve them, and approved amounts post straight to the books.",
       },
       {
         name: "Odoo Spreadsheet (BI)",
-        desc: "Live financial dashboards and reports built on real-time data, not exports.",
+        desc: "Live dashboards for receivables, payables, cash position, and profit and loss, built on current data instead of exported files.",
       },
       {
         name: "Odoo Documents & Sign",
-        desc: "Stores financial records and handles e-signatures for approvals and contracts.",
+        desc: "Vendor bills, contracts, and approval records stored in one place, with e-signatures collected inside Odoo.",
       },
     ],
+    toolsNote: {
+      heading: "Already on Odoo?",
+      text: "If your reconciliation is slow, your reports do not match your bank, or your accounting setup was only half finished, we review your configuration, fix broken journal and tax rules, and clean up the data before it affects your next close.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Scope and requirements",
+        detail: "We review how your team invoices, pays vendors, and closes the month today, then pick only the Odoo apps you will actually use.",
+      },
+      {
+        step: "Configuration on one database",
+        detail: "We set up your chart of accounts, taxes, journals, and approval rules so accounting, sales, and purchase all work from the same data.",
+      },
+      {
+        step: "Data migration and bank connection",
+        detail: "We import opening balances, customers, vendors, and open invoices, and connect your bank feeds so reconciliation starts from a clean position.",
+      },
+      {
+        step: "Testing, training, and go-live",
+        detail: "Your finance team practices on real scenarios before cutover, and we stay available after launch to fix issues during your first closes.",
+      },
+    ],
+    ctaHeading: "See how Odoo fits your finance process",
+    ctaText:
+      "Tell us how your team invoices, reconciles, and reports today, and we will show you what that looks like inside Odoo.",
+    ctaLabel: "Book a free Odoo discovery call",
   },
   {
     slug: "odoo-workforce-hr",
@@ -684,42 +814,74 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "odoo",
     title: "Workforce & HR",
     short: "Recruitment, attendance and reviews without the spreadsheets.",
+    heading: "Odoo HR Implementation for Hiring, Leave, and Performance",
     intro:
-      "From the first interview to everyday attendance, we set up Odoo's HR apps to handle the employee lifecycle without spreadsheets or manual tracking.",
+      "We set up Odoo's HR apps so your team manages the full employee journey in one place, from the first job post to the final appraisal. Instead of tracking candidates in email, leave in a shared sheet, and reviews in documents, everything lives in one system that HR and managers both use.",
     problem:
-      "Hiring, attendance and reviews tracked across spreadsheets and email slow down every people decision.",
+      "When hiring, attendance, and reviews are spread across spreadsheets and inboxes, simple questions take too long to answer.",
+    problemDetail:
+      "Who is still in the interview stage? How many leave days are left? Which reviews are overdue? Odoo keeps these records connected, so each update shows up wherever it is needed.",
     useCases: [
-      "A business without a structured hiring pipeline today",
-      "A company that needs self-service leave requests and approvals",
-      "A team that wants recurring, structured performance reviews",
+      "A business that has no structured hiring pipeline and tracks candidates by email",
+      "A company that wants employees to request leave themselves and managers to approve it in a click",
+      "A team that wants performance reviews on a regular cycle instead of once a year, if at all",
+      "A growing company that needs onboarding and exit steps to happen the same way for every employee",
     ],
-    integrations: ["Odoo Payroll (where implemented)", "Company website (job postings)", "Email", "Attendance / biometric devices"],
+    integrations: ["Odoo Payroll (where implemented)", "Company website for job posts", "Email", "Attendance and biometric devices"],
     icon: "user-cog",
     metaTitle: "Odoo Workforce & HR | Employees, Recruitment & Time Off",
     metaDescription:
       "VectorWave sets up Odoo Employees, Recruitment, Time Off, Appraisals, and Referrals to run the full employee lifecycle without spreadsheets.",
+    toolsHeading: "What we configure",
     tools: [
       {
         name: "Odoo Employees",
-        desc: "Centralises employee profiles, contracts, documents and org structure, with onboarding and offboarding plans that trigger the right steps automatically.",
+        desc: "Employee profiles, contracts, documents, and org structure, with onboarding and offboarding plans that assign tasks to the right people automatically.",
       },
       {
         name: "Odoo Recruitment",
-        desc: "Manages hiring pipelines with resume tracking, interview scheduling, and job postings published directly to your website.",
+        desc: "Hiring pipelines by role, resume tracking, interview scheduling, and job posts published directly to your website.",
       },
       {
         name: "Odoo Time Off",
-        desc: "Leave requests update timesheets, attendance and balances in real time, with single- or two-level approval.",
+        desc: "Leave types and balances, with requests that feed into attendance and timesheets. Approvals can run through one manager or two levels.",
       },
       {
         name: "Odoo Appraisals",
-        desc: "Runs structured review cycles with 360° feedback and real-time goal tracking linked to each appraisal.",
+        desc: "Scheduled review cycles with 360° feedback and goals that stay linked to each person's appraisal.",
       },
       {
         name: "Odoo Referrals",
-        desc: "Turns your own team into a recruiting channel with built-in referral tracking and rewards.",
+        desc: "Employee referral tracking with a points and rewards system, so your own team becomes a hiring channel.",
       },
     ],
+    toolsNote: {
+      heading: "Already on Odoo?",
+      text: "If your HR modules were installed but never fully adopted, we find out why. Often it is missing approval rules, unclear leave policies, or incomplete employee data. We fix the setup so your team actually uses it.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "HR process review",
+        detail: "We go through how you hire, track leave, and run reviews today, and note where records get lost or approvals stall.",
+      },
+      {
+        step: "Setup around your policies",
+        detail: "We configure leave types, approval chains, hiring stages, and review templates to match your company's real rules.",
+      },
+      {
+        step: "Employee data migration",
+        detail: "We clean and import employee records, contracts, and leave balances, and connect your website, email, and attendance devices.",
+      },
+      {
+        step: "Training and go-live",
+        detail: "We train HR and line managers on the tasks they will handle every day, and support your team through the first hiring and leave cycles.",
+      },
+    ],
+    ctaHeading: "See how Odoo fits your HR process",
+    ctaText:
+      "Tell us how your team handles hiring, leave, and reviews today, and we will show you what that looks like in Odoo.",
+    ctaLabel: "Book a free Odoo discovery call",
   },
 
   // ---- Microsoft 365 ----

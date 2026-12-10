@@ -15,7 +15,7 @@ export default function Hero() {
     // existed to clear a `fixed` header that didn't occupy document flow space; the
     // header is `sticky` everywhere now (see components/Header.tsx), which already
     // pushes this section down naturally.
-    <HoverGlow as="section" className="bg-ink-inverse px-4 pb-20 pt-14 sm:px-6 lg:px-10 lg:pb-16 lg:pt-14">
+    <HoverGlow as="section" className="bg-ink-inverse px-4 pb-20 pt-16 sm:px-6 sm:pt-20 lg:px-10 lg:pb-24 lg:pt-20">
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
@@ -29,12 +29,12 @@ export default function Hero() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-8">
         <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-accent">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
             <span className="h-1.5 w-1.5 shrink-0 animate-dot-pulse rounded-full bg-accent" />
             Web · ERP · CRM · AI Solutions
           </span>
 
-          <h1 className="mt-5 min-h-[120px] max-w-xl text-[32px] font-bold leading-tight text-on-inverse sm:min-h-[180px] sm:text-5xl">
+          <h1 className="type-display mt-6 min-h-[172px] max-w-xl text-on-inverse sm:min-h-[216px] lg:min-h-[262px]">
             <Typewriter
               segments={[
                 { text: "Powering Intelligent " },
@@ -49,15 +49,15 @@ export default function Hero() {
             />
           </h1>
 
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-on-inverse-muted sm:text-base">
+          <p className="type-lead mt-6 max-w-lg text-on-inverse-muted">
             We design and build business websites, e-commerce and web apps &mdash;
             and implement Zoho and Odoo ERP, CRM automation and AI tooling for
             growing businesses.
           </p>
 
-          <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+          <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
             <BookConsultationButton className="btn btn-primary btn--md w-full sm:w-auto">
-              Book a free audit <ArrowRight size={15} />
+              Book a free audit <ArrowRight size={16} />
             </BookConsultationButton>
             <Link href="/services" className="btn btn-secondary-inverse btn--md w-full sm:w-auto">
               See our services
@@ -72,24 +72,24 @@ export default function Hero() {
               secondary platform/industry counts — a deliberately different visual
               treatment from the pre-Workstream-3 flat two-stat row, not a restoration of
               the old layout. */}
-          <div className="mt-10 flex flex-wrap items-end gap-x-8 gap-y-4 border-t border-on-inverse-border pt-6">
+          <div className="mt-12 flex flex-wrap items-end gap-x-10 gap-y-5 border-t border-on-inverse-border pt-8">
             <div>
-              <Counter value={15} suffix="+" className="text-3xl font-bold text-on-inverse" />
-              <div className="mt-0.5 text-[13px] font-semibold text-on-inverse-muted">Projects delivered</div>
+              <Counter value={15} suffix="+" className="font-[family-name:var(--font-display)] text-4xl font-bold text-on-inverse" />
+              <div className="mt-1 text-sm font-semibold text-on-inverse-muted">Projects delivered</div>
             </div>
             <div aria-hidden="true" className="hidden h-8 w-px bg-on-inverse-border sm:block" />
             <div>
-              <Counter value={platforms.length} className="text-xl font-bold text-on-inverse" />
-              <div className="mt-0.5 text-[13px] text-on-inverse-muted">Platforms</div>
+              <Counter value={platforms.length} className="font-[family-name:var(--font-display)] text-2xl font-bold text-on-inverse" />
+              <div className="mt-1 text-sm text-on-inverse-muted">Platforms</div>
             </div>
             <div>
-              <Counter value={industries.length} className="text-xl font-bold text-on-inverse" />
-              <div className="mt-0.5 text-[13px] text-on-inverse-muted">Industries served</div>
+              <Counter value={industries.length} className="font-[family-name:var(--font-display)] text-2xl font-bold text-on-inverse" />
+              <div className="mt-1 text-sm text-on-inverse-muted">Industries served</div>
             </div>
           </div>
         </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal delay={150} from="right">
           <EcosystemOrbit />
         </Reveal>
       </div>

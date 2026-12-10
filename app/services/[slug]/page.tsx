@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
@@ -65,90 +66,105 @@ export default async function ServiceDetailPage(props: {
       <ServiceJsonLd service={service} />
       <main className="flex-1">
         {/* 1. Hero — solution overview */}
-        <section className="bg-surface-alt px-4 py-14 text-center sm:px-6 sm:py-16">
-          <Reveal className="mx-auto max-w-2xl">
-            <Link
-              href="/services"
-              className="mb-6 inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft transition-colors duration-200 hover:text-primary"
-            >
-              <ArrowLeft size={14} /> Back to services
-            </Link>
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-ink-inverse text-on-inverse">
-              <ServiceIcon icon={service.icon} size={26} />
-            </div>
-            {platform && (
-              <span className="section-eyebrow section-eyebrow--light mb-3">
-                {platform.name}
-              </span>
-            )}
-            <h1 className="mx-auto text-[26px] font-bold leading-tight text-ink sm:text-3xl">
-              {service.heading ?? service.title}
-            </h1>
-            <p className="mx-auto mt-4 max-w-xl text-sm text-ink-muted sm:text-base">
-              {service.intro}
-            </p>
-          </Reveal>
+        <section className="relative overflow-hidden bg-surface-alt px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+            <Reveal>
+              <Link
+                href="/services"
+                className="group mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors duration-200 hover:text-primary"
+              >
+                <ArrowLeft size={15} className="transition-transform duration-200 group-hover:-translate-x-0.5" /> Back to services
+              </Link>
+              <div className="mb-6 flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-ink-inverse text-on-inverse">
+                  <ServiceIcon icon={service.icon} size={22} />
+                </div>
+                {platform && (
+                  <span className="section-eyebrow section-eyebrow--light">{platform.name}</span>
+                )}
+              </div>
+              <h1 className="type-h1 text-ink">{service.heading ?? service.title}</h1>
+              <p className="type-lead mt-6 max-w-xl text-ink-muted">{service.intro}</p>
+            </Reveal>
+            <Reveal delay={120} from="right" className="relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_30px_60px_-30px_rgba(11,27,51,0.35)]">
+                <Image
+                  src={service.image}
+                  alt=""
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 540px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </Reveal>
+          </div>
         </section>
 
         {/* 2. Business context/problem + use cases */}
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2">
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
             <Reveal>
-              <span className="section-eyebrow section-eyebrow--light">Where this fits</span>
-              <h2 className="section-heading mt-4 text-ink">{service.problem}</h2>
+              <span className="section-eyebrow section-eyebrow--light mb-5">Where this fits</span>
+              <h2 className="section-heading text-ink">{service.problem}</h2>
               {service.problemDetail && (
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">{service.problemDetail}</p>
+                <p className="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">{service.problemDetail}</p>
               )}
             </Reveal>
             <Reveal delay={80}>
-              <div className="mb-2.5 text-[10.5px] font-bold uppercase tracking-wide text-primary">
-                {service.useCasesLabel ?? "Common use cases"}
+              <div className="card p-6 sm:p-8">
+                <div className="mb-5 text-xs font-semibold uppercase tracking-[0.08em] text-primary">
+                  {service.useCasesLabel ?? "Common use cases"}
+                </div>
+                <ul className="flex flex-col gap-4">
+                  {service.useCases.map((useCase) => (
+                    <li key={useCase} className="flex items-start gap-3 text-base leading-relaxed text-ink-soft">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-chip text-primary">
+                        <Check size={14} strokeWidth={2.5} />
+                      </span>
+                      {useCase}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="flex flex-col gap-2.5">
-                {service.useCases.map((useCase) => (
-                  <li key={useCase} className="flex items-start gap-2.5 text-sm text-ink-muted">
-                    <Check size={15} className="mt-0.5 shrink-0 text-primary" />
-                    {useCase}
-                  </li>
-                ))}
-              </ul>
             </Reveal>
           </div>
         </section>
 
         {/* 3. Capabilities */}
-        <section className="bg-surface-alt px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-5xl">
-            <Reveal className="mb-8">
+        <section className="bg-surface-alt px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="mb-12">
               <SectionHeading
                 heading={service.toolsHeading ?? "Capabilities"}
                 description={service.toolsIntro}
                 align="center"
               />
             </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {service.tools.map((tool, i) => (
-                <Reveal key={tool.name} delay={i * 60}>
+                <Reveal key={tool.name} delay={i * 60} className="h-full">
                   <Card>
-                    <div className="mb-1 text-sm font-bold text-ink">{tool.name}</div>
-                    <p className="text-sm leading-relaxed text-ink-muted">{tool.desc}</p>
+                    <span className="mb-4 block h-1 w-8 rounded-full bg-accent transition-[width] duration-300 group-hover:w-12" />
+                    <h3 className="type-card mb-2 text-ink">{tool.name}</h3>
+                    <p className="text-[15px] leading-relaxed text-ink-muted">{tool.desc}</p>
                   </Card>
                 </Reveal>
               ))}
             </div>
             {service.toolsNote && (
-              <Reveal className="mx-auto mt-8 max-w-2xl text-center">
-                <div className="text-sm font-bold text-ink">{service.toolsNote.heading}</div>
-                <p className="mt-1 text-sm leading-relaxed text-ink-muted">{service.toolsNote.text}</p>
+              <Reveal className="mx-auto mt-12 max-w-2xl text-center">
+                <h3 className="type-card text-ink">{service.toolsNote.heading}</h3>
+                <p className="mt-2 text-base leading-relaxed text-ink-muted">{service.toolsNote.text}</p>
               </Reveal>
             )}
           </div>
         </section>
 
         {/* 4. Technology/platform architecture */}
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-4xl text-center">
-            <Reveal className="mb-8">
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-5xl text-center">
+            <Reveal className="mb-12">
               <SectionHeading
                 heading="How it fits together"
                 description={
@@ -164,56 +180,59 @@ export default async function ServiceDetailPage(props: {
         </section>
 
         {/* 5. Implementation approach + integrations */}
-        <section className="bg-surface-alt px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2">
+        <section className="bg-surface-alt px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
             <Reveal>
               <span className="section-eyebrow section-eyebrow--light">
                 {service.implementationLabel ?? "Implementation approach"}
               </span>
-              <div className="mt-5 flex flex-col gap-4">
+              <ol className="relative mt-8 flex flex-col gap-7">
+                <span aria-hidden="true" className="absolute bottom-4 left-[15px] top-4 w-px bg-border" />
                 {(service.implementation ?? profile.implementation).map((step, i) => (
-                  <div key={step.step} className="flex gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink-inverse text-[11px] font-bold text-on-inverse">
+                  <li key={step.step} className="relative flex gap-5">
+                    <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink-inverse font-[family-name:var(--font-display)] text-sm font-bold text-on-inverse ring-4 ring-surface-alt">
                       {i + 1}
                     </span>
-                    <div>
-                      <div className="text-sm font-bold text-ink">{step.step}</div>
-                      <p className="text-xs leading-relaxed text-ink-muted">{step.detail}</p>
+                    <div className="pt-0.5">
+                      <h3 className="type-card text-ink">{step.step}</h3>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">{step.detail}</p>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </Reveal>
             <Reveal delay={80}>
-              <span className="section-eyebrow section-eyebrow--light">Connects with</span>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {service.integrations.map((integration) => (
-                  <span
-                    key={integration}
-                    className="rounded-lg border border-border bg-surface px-3 py-2 text-xs font-bold text-ink-soft"
-                  >
-                    {integration}
-                  </span>
-                ))}
+              <div className="card p-6 sm:p-8">
+                <span className="section-eyebrow section-eyebrow--light">Connects with</span>
+                <div className="mt-6 flex flex-wrap gap-2.5">
+                  {service.integrations.map((integration) => (
+                    <span
+                      key={integration}
+                      className="rounded-lg border border-border bg-surface-alt px-3.5 py-2 text-sm font-semibold text-ink-soft transition-colors duration-200 hover:border-primary/30 hover:text-ink"
+                    >
+                      {integration}
+                    </span>
+                  ))}
+                </div>
               </div>
             </Reveal>
           </div>
         </section>
 
         {/* 6. Related services */}
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-5xl">
-            <Reveal className="mb-6 text-center">
-              <h2 className="text-lg font-bold text-ink">Related services</h2>
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="mb-12 text-center">
+              <h2 className="type-h2 text-ink">Related services</h2>
             </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((s, i) => (
-                <Reveal key={s.slug} delay={i * 60}>
+                <Reveal key={s.slug} delay={i * 60} className="h-full">
                   <Card href={`/services/${s.slug}`} align="center">
                     <CardIcon>
                       <ServiceIcon icon={s.icon} size={20} />
                     </CardIcon>
-                    <span className="text-sm font-bold text-ink">{s.title}</span>
+                    <span className="type-card text-ink transition-colors duration-200 group-hover:text-primary">{s.title}</span>
                   </Card>
                 </Reveal>
               ))}

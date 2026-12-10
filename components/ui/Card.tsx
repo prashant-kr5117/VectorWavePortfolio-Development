@@ -26,9 +26,9 @@ export function Card({
   align?: "center";
 }) {
   const paddingClasses = {
-    sm: "p-4",
-    md: "p-5",
-    lg: "p-6 sm:p-8",
+    sm: "p-5",
+    md: "p-6",
+    lg: "p-6 sm:p-8 lg:p-9",
   }[padding];
 
   const classes = `group flex h-full flex-col ${
@@ -59,7 +59,7 @@ export function CardIcon({
   tone?: "light" | "inverse";
 }) {
   return (
-    <div className={`card-icon mb-3 ${tone === "inverse" ? "card-icon--inverse" : ""}`}>
+    <div className={`card-icon mb-5 ${tone === "inverse" ? "card-icon--inverse" : ""}`}>
       {children}
     </div>
   );

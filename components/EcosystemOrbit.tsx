@@ -172,8 +172,8 @@ export default function EcosystemOrbit() {
                         : "left-0"
                   } ${isActive ? "visible translate-y-0 opacity-100" : "invisible opacity-0"}`}
                 >
-                  <div className="mb-1 text-[13px] font-bold text-accent">{node.label}</div>
-                  <div className="text-[13px] leading-relaxed text-on-inverse-muted">{node.desc}</div>
+                  <div className="mb-1 text-sm font-bold text-accent">{node.label}</div>
+                  <div className="text-sm leading-relaxed text-on-inverse-muted">{node.desc}</div>
                 </div>
               </div>
             </div>
@@ -193,7 +193,7 @@ export default function EcosystemOrbit() {
             {node.logo || node.photo ? (
               <span className="sr-only">{node.label}</span>
             ) : (
-              <span className="text-[13px] font-bold text-on-inverse">{node.label}</span>
+              <span className="text-sm font-bold text-on-inverse">{node.label}</span>
             )}
           </div>
         ))}

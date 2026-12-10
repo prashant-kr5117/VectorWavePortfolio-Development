@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -33,16 +33,32 @@ export default function Header() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [servicesExpanded, setServicesExpanded] = useState(false);
   const [openPlatform, setOpenPlatform] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+
+  // Adds a soft shadow once the page has scrolled, so the sticky header separates
+  // from content beneath it. Passive listener; state only changes on threshold cross.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     // One consistent behavior sitewide (was `fixed` on the homepage only, `sticky`
     // everywhere else — a confirmed inconsistency, see
     // ai-optimization/reports/STAGE-2-BASELINE-REVIEW.md). `sticky` is used everywhere
     // now, matching the majority of the site's prior behavior.
-    <header className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur transition-colors duration-300">
+    <header
+      className={`sticky top-0 z-50 border-b bg-surface/90 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
+        scrolled
+          ? "border-border/80 shadow-[0_8px_24px_-16px_rgba(11,27,51,0.25)]"
+          : "border-border"
+      }`}
+    >
       <div className="hidden items-center justify-between bg-ink-inverse px-4 py-3 text-on-inverse-muted sm:px-6 lg:flex lg:px-10">
-        <div className="flex items-center gap-6 text-[13px] font-semibold text-[#ffffff]">
+        <div className="flex items-center gap-6 text-sm font-semibold text-[#ffffff]">
           <a
             href="tel:+918791810555"
             className="flex items-center gap-2 transition-colors duration-200 hover:text-accent"
@@ -86,7 +102,7 @@ export default function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => {
             const active =
               pathname === link.href ||
@@ -112,7 +128,7 @@ export default function Header() {
                   <Link
                     href={link.href}
                     onClick={() => setServicesOpen(false)}
-                    className={`relative flex items-center gap-1 py-1 text-[13px] font-bold transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 ${
+                    className={`relative flex items-center gap-1 py-1 text-[15px] font-semibold transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 ${
                       active
                         ? "text-primary after:w-full"
                         : "text-ink-soft hover:text-primary hover:after:w-full after:w-0"
@@ -132,7 +148,7 @@ export default function Header() {
                         : "invisible translate-y-1 scale-[0.98] opacity-0"
                     }`}
                   >
-                    <div className="rounded-2xl border border-border bg-surface p-6 shadow-xl">
+                    <div className="rounded-2xl border border-border bg-surface p-7 shadow-[0_24px_60px_-20px_rgba(11,27,51,0.28)]">
                       <div className="grid grid-cols-4 gap-6">
                         {platforms.map((platform, colIndex) => (
                           <div
@@ -154,7 +170,7 @@ export default function Header() {
                                 iconSize={13}
                                 fallbackBg="rounded-md bg-surface-chip text-primary"
                               />
-                              <span className="text-[11px] font-bold uppercase tracking-wide text-ink-faint">
+                              <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
                                 {platform.name}
                               </span>
                             </div>
@@ -172,7 +188,7 @@ export default function Header() {
                                   >
                                     <ServiceIcon icon={service.icon} size={13} />
                                   </div>
-                                  <div className="text-xs font-bold leading-tight text-ink-soft group-hover/item:text-ink">
+                                  <div className="text-sm font-semibold leading-snug text-ink-soft group-hover/item:text-ink">
                                     {service.title}
                                   </div>
                                 </Link>
@@ -183,13 +199,13 @@ export default function Header() {
                       </div>
 
                       <div className="mt-5 flex items-center justify-between rounded-lg border border-border bg-surface-alt px-4 py-3">
-                        <span className="text-xs text-ink-muted">
+                        <span className="text-sm text-ink-muted">
                           Not sure what you need?
                         </span>
                         <Link
                           href="/services"
                           onClick={() => setServicesOpen(false)}
-                          className="group/cta flex items-center gap-1 text-xs font-bold text-primary transition-colors duration-200"
+                          className="group/cta flex items-center gap-1 text-sm font-semibold text-primary transition-colors duration-200"
                         >
                           Explore Capabilities
                           <ArrowRight
@@ -208,7 +224,7 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-1 text-[13px] font-bold transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 ${
+                className={`relative py-1 text-[15px] font-semibold transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 ${
                   active
                     ? "text-primary after:w-full"
                     : "text-ink-soft hover:text-primary hover:after:w-full after:w-0"
@@ -230,7 +246,7 @@ export default function Header() {
         </div>
 
         <button
-          className="text-ink transition-colors duration-300 active:scale-90 lg:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-xl text-ink transition-[background-color,transform] duration-200 hover:bg-surface-alt active:scale-90 lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
@@ -255,7 +271,7 @@ export default function Header() {
                 return (
                   <div key={link.href}>
                     <div
-                      className={`flex items-center justify-between rounded-md px-2 py-2.5 text-sm font-bold transition-colors duration-200 ${
+                      className={`flex items-center justify-between rounded-lg px-3 py-3 text-base font-semibold transition-colors duration-200 ${
                         active ? "bg-surface-chip text-primary" : "text-ink-soft"
                       }`}
                     >
@@ -270,7 +286,7 @@ export default function Header() {
                         aria-label="Toggle services submenu"
                         aria-expanded={servicesExpanded}
                         onClick={() => setServicesExpanded(!servicesExpanded)}
-                        className="p-1"
+                        className="-m-1 rounded-md p-2"
                       >
                         <ChevronDown
                           size={16}
@@ -296,7 +312,7 @@ export default function Header() {
                                     setOpenPlatform(platformOpen ? null : platform.slug)
                                   }
                                   aria-expanded={platformOpen}
-                                  className="flex w-full items-center justify-between rounded-md px-2 py-2 text-xs font-bold text-ink-muted transition-colors duration-200 hover:bg-surface-alt hover:text-ink"
+                                  className="flex w-full items-center justify-between rounded-lg px-2 py-2.5 text-sm font-semibold text-ink-muted transition-colors duration-200 hover:bg-surface-alt hover:text-ink"
                                 >
                                   <span className="flex items-center gap-2">
                                     <PlatformLogo
@@ -325,7 +341,7 @@ export default function Header() {
                                         <Link
                                           key={service.slug}
                                           href={`/services/${service.slug}`}
-                                          className="rounded-md px-2 py-2 text-[11.5px] font-semibold text-ink-faint transition-colors duration-200 hover:bg-surface-alt hover:text-ink"
+                                          className="rounded-md px-2 py-2 text-sm font-semibold text-ink-faint transition-colors duration-200 hover:bg-surface-alt hover:text-ink"
                                           onClick={() => setOpen(false)}
                                         >
                                           {service.title}
@@ -348,7 +364,7 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`rounded-md px-2 py-2.5 text-sm font-bold transition-colors duration-200 ${
+                  className={`rounded-lg px-3 py-3 text-base font-semibold transition-colors duration-200 ${
                     active
                       ? "bg-surface-chip text-primary"
                       : "text-ink-soft hover:bg-surface-alt"

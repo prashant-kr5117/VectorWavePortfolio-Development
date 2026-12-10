@@ -739,7 +739,7 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "odoo",
     title: "Odoo Accounting",
     short: "Invoicing, reconciliation and reporting that update the moment you sell.",
-    heading: "Odoo Accounting Implementation and Support",
+    heading: "Odoo Accounting",
     intro:
       "We set up Odoo Accounting, Invoicing, and Expenses so your books update the moment a sale, bill, or payment happens. Your finance team stops waiting on exports and month-end clean-ups, and management reads numbers that are already reconciled.",
     problem:
@@ -814,7 +814,7 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "odoo",
     title: "Workforce & HR",
     short: "Recruitment, attendance and reviews without the spreadsheets.",
-    heading: "Odoo HR Implementation for Hiring, Leave, and Performance",
+    heading: "Odoo Workforce & HR",
     intro:
       "We set up Odoo's HR apps so your team manages the full employee journey in one place, from the first job post to the final appraisal. Instead of tracking candidates in email, leave in a shared sheet, and reviews in documents, everything lives in one system that HR and managers both use.",
     problem:
@@ -894,7 +894,7 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "microsoft-365",
     title: "Microsoft 365 & Dynamics Suite",
     short: "Office apps and Dynamics 365 set up to work as one platform.",
-    heading: "Microsoft 365 and Dynamics 365 Implementation",
+    heading: "Microsoft 365 & Dynamics Suite",
     intro:
       "Most businesses already pay for Microsoft 365, but Teams, Outlook, SharePoint, and Dynamics 365 often run as separate tools. We configure them to work as one system, so your team collaborates, sells, and closes the books without moving data between apps by hand.",
     problem:
@@ -974,7 +974,7 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "microsoft-365",
     title: "Dynamics 365 Sales",
     short: "Pipeline and customer data managed right inside Outlook and Teams.",
-    heading: "Dynamics 365 Sales Implementation for Outlook and Teams",
+    heading: "Dynamics 365 Sales",
     intro:
       "We configure Dynamics 365 Sales so your team manages leads and deals from the tools they already open every day. Pipeline updates happen from Outlook and Teams, so there is no extra login to forget and no second sheet to keep in sync.",
     problem:
@@ -1049,7 +1049,7 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "microsoft-365",
     title: "Security & Device Management",
     short: "Enterprise-grade identity, device and threat protection from day one.",
-    heading: "Microsoft Security and Device Management Setup",
+    heading: "Security & Device Management",
     intro:
       "We set up Intune, Entra ID, Defender, and Purview so your laptops, phones, logins, and data are protected under one set of policies. The aim is a business that is secured from the first day, instead of adding tools one at a time after something goes wrong.",
     problem:
@@ -1204,7 +1204,7 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "microsoft-365",
     title: "Dynamics 365 HR",
     short: "Recruitment, leave and performance in one connected system.",
-    heading: "Dynamics 365 Human Resources Implementation",
+    heading: "Dynamics 365 HR",
     intro:
       "We set up Dynamics 365 Human Resources so every employee record, leave request, and review lives in one place, and staff can handle routine requests themselves. Your HR team spends less time answering “how much leave do I have left?” and more time on the work that needs to be done.",
     problem:

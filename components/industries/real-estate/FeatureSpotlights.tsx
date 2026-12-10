@@ -52,7 +52,7 @@ export default function FeatureSpotlights() {
         className="mt-8 grid items-center gap-8 rounded-2xl border border-border bg-surface p-5 sm:p-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12"
       >
         <div key={feature.key} className="animate-[fade-in-up_0.4s_ease-out_backwards]">
-          <div className="text-[11px] font-bold uppercase tracking-wide text-primary">
+          <div className="text-xs font-semibold uppercase tracking-[0.08em] text-primary">
             {feature.title}
           </div>
           <h3 className="mt-2 text-lg font-bold leading-snug text-ink sm:text-xl">
@@ -80,7 +80,7 @@ export default function FeatureSpotlights() {
               <span className="h-2.5 w-2.5 rounded-full bg-border-soft" />
               <span className="h-2.5 w-2.5 rounded-full bg-border-soft" />
             </div>
-            <span className="rounded-full bg-surface px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink-faint">
+            <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
               Sample data
             </span>
           </div>
@@ -116,7 +116,7 @@ function LeadsMock() {
     <div className="grid grid-cols-3 gap-2.5">
       {columns.map((col) => (
         <div key={col.title}>
-          <div className="mb-2 flex items-center justify-between text-[10.5px] font-bold uppercase tracking-wide text-ink-faint">
+          <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
             {col.title}
             <span className="rounded bg-surface px-1.5 text-ink-soft">{col.leads.length}</span>
           </div>
@@ -129,8 +129,8 @@ function LeadsMock() {
                   </span>
                   <span className="h-1.5 flex-1 rounded-full bg-border" />
                 </div>
-                <div className="truncate text-[10.5px] font-bold text-ink-soft">{unit}</div>
-                <div className="mt-1 inline-block rounded bg-accent/10 px-1.5 py-0.5 text-[9.5px] font-bold text-accent-hover">
+                <div className="truncate text-xs font-bold text-ink-soft">{unit}</div>
+                <div className="mt-1 inline-block rounded bg-accent/10 px-1.5 py-0.5 text-xs font-bold text-accent-hover">
                   {source}
                 </div>
               </div>
@@ -160,19 +160,19 @@ function VisitsMock() {
         {visits.map((v) => (
           <div key={v.day} className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2">
             <div className="w-9 text-center">
-              <div className="text-[10px] font-bold uppercase text-ink-faint">{v.day}</div>
+              <div className="text-xs font-bold uppercase text-ink-faint">{v.day}</div>
               <div className="text-xs font-bold text-ink">{v.time}</div>
             </div>
             <span className="h-1.5 flex-1 rounded-full bg-border" />
-            <span className={`rounded-full px-2 py-0.5 text-[9.5px] font-bold ${v.tone}`}>{v.status}</span>
+            <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${v.tone}`}>{v.status}</span>
           </div>
         ))}
       </div>
       <div className="flex flex-col justify-center gap-2">
-        <div className="text-[10.5px] font-bold uppercase tracking-wide text-ink-faint">Visit → Booking</div>
+        <div className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">Visit → Booking</div>
         {funnel.map((f) => (
           <div key={f.label} className="mx-auto w-full" style={{ maxWidth: `${f.value}%`, minWidth: "55%" }}>
-            <div className="rounded-md bg-primary px-3 py-2 text-center text-[11px] font-bold text-white" style={{ opacity: 0.45 + f.value / 180 }}>
+            <div className="rounded-md bg-primary px-3 py-2 text-center text-xs font-bold text-white" style={{ opacity: 0.45 + f.value / 180 }}>
               {f.label}
             </div>
           </div>
@@ -188,7 +188,7 @@ function InventoryMock() {
   const tone = { a: "bg-success", h: "bg-amber-400", s: "bg-error/80" } as const;
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold text-ink-soft">
+      <div className="mb-3 flex flex-wrap items-center gap-1.5 text-xs font-bold text-ink-soft">
         <span className="rounded bg-surface px-2 py-0.5">Project Skyline</span>›
         <span className="rounded bg-surface px-2 py-0.5">Tower B</span>›
         <span className="rounded bg-primary px-2 py-0.5 text-white">Floors 1–5</span>
@@ -196,11 +196,11 @@ function InventoryMock() {
       <div className="flex flex-col gap-1.5">
         {floors.map((row, i) => (
           <div key={i} className="flex items-center gap-1.5">
-            <span className="w-7 text-[10px] font-bold text-ink-faint">F{floors.length - i}</span>
+            <span className="w-7 text-xs font-bold text-ink-faint">F{floors.length - i}</span>
             {row.split("").map((u, j) => (
               <span
                 key={j}
-                className={`flex h-7 flex-1 items-center justify-center rounded text-[9.5px] font-bold text-white ${tone[u as keyof typeof tone]}`}
+                className={`flex h-7 flex-1 items-center justify-center rounded text-xs font-bold text-white ${tone[u as keyof typeof tone]}`}
               >
                 {floors.length - i}0{j + 1}
               </span>
@@ -208,7 +208,7 @@ function InventoryMock() {
           </div>
         ))}
       </div>
-      <div className="mt-3 flex gap-4 text-[10.5px] font-bold text-ink-muted">
+      <div className="mt-3 flex gap-4 text-xs font-bold text-ink-muted">
         <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-success" />Available</span>
         <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-amber-400" />On hold</span>
         <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-error/80" />Sold</span>
@@ -227,24 +227,24 @@ function BookingMock() {
           </span>
           <div>
             <div className="text-xs font-bold text-ink">Booking #BK-1042</div>
-            <div className="text-[10.5px] text-ink-muted">Tower B · Unit 402 · 3 BHK</div>
+            <div className="text-xs text-ink-muted">Tower B · Unit 402 · 3 BHK</div>
           </div>
         </div>
-        <span className="rounded-full bg-success-surface px-2 py-0.5 text-[9.5px] font-bold text-success">Confirmed</span>
+        <span className="rounded-full bg-success-surface px-2 py-0.5 text-xs font-bold text-success">Confirmed</span>
       </div>
       <div className="grid grid-cols-2 gap-3 py-3">
         {["KYC documents", "Agreement draft"].map((d) => (
-          <div key={d} className="flex items-center gap-2 rounded-lg bg-surface-alt px-2.5 py-2 text-[10.5px] font-bold text-ink-soft">
+          <div key={d} className="flex items-center gap-2 rounded-lg bg-surface-alt px-2.5 py-2 text-xs font-bold text-ink-soft">
             <FileText size={13} className="text-primary" /> {d}
           </div>
         ))}
       </div>
-      <div className="text-[10.5px] font-bold uppercase tracking-wide text-ink-faint">Payment plan</div>
+      <div className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">Payment plan</div>
       <div className="mt-2 flex gap-1.5">
         {["Booking", "Agreement", "Slab 1", "Slab 2", "Possession"].map((s, i) => (
           <div key={s} className="flex-1">
             <div className={`h-1.5 rounded-full ${i < 2 ? "bg-primary" : "bg-border"}`} />
-            <div className="mt-1 truncate text-[9px] font-bold text-ink-faint">{s}</div>
+            <div className="mt-1 truncate text-xs font-bold text-ink-faint">{s}</div>
           </div>
         ))}
       </div>
@@ -269,7 +269,7 @@ function CollectionsMock() {
         ].map(([label, value]) => (
           <div key={label} className="rounded-lg border border-border bg-surface px-3 py-2">
             <div className="text-sm font-bold text-ink">{value}</div>
-            <div className="text-[10px] text-ink-muted">{label}</div>
+            <div className="text-xs text-ink-muted">{label}</div>
           </div>
         ))}
       </div>
@@ -279,9 +279,9 @@ function CollectionsMock() {
       <div className="flex flex-col gap-1.5">
         {rows.map((r) => (
           <div key={r.unit} className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2">
-            <span className="w-12 text-[11px] font-bold text-ink">{r.unit}</span>
+            <span className="w-12 text-xs font-bold text-ink">{r.unit}</span>
             <span className="h-1.5 flex-1 rounded-full bg-border" />
-            <span className={`rounded-full px-2 py-0.5 text-[9.5px] font-bold ${r.tone}`}>{r.status}</span>
+            <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.tone}`}>{r.status}</span>
           </div>
         ))}
       </div>

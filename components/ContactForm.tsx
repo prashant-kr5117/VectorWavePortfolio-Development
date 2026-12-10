@@ -38,7 +38,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
+    <div className="card p-6 sm:p-8 lg:p-10">
       <div
         className={`grid overflow-hidden transition-[grid-template-rows] duration-500 ease-in-out ${
           status === "sent" ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
@@ -46,11 +46,11 @@ export default function ContactForm() {
       >
         <div className="overflow-hidden">
           <div className="flex flex-col items-center gap-3 py-6 text-center">
-            <CheckCircle size={36} className="text-primary" />
-            <p className="text-sm font-bold text-ink">
+            <CheckCircle size={40} className="text-success" />
+            <p className="type-card text-ink">
               Thanks, your message is on its way.
             </p>
-            <p className="text-xs text-ink-muted">
+            <p className="text-sm text-ink-muted">
               We&apos;ll get back to you within 24 hours.
             </p>
           </div>
@@ -63,8 +63,8 @@ export default function ContactForm() {
           status === "sent" ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
         }`}
       >
-        <div className="flex flex-col gap-4 overflow-hidden">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="-m-1 flex flex-col gap-5 overflow-hidden p-1">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="firstName" className="form-label">
                 First name

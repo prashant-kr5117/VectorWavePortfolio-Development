@@ -30,7 +30,7 @@ export default function BlogGrid({ posts: allPosts }: { posts: BlogPost[] }) {
 
   return (
     <div>
-      <div className="mb-6 flex justify-center">
+      <div className="mb-8 flex justify-center">
         <div className="relative w-full max-w-md">
           <label htmlFor="blog-search" className="sr-only">
             Search articles
@@ -38,7 +38,7 @@ export default function BlogGrid({ posts: allPosts }: { posts: BlogPost[] }) {
           <Search
             size={16}
             aria-hidden="true"
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint"
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint"
           />
           <input
             id="blog-search"
@@ -46,7 +46,7 @@ export default function BlogGrid({ posts: allPosts }: { posts: BlogPost[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles"
-            className="form-control rounded-full pl-10"
+            className="form-control rounded-full pl-11"
           />
         </div>
       </div>
@@ -56,7 +56,7 @@ export default function BlogGrid({ posts: allPosts }: { posts: BlogPost[] }) {
           <button
             key={cat}
             onClick={() => setActive(cat)}
-            className={`rounded-full border px-4 py-1.5 text-xs font-bold transition-colors duration-200 ${
+            className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
               active === cat
                 ? "border-primary bg-surface-chip text-primary"
                 : "border-border text-ink-soft hover:border-primary hover:text-primary"
@@ -70,16 +70,16 @@ export default function BlogGrid({ posts: allPosts }: { posts: BlogPost[] }) {
       {featured && (
         <Link
           href={`/blog/${featured.slug}`}
-          className="group mb-10 flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg sm:flex-row"
+          className="card-interactive group mb-12 flex flex-col overflow-hidden md:flex-row"
         >
           {featured.image ? (
-            <div className="relative h-48 overflow-hidden sm:h-auto sm:min-h-56 sm:w-80 sm:shrink-0">
+            <div className="img-zoom relative h-56 md:h-auto md:min-h-72 md:w-[44%] md:shrink-0">
               <Image
                 src={featured.image}
                 alt={featured.imageAlt ?? featured.title}
                 fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-                sizes="(min-width: 640px) 320px, 100vw"
+                className="object-cover"
+                sizes="(min-width: 768px) 500px, 100vw"
                 priority
               />
             </div>
@@ -88,17 +88,17 @@ export default function BlogGrid({ posts: allPosts }: { posts: BlogPost[] }) {
               <BlogIcon icon={featured.icon} size={48} />
             </HoverGlow>
           )}
-          <div className="flex flex-1 flex-col justify-center p-6">
-            <span className="mb-2 inline-block w-fit rounded-full bg-surface-chip px-3 py-1 text-[10px] font-bold text-primary">
+          <div className="flex flex-1 flex-col justify-center p-7 lg:p-10">
+            <span className="mb-4 inline-block w-fit rounded-full bg-surface-chip px-3 py-1 text-xs font-semibold text-primary">
               Latest &middot; {featured.category}
             </span>
-            <h2 className="mb-2 text-lg font-bold leading-snug text-ink">
+            <h2 className="type-h3 mb-3 text-ink transition-colors duration-200 group-hover:text-primary">
               {featured.title}
             </h2>
-            <p className="mb-4 line-clamp-2 text-sm text-ink-muted">
+            <p className="mb-6 line-clamp-3 text-base leading-relaxed text-ink-muted">
               {featured.excerpt}
             </p>
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-ink-faint">
+            <div className="flex flex-wrap items-center gap-4 text-sm text-ink-faint">
               <span className="flex items-center gap-1">
                 <User size={12} /> {featured.author}
               </span>
@@ -108,7 +108,7 @@ export default function BlogGrid({ posts: allPosts }: { posts: BlogPost[] }) {
               <span className="flex items-center gap-1">
                 <Clock size={12} /> {featured.readTime}
               </span>
-              <span className="ml-auto flex items-center gap-1 text-xs font-bold text-primary">
+              <span className="ml-auto flex items-center gap-1 text-sm font-semibold text-primary">
                 Read article
                 <ArrowRight
                   size={14}
@@ -129,12 +129,12 @@ export default function BlogGrid({ posts: allPosts }: { posts: BlogPost[] }) {
           {filtered.map((post) => (
             <Card key={post.slug} href={`/blog/${post.slug}`} padding="sm" className="overflow-hidden !p-0">
               {post.image ? (
-                <div className="relative h-40 shrink-0 overflow-hidden">
+                <div className="img-zoom relative aspect-[16/9] shrink-0">
                   <Image
                     src={post.image}
                     alt={post.imageAlt ?? post.title}
                     fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover"
                     sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, 100vw"
                   />
                 </div>
@@ -143,17 +143,17 @@ export default function BlogGrid({ posts: allPosts }: { posts: BlogPost[] }) {
                   <BlogIcon icon={post.icon} size={36} />
                 </div>
               )}
-              <div className="flex flex-1 flex-col p-5">
-                <span className="mb-2 inline-block w-fit rounded-full bg-surface-chip px-3 py-1 text-[10px] font-bold text-primary">
+              <div className="flex flex-1 flex-col p-6">
+                <span className="mb-3 inline-block w-fit rounded-full bg-surface-chip px-3 py-1 text-xs font-semibold text-primary">
                   {post.category}
                 </span>
-                <h3 className="mb-2 text-sm font-bold leading-snug text-ink">
+                <h3 className="type-card mb-2 text-ink transition-colors duration-200 group-hover:text-primary">
                   {post.title}
                 </h3>
-                <p className="mb-4 line-clamp-3 flex-1 text-xs leading-relaxed text-ink-muted">
+                <p className="mb-5 line-clamp-3 flex-1 text-[15px] leading-relaxed text-ink-muted">
                   {post.excerpt}
                 </p>
-                <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-3 text-[10px] text-ink-faint">
+                <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-4 text-sm text-ink-faint">
                   <span className="flex items-center gap-1">
                     <User size={12} /> {post.author}
                   </span>

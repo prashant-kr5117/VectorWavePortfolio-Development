@@ -44,10 +44,10 @@ export default function TechnologyAndIndustry() {
         </div>
 
         <Reveal className="mt-16 border-t border-on-inverse-border pt-10 lg:mt-20">
-          <h3 className="max-w-xl text-lg font-bold text-on-inverse sm:text-xl">
+          <h3 className="type-h3 max-w-xl text-on-inverse">
             One transformation approach.
           </h3>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-on-inverse-muted">
+          <p className="type-lead mt-4 max-w-3xl text-on-inverse-muted">
             We have worked across manufacturing, technology, services,
             healthcare, education and trading businesses. Because client
             confidentiality matters, we showcase our industry and
@@ -59,17 +59,17 @@ export default function TechnologyAndIndustry() {
         <TechnologyEcosystemVisual />
 
         <Reveal className="mt-16 lg:mt-20">
-          <h2 className="max-w-lg text-xl font-bold leading-snug text-on-inverse sm:text-2xl">
+          <h2 className="max-w-lg type-h2 text-on-inverse">
             Data isn&apos;t the finish line.
             <br />
             <span className="text-on-inverse-muted">Decision is.</span>
           </h2>
 
-          <div className="mt-7 flex flex-wrap items-center gap-2">
+          <div className="mt-8 flex flex-wrap items-center gap-2">
             {visibilityChain.map((step, i) => (
               <span key={step} className="flex items-center gap-2">
                 {i > 0 && <ArrowRight size={12} className="shrink-0 text-on-inverse-faint" />}
-                <span className="whitespace-nowrap rounded-md border border-on-inverse-border bg-white/5 px-3.5 py-2 text-sm font-bold text-on-inverse">
+                <span className="whitespace-nowrap rounded-lg border border-on-inverse-border bg-white/5 px-4 py-2 text-sm font-bold text-on-inverse">
                   {step}
                 </span>
               </span>
@@ -80,7 +80,7 @@ export default function TechnologyAndIndustry() {
             {visibilityQuestions.map((q) => (
               <div
                 key={q}
-                className="border-t border-on-inverse-border py-3.5 text-[15px] italic text-on-inverse-muted last:border-b"
+                className="border-t border-on-inverse-border py-4 text-base italic text-on-inverse-muted transition-colors duration-200 last:border-b hover:text-on-inverse sm:text-lg"
               >
                 &ldquo;{q}&rdquo;
               </div>

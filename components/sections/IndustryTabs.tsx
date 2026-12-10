@@ -24,17 +24,17 @@ export default function IndustryTabs() {
   return (
     <div>
       <Reveal delay={100}>
-        <span className="inline-flex items-center gap-2 rounded-full border border-on-inverse-border bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-accent">
+        <span className="section-eyebrow section-eyebrow--inverse">
           Industry experience
         </span>
-        <h2 className="mt-4 text-xl font-bold leading-snug text-on-inverse sm:text-2xl">
+        <h2 className="mt-5 type-h2 text-on-inverse">
           Different industries.
           <br />
           <span className="text-on-inverse-muted">Different processes.</span>
         </h2>
       </Reveal>
 
-      <div aria-label="Industries" className="mt-7 flex flex-col">
+      <div aria-label="Industries" className="mt-10 flex flex-col">
         {industries.map((ind, i) => {
           const isActive = i === activeIndustry;
           return (
@@ -49,8 +49,8 @@ export default function IndustryTabs() {
                 <span className="flex items-center gap-2.5">
                   <ind.icon size={16} className={isActive ? "text-accent" : "text-on-inverse-faint"} />
                   <span
-                    className={`text-base font-bold transition-colors duration-200 ${
-                      isActive ? "text-on-inverse" : "text-on-inverse-muted"
+                    className={`font-[family-name:var(--font-display)] text-lg font-bold transition-colors duration-200 ${
+                      isActive ? "text-on-inverse" : "text-on-inverse-muted hover:text-on-inverse"
                     }`}
                   >
                     {ind.title}
@@ -71,16 +71,16 @@ export default function IndustryTabs() {
               >
                 <div className="overflow-hidden">
                   <div className="pb-5 pl-[26px]">
-                    <p className="text-[15px] leading-relaxed text-on-inverse">{ind.model}</p>
+                    <p className="text-base leading-relaxed text-on-inverse">{ind.model}</p>
 
-                    <div className="mt-3.5 text-xs font-bold uppercase tracking-wide text-accent">
+                    <div className="mt-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
                       Key processes
                     </div>
                     <p className="mt-1.5 text-sm leading-relaxed text-on-inverse-muted">
                       {ind.caps.join(" · ")}
                     </p>
 
-                    <div className="mt-3.5 text-xs font-bold uppercase tracking-wide text-accent">
+                    <div className="mt-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
                       Management visibility
                     </div>
                     <p className="mt-1.5 text-sm leading-relaxed text-on-inverse-muted">
@@ -89,7 +89,7 @@ export default function IndustryTabs() {
 
                     {ind.flow && (
                       <>
-                        <div className="mt-3.5 text-xs font-bold uppercase tracking-wide text-accent">
+                        <div className="mt-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
                           Signature process
                         </div>
                         <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
@@ -107,10 +107,10 @@ export default function IndustryTabs() {
 
                     <Link
                       href={`/industries/${ind.slug}`}
-                      className="group/link mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-accent"
+                      className="group/link mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-accent"
                     >
                       Explore {ind.title} solutions
-                      <ArrowRight size={12} className="transition-transform duration-200 group-hover/link:translate-x-0.5" />
+                      <ArrowRight size={14} className="transition-transform duration-200 group-hover/link:translate-x-1" />
                     </Link>
                   </div>
                 </div>

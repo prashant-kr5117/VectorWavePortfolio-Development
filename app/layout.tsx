@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import SiteChrome from "@/components/SiteChrome";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
 import "./globals.css";
@@ -12,6 +13,17 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// Display face for headings. Self-hosted (next/font/local) rather than loaded through
+// next/font/google, because Google font downloads fail on the Hostinger build servers
+// (see app/services/zoho-bundled-suite/_components/fonts.ts). Same file that page uses.
+const manrope = localFont({
+  src: "./fonts/manrope-latin-wght.woff2",
+  weight: "600 800",
+  style: "normal",
+  display: "swap",
+  variable: "--font-manrope",
 });
 
 export const metadata: Metadata = {
@@ -36,7 +48,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} h-full antialiased`}
     >
       {/* Footer is now rendered once, in SiteChrome, instead of individually by every
           page (was a confirmed landmine — a new page that forgot the line would silently

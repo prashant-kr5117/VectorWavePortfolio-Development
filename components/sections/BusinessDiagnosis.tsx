@@ -43,11 +43,11 @@ export default function BusinessDiagnosis() {
   return (
     <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-3xl">
-        <Reveal className="mb-10">
-          <span className="inline-flex items-center gap-2 rounded-full bg-surface-chip px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-primary">
+        <Reveal className="mb-12">
+          <span className="section-eyebrow section-eyebrow--light">
             Business diagnosis
           </span>
-          <h2 className="mt-4 text-xl font-bold text-ink sm:text-2xl">
+          <h2 className="mt-5 type-h2 text-ink">
             Where business systems break down.
           </h2>
         </Reveal>
@@ -61,37 +61,37 @@ export default function BusinessDiagnosis() {
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 py-5 text-left text-[15px] font-bold text-ink sm:text-base"
+                  className="group flex w-full items-center justify-between gap-4 py-6 text-left font-[family-name:var(--font-display)] text-lg font-semibold text-ink transition-colors duration-200 hover:text-primary sm:text-xl"
                 >
                   &ldquo;{item.q}&rdquo;
                   <Plus
-                    size={16}
-                    className={`shrink-0 text-ink-faint transition-transform duration-300 ${
+                    size={20}
+                    className={`shrink-0 text-ink-faint transition-[transform,color] duration-300 group-hover:text-primary ${
                       isOpen ? "rotate-45" : ""
                     }`}
                   />
                 </button>
                 <div
-                  className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-in-out ${
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="flex flex-wrap gap-6 pb-6 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                    <div className="grid gap-6 pb-8 text-base leading-relaxed text-ink-muted sm:grid-cols-3">
                       <div>
-                        <b className="mb-1 block text-xs font-bold uppercase tracking-wide text-primary">
+                        <b className="mb-1 block text-xs font-semibold uppercase tracking-[0.08em] text-primary">
                           Diagnosis
                         </b>
                         {item.d}
                       </div>
                       <div>
-                        <b className="mb-1 block text-xs font-bold uppercase tracking-wide text-primary">
+                        <b className="mb-1 block text-xs font-semibold uppercase tracking-[0.08em] text-primary">
                           Business impact
                         </b>
                         {item.i}
                       </div>
                       <div>
-                        <b className="mb-1 block text-xs font-bold uppercase tracking-wide text-primary">
+                        <b className="mb-1 block text-xs font-semibold uppercase tracking-[0.08em] text-primary">
                           Possible system response
                         </b>
                         {item.s}

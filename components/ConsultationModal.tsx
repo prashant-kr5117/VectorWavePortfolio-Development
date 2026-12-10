@@ -136,21 +136,21 @@ export function ConsultationModalProvider({
             role="dialog"
             aria-modal="true"
             aria-labelledby="consultation-modal-title"
-            className={`relative w-full max-w-lg transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+            className={`relative w-full max-w-xl transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               visible
                 ? "translate-y-0 scale-100 opacity-100"
-                : "translate-y-4 scale-95 opacity-0"
+                : "translate-y-4 scale-[0.97] opacity-0"
             }`}
           >
-            <div className="mb-3 flex items-start justify-between gap-4">
+            <div className="mb-4 flex items-start justify-between gap-4">
               <div>
                 <h2
                   id="consultation-modal-title"
-                  className="text-sm font-bold text-on-inverse"
+                  className="type-h3 text-on-inverse"
                 >
                   Book your free audit
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-on-inverse-muted">
+                <p className="mt-2 text-sm leading-relaxed text-on-inverse-muted">
                   A short review of your Sales, Finance, Marketing and Supply
                   Chain processes &mdash; across Zoho and Odoo ERP, custom
                   development and agentic AI.
@@ -160,7 +160,7 @@ export function ConsultationModalProvider({
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className="shrink-0 rounded-full bg-surface/90 p-1.5 text-ink-muted shadow-md backdrop-blur transition-colors duration-200 hover:bg-surface hover:text-ink"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface/90 text-ink-muted shadow-md backdrop-blur transition-[background-color,color,transform] duration-200 hover:rotate-90 hover:bg-surface hover:text-ink"
               >
                 <X size={18} />
               </button>

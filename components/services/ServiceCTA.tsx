@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import HoverGlow from "@/components/HoverGlow";
 import BookConsultationButton from "@/components/BookConsultationButton";
@@ -29,16 +30,16 @@ export default function ServiceCTA({
   const profile = getPlatformProfile(platform);
 
   return (
-    <section className="px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+    <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
       <Reveal>
-        <HoverGlow className="rounded-2xl border border-border bg-ink-inverse px-6 py-14 text-center transition-all duration-300 hover:border-accent/50 sm:px-10">
-          <h2 className="text-lg font-bold text-on-inverse sm:text-xl">{heading ?? profile.ctaHeading}</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-on-inverse-muted">
+        <HoverGlow className="mx-auto max-w-6xl rounded-3xl border border-border bg-ink-inverse px-6 py-16 text-center transition-colors duration-300 hover:border-accent/50 sm:px-12 lg:py-20">
+          <h2 className="type-h2 mx-auto max-w-2xl text-on-inverse">{heading ?? profile.ctaHeading}</h2>
+          <p className="type-lead mx-auto mt-5 max-w-2xl text-on-inverse-muted">
             {text ??
               `Tell us about your ${serviceTitle.toLowerCase()} requirements and we'll map out how it fits with what you already run.`}
           </p>
-          <BookConsultationButton className="btn btn-primary btn--md mt-5">
-            {label ?? profile.ctaLabel}
+          <BookConsultationButton className="btn btn-primary btn--md mt-10">
+            {label ?? profile.ctaLabel} <ArrowRight size={16} />
           </BookConsultationButton>
         </HoverGlow>
       </Reveal>

@@ -22,12 +22,12 @@ export default function IndustryFAQ({ faqs }: { faqs: { q: string; a: string }[]
               type="button"
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 py-5 text-left text-sm font-bold text-ink sm:text-base"
+              className="group flex w-full items-center justify-between gap-4 py-6 text-left font-[family-name:var(--font-display)] text-base font-semibold text-ink transition-colors duration-200 hover:text-primary sm:text-lg"
             >
               {item.q}
               <Plus
-                size={16}
-                className={`shrink-0 text-ink-faint transition-transform duration-300 ${
+                size={20}
+                className={`shrink-0 text-ink-faint transition-[transform,color] duration-300 group-hover:text-primary ${
                   isOpen ? "rotate-45" : ""
                 }`}
               />
@@ -38,7 +38,7 @@ export default function IndustryFAQ({ faqs }: { faqs: { q: string; a: string }[]
               }`}
             >
               <div className="overflow-hidden">
-                <p className="pb-6 text-sm leading-relaxed text-ink-muted">{item.a}</p>
+                <p className="measure pb-7 text-base leading-relaxed text-ink-muted">{item.a}</p>
               </div>
             </div>
           </Reveal>

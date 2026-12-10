@@ -62,17 +62,17 @@ export default function TechPlatformTabs() {
   return (
     <div>
       <Reveal>
-        <span className="inline-flex items-center gap-2 rounded-full border border-on-inverse-border bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-accent">
+        <span className="section-eyebrow section-eyebrow--inverse">
           Technology
         </span>
-        <h2 className="mt-4 text-xl font-bold leading-snug text-on-inverse sm:text-2xl">
+        <h2 className="mt-5 type-h2 text-on-inverse">
           Technology should fit the business.
           <br />
           <span className="text-on-inverse-muted">Not the other way around.</span>
         </h2>
       </Reveal>
 
-      <div role="tablist" aria-label="Technology platforms" className="mt-7 flex flex-col">
+      <div role="tablist" aria-label="Technology platforms" className="mt-10 flex flex-col">
         {techPlatforms.map((t, i) => {
           const isActive = i === activeTech;
           return (
@@ -86,11 +86,11 @@ export default function TechPlatformTabs() {
                 onClick={() => setActiveTech(i)}
                 onMouseEnter={() => setActiveTech(i)}
                 onFocus={() => setActiveTech(i)}
-                className="group block w-full scroll-mt-24 py-4 text-left"
+                className="group block w-full scroll-mt-24 py-5 text-left"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`text-base font-bold transition-colors duration-200 ${
+                    className={`font-[family-name:var(--font-display)] text-lg font-bold transition-colors duration-200 ${
                       isActive ? "text-on-inverse" : "text-on-inverse-muted group-hover:text-on-inverse"
                     }`}
                   >
@@ -103,7 +103,7 @@ export default function TechPlatformTabs() {
                     }`}
                   />
                 </div>
-                <span className="mt-0.5 block text-[13px] text-on-inverse-muted">{t.tagline}</span>
+                <span className="mt-0.5 block text-sm text-on-inverse-muted">{t.tagline}</span>
               </button>
 
               <div
@@ -114,7 +114,7 @@ export default function TechPlatformTabs() {
                 <div className="overflow-hidden">
                   <div className="pb-5">
                     {t.badge && (
-                      <span className="inline-block rounded-full bg-accent px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-ink">
+                      <span className="inline-block rounded-full bg-accent px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-ink">
                         {t.badge}
                       </span>
                     )}
@@ -130,12 +130,12 @@ export default function TechPlatformTabs() {
                       ))}
                     </div>
 
-                    <p className="mt-3 text-sm leading-relaxed text-on-inverse-muted">{t.fit}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-on-inverse-muted">{t.fit}</p>
 
                     {t.href && (
                       <Link
                         href={t.href}
-                        className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-accent hover:underline"
+                        className="btn-text mt-4 inline-flex items-center text-sm !text-accent"
                       >
                         View related services
                         <ArrowRight size={12} />

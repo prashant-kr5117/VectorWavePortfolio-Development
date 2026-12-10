@@ -67,33 +67,33 @@ export default function ContactPage() {
     <>
       <JsonLd data={contactJsonLd} />
       <main className="flex-1">
-        <section className="bg-surface-alt px-4 py-14 text-center sm:px-6 sm:py-16">
-          <Reveal>
+        <section className="bg-surface-alt px-4 py-20 text-center sm:px-6 sm:py-24">
+          <Reveal className="mx-auto max-w-3xl">
             <span className="section-eyebrow section-eyebrow--light">Contact us</span>
-            <h1 className="mx-auto mt-5 max-w-xl text-[26px] font-bold leading-tight text-ink sm:text-3xl">
+            <h1 className="type-h1 mx-auto mt-6 max-w-2xl text-ink">
               Powering intelligent business flow
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-sm text-ink-muted sm:text-base">
+            <p className="type-lead mx-auto mt-6 max-w-2xl text-ink-muted">
               Connect with our experts to get customized, high-impact digital
               solutions tailored to help your business scale efficiently.
             </p>
           </Reveal>
         </section>
 
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
           <div className="mx-auto max-w-6xl">
-            <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mb-14 grid grid-cols-1 gap-5 sm:grid-cols-3">
               {contactMethods.map((m, i) => (
-                <Reveal key={m.title} delay={i * 60}>
+                <Reveal key={m.title} delay={i * 60} className="h-full">
                   <Card align="center">
                     <CardIcon>
                       <m.icon size={20} />
                     </CardIcon>
-                    <div className="mb-1 text-sm font-bold text-ink">{m.title}</div>
-                    <p className="mb-3 text-xs leading-relaxed text-ink-muted">{m.desc}</p>
+                    <h2 className="type-card mb-2 text-ink">{m.title}</h2>
+                    <p className="mb-5 flex-1 text-sm leading-relaxed text-ink-muted">{m.desc}</p>
                     <a
                       href={m.href ?? "#"}
-                      className="text-xs font-bold text-primary transition-colors duration-200 hover:text-link-deep"
+                      className="text-sm font-semibold text-primary transition-colors duration-200 hover:text-link-deep"
                     >
                       {m.action} &rarr;
                     </a>
@@ -102,16 +102,16 @@ export default function ContactPage() {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
               <Reveal>
                 <ContactForm />
               </Reveal>
               <Reveal delay={100}>
-                <div className="card h-full bg-surface-alt p-6 sm:p-8">
-                  <h2 className="mb-4 text-sm font-bold text-ink">
+                <div className="card h-full bg-surface-alt p-6 sm:p-8 lg:p-10">
+                  <h2 className="type-h3 mb-6 text-ink">
                     Our office location
                   </h2>
-                  <div className="flex items-start gap-3 text-sm text-ink-muted">
+                  <div className="flex items-start gap-3 text-[15px] leading-relaxed text-ink-muted">
                     <MapPin size={18} className="mt-0.5 shrink-0 text-primary" />
                     <span>
                       GOLDEN-I, Office No 1034-1035, 10th Floor, Tower 3, Plot
@@ -119,7 +119,7 @@ export default function ContactPage() {
                       Pradesh 201318, India
                     </span>
                   </div>
-                  <div className="mt-3 flex items-center gap-3 text-sm text-ink-muted">
+                  <div className="mt-4 flex items-center gap-3 text-[15px] text-ink-muted">
                     <Mail size={18} className="shrink-0 text-primary" />
                     <a
                       href="mailto:admin@vectorwavetechnologies.com"
@@ -128,7 +128,7 @@ export default function ContactPage() {
                       admin@vectorwavetechnologies.com
                     </a>
                   </div>
-                  <div className="mt-3 flex items-center gap-3 text-sm text-ink-muted">
+                  <div className="mt-4 flex items-center gap-3 text-[15px] text-ink-muted">
                     <Phone size={18} className="shrink-0 text-primary" />
                     <a
                       href="tel:+918791810555"
@@ -138,7 +138,7 @@ export default function ContactPage() {
                     </a>
                   </div>
 
-                  <div className="mt-5 overflow-hidden rounded-xl border border-border">
+                  <div className="mt-7 overflow-hidden rounded-2xl border border-border">
                     <iframe
                       src={OFFICE_MAP_EMBED_SRC}
                       title="VectorWave Technologies office location on Google Maps"
@@ -152,7 +152,7 @@ export default function ContactPage() {
                     href={OFFICE_MAP_DIRECTIONS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-primary transition-colors duration-200 hover:text-link-deep"
+                    className="btn-text mt-4 inline-flex items-center text-sm"
                   >
                     Get directions
                     <ArrowRight size={13} />

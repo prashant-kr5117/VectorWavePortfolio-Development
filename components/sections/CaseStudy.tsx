@@ -49,7 +49,7 @@ export default function CaseStudy({
   return (
     <section className="bg-surface-alt px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-6xl">
-        <Reveal className="mb-10 text-center">
+        <Reveal className="mb-12 text-center">
           <SectionHeading
             eyebrow="Real client, verified work"
             heading="Case study: Maxvill"
@@ -59,8 +59,8 @@ export default function CaseStudy({
           />
         </Reveal>
 
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
-          <Reveal className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border bg-ink-inverse shadow-xl">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <Reveal from="left" className="relative aspect-video w-full overflow-hidden rounded-3xl border border-border bg-ink-inverse shadow-[0_30px_60px_-30px_rgba(11,27,51,0.45)]">
             {playing ? (
               <video
                 className="h-full w-full"
@@ -85,14 +85,14 @@ export default function CaseStudy({
                     alt=""
                     fill
                     sizes="(max-width: 1024px) 100vw, 560px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   />
                 ) : (
                   <span className="absolute inset-0 bg-gradient-to-br from-ink-inverse to-ink-inverse-alt" />
                 )}
                 <span className="absolute inset-0 bg-black/30 transition-colors duration-300 group-hover:bg-black/40" />
                 <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-ink shadow-lg transition-transform duration-300 group-hover:scale-110">
+                  <span className="flex h-18 w-18 items-center justify-center rounded-full bg-white/95 text-ink shadow-lg ring-8 ring-white/20 transition-transform duration-300 group-hover:scale-110">
                     <Play size={26} className="ml-1 fill-current" />
                   </span>
                 </span>
@@ -101,29 +101,29 @@ export default function CaseStudy({
           </Reveal>
 
           <Reveal delay={100} className="flex flex-col">
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-6">
               {beats.map((beat) => (
-                <div key={beat.label} className="border-t border-border pt-4 first:border-t-0 first:pt-0">
-                  <div className="mb-1 text-xs font-bold uppercase tracking-wide text-primary">
+                <div key={beat.label} className="border-t border-border pt-5 first:border-t-0 first:pt-0">
+                  <div className="mb-1 text-xs font-semibold uppercase tracking-[0.08em] text-primary">
                     {beat.label}
                   </div>
-                  <p className="text-[15px] leading-relaxed text-ink-muted">{beat.text}</p>
+                  <p className="text-base leading-relaxed text-ink-muted">{beat.text}</p>
                 </div>
               ))}
 
-              <div className="border-t border-border pt-4">
-                <div className="mb-1 text-xs font-bold uppercase tracking-wide text-primary">
+              <div className="rounded-2xl border border-border bg-surface p-6">
+                <div className="mb-1 text-xs font-semibold uppercase tracking-[0.08em] text-primary">
                   Outcome
                 </div>
-                <p className="text-[15px] italic leading-relaxed text-ink">&ldquo;{quote}&rdquo;</p>
-                <p className="mt-2 text-[13px] font-bold text-ink">
+                <p className="font-[family-name:var(--font-display)] text-lg font-semibold leading-relaxed text-ink">&ldquo;{quote}&rdquo;</p>
+                <p className="mt-4 text-sm font-bold text-ink">
                   {name} <span className="font-normal text-ink-faint">— {role}</span>
                 </p>
               </div>
             </div>
 
-            <BookConsultationButton className="btn btn-primary btn--md mt-6 self-start">
-              Talk to us about a similar migration <ArrowRight size={15} />
+            <BookConsultationButton className="btn btn-primary btn--md mt-8 self-start">
+              Talk to us about a similar migration <ArrowRight size={16} />
             </BookConsultationButton>
           </Reveal>
         </div>

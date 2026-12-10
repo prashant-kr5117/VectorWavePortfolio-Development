@@ -49,20 +49,20 @@ export default async function BlogPostPage(props: {
     <>
       <ArticleJsonLd post={post} />
       <main className="flex-1">
-        <section className="bg-surface-alt px-4 py-14 sm:px-6 sm:py-16">
-          <Reveal className="mx-auto max-w-2xl text-center">
+        <section className="bg-surface-alt px-4 py-16 sm:px-6 sm:py-20">
+          <Reveal className="mx-auto max-w-3xl text-center">
             <Link
               href="/blog"
-              className="mb-6 inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft transition-colors duration-200 hover:text-primary"
+              className="group mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors duration-200 hover:text-primary"
             >
-              <ArrowLeft size={14} /> Back to blog
+              <ArrowLeft size={15} className="transition-transform duration-200 group-hover:-translate-x-0.5" /> Back to blog
             </Link>
             <div>
               <span className="section-eyebrow section-eyebrow--light">{post.category}</span>
-              <h1 className="mx-auto mt-5 text-[26px] font-bold leading-tight text-ink sm:text-3xl">
+              <h1 className="type-h1 mx-auto mt-6 text-ink">
                 {post.title}
               </h1>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-ink-muted">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-ink-muted">
                 <span className="flex items-center gap-1.5">
                   <User size={14} /> {post.author}
                 </span>
@@ -77,49 +77,49 @@ export default async function BlogPostPage(props: {
           </Reveal>
         </section>
 
-        <section className="px-4 py-14 sm:px-6">
-          <Reveal className="mx-auto flex max-w-2xl flex-col gap-5">
+        <section className="px-4 py-14 sm:px-6 lg:py-20">
+          <Reveal className="mx-auto flex max-w-[44rem] flex-col gap-6">
             {post.image ? (
-              <div className="relative mb-2 aspect-video w-full overflow-hidden rounded-xl">
+              <div className="relative mb-4 aspect-video w-full overflow-hidden rounded-2xl">
                 <Image
                   src={post.image}
                   alt={post.imageAlt ?? post.title}
                   fill
                   className="object-cover"
-                  sizes="(min-width: 640px) 672px, 100vw"
+                  sizes="(min-width: 768px) 704px, 100vw"
                   priority
                 />
               </div>
             ) : (
-              <HoverGlow className="mb-2 flex h-40 items-center justify-center rounded-xl bg-ink-inverse text-on-inverse">
+              <HoverGlow className="mb-4 flex h-48 items-center justify-center rounded-2xl bg-ink-inverse text-on-inverse">
                 <BlogIcon icon={post.icon} size={48} />
               </HoverGlow>
             )}
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-5">
               <PortableTextRenderer value={post.body} />
             </div>
           </Reveal>
         </section>
 
         {related.length > 0 && (
-          <section className="bg-surface-alt px-4 py-14 sm:px-6 lg:px-10">
-            <div className="mx-auto max-w-4xl">
-              <Reveal className="mb-6 text-center">
-                <h2 className="text-lg font-bold text-ink">
+          <section className="bg-surface-alt px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
+            <div className="mx-auto max-w-5xl">
+              <Reveal className="mb-10 text-center">
+                <h2 className="type-h2 text-ink">
                   More on {post.category}
                 </h2>
               </Reveal>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {related.map((r, i) => (
-                  <Reveal key={r.slug} delay={i * 60}>
+                  <Reveal key={r.slug} delay={i * 60} className="h-full">
                     <Card href={`/blog/${r.slug}`}>
-                      <span className="mb-2 inline-block w-fit rounded-full bg-surface-chip px-3 py-1 text-[10px] font-bold text-primary">
+                      <span className="mb-3 inline-block w-fit rounded-full bg-surface-chip px-3 py-1 text-xs font-semibold text-primary">
                         {r.category}
                       </span>
-                      <h3 className="mb-2 text-sm font-bold leading-snug text-ink">
+                      <h3 className="type-card mb-2 text-ink transition-colors duration-200 group-hover:text-primary">
                         {r.title}
                       </h3>
-                      <p className="line-clamp-2 text-xs text-ink-muted">
+                      <p className="line-clamp-2 text-[15px] leading-relaxed text-ink-muted">
                         {r.excerpt}
                       </p>
                     </Card>

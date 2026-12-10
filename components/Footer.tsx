@@ -20,11 +20,11 @@ const industryLinks = [
 
 export default function Footer() {
   return (
-    <HoverGlow as="footer" className="bg-ink-inverse px-4 pb-6 pt-10 sm:px-6 lg:px-10">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-4 gap-y-8 border-b border-ink-inverse-alt pb-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+    <HoverGlow as="footer" className="bg-ink-inverse px-4 pb-8 pt-16 sm:px-6 lg:px-10 lg:pt-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-10 gap-y-10 border-b border-ink-inverse-alt pb-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
           <Image src={Logo} alt="VectorWave Technologies" className="mb-3.5 h-25 w-auto" />
-          <p className="max-w-[380px] text-sm leading-relaxed text-on-inverse-muted">
+          <p className="max-w-[400px] text-[15px] leading-relaxed text-on-inverse-muted">
             A business transformation and enterprise technology company, with
             a dashboard and reporting practice backed by financial and data
             analysts. Zoho is our flagship platform; we also implement
@@ -33,13 +33,13 @@ export default function Footer() {
         </div>
 
         <div>
-          <div className="mb-3 text-base font-bold text-on-inverse">Platforms</div>
-          <ul className="space-y-2.5 text-sm text-on-inverse-muted">
+          <div className="mb-5 font-[family-name:var(--font-display)] text-base font-bold text-on-inverse">Platforms</div>
+          <ul className="space-y-3 text-[15px] text-on-inverse-muted">
             {platformLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="transition-colors duration-200 hover:text-on-inverse"
+                  className="inline-block transition-[color,transform] duration-200 hover:translate-x-0.5 hover:text-on-inverse"
                 >
                   {link.label}
                 </Link>
@@ -49,13 +49,13 @@ export default function Footer() {
         </div>
 
         <div>
-          <div className="mb-3 text-base font-bold text-on-inverse">Industries</div>
-          <ul className="space-y-2.5 text-sm text-on-inverse-muted">
+          <div className="mb-5 font-[family-name:var(--font-display)] text-base font-bold text-on-inverse">Industries</div>
+          <ul className="space-y-3 text-[15px] text-on-inverse-muted">
             {industryLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="transition-colors duration-200 hover:text-on-inverse"
+                  className="inline-block transition-[color,transform] duration-200 hover:translate-x-0.5 hover:text-on-inverse"
                 >
                   {link.label}
                 </Link>
@@ -65,15 +65,15 @@ export default function Footer() {
         </div>
 
         <div>
-          <div className="mb-3 text-base font-bold text-on-inverse">Get in touch</div>
-          <ul className="space-y-2.5 text-sm text-on-inverse-muted">
+          <div className="mb-5 font-[family-name:var(--font-display)] text-base font-bold text-on-inverse">Get in touch</div>
+          <ul className="space-y-3 text-[15px] text-on-inverse-muted">
             <li className="flex items-start gap-2">
               <MapPin size={16} className="mt-0.5 shrink-0" />
               <a
                 href="https://www.google.com/maps/search/?api=1&query=Golden%20I%2C%20Techzone%204%2C%20Greater%20Noida%20West%2C%20Uttar%20Pradesh%20201318"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors duration-200 hover:text-on-inverse"
+                className="inline-block transition-[color,transform] duration-200 hover:translate-x-0.5 hover:text-on-inverse"
               >
                 GOLDEN-I, Office No 1034-1035, 10th Floor, Tower 3, Plot No 11,
                 Sector-Techzone IV, Greater Noida (West), Uttar Pradesh 201318,
@@ -84,7 +84,7 @@ export default function Footer() {
               <Mail size={16} />
               <a
                 href="mailto:admin@vectorwavetechnologies.com"
-                className="transition-colors duration-200 hover:text-on-inverse"
+                className="inline-block transition-[color,transform] duration-200 hover:translate-x-0.5 hover:text-on-inverse"
               >
                 admin@vectorwavetechnologies.com
               </a>
@@ -93,7 +93,7 @@ export default function Footer() {
               <Phone size={16} />
               <a
                 href="tel:+918791810555"
-                className="transition-colors duration-200 hover:text-on-inverse"
+                className="inline-block transition-[color,transform] duration-200 hover:translate-x-0.5 hover:text-on-inverse"
               >
                 +91-8791810555
               </a>
@@ -102,7 +102,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 pt-5 sm:flex-row sm:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 pt-8 sm:flex-row sm:justify-between">
         <div className="flex flex-col items-center gap-1 text-center sm:items-start sm:text-left">
           <span className="text-sm text-on-inverse-faint">
             © 2026 VectorWave Technologies. All rights reserved.
@@ -119,7 +119,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.name}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-on-inverse-border text-on-inverse-muted transition-colors duration-200 hover:border-primary hover:text-on-inverse"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-on-inverse-border text-on-inverse-muted transition-[color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-on-inverse"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d={social.path} />

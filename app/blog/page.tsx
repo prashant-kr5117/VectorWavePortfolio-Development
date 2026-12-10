@@ -41,22 +41,22 @@ export default async function BlogPage() {
     <>
       <JsonLd data={blogJsonLd} />
       <main className="flex-1">
-        <section className="bg-surface-alt px-4 py-14 text-center sm:px-6 sm:py-16">
-          <Reveal>
-            <span className="inline-block rounded-full bg-surface-chip px-4 py-1.5 text-[11px] font-bold text-primary">
+        <section className="bg-surface-alt px-4 py-20 text-center sm:px-6 sm:py-24">
+          <Reveal className="mx-auto max-w-3xl">
+            <span className="section-eyebrow section-eyebrow--light">
               Blog
             </span>
-            <h1 className="mx-auto mt-5 max-w-xl text-[26px] font-bold leading-tight text-ink sm:text-3xl">
+            <h1 className="type-h1 mx-auto mt-6 max-w-3xl text-ink">
               Insights on ERP, CRM, AI and business automation
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-sm text-ink-muted sm:text-base">
+            <p className="type-lead mx-auto mt-6 max-w-2xl text-ink-muted">
               Practical notes from our team on getting more out of Zoho, Odoo,
               CRM automation, and the tools that run your business.
             </p>
           </Reveal>
         </section>
 
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
+        <section className="px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
           <div className="mx-auto max-w-6xl">
             <Reveal>
               <BlogGrid posts={posts} />

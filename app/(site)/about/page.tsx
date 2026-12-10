@@ -160,7 +160,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={aboutJsonLd} />
       <main className="flex-1">
-        <section className="relative overflow-hidden px-4 py-14 text-center sm:px-6 sm:py-16">
+        <section className="relative overflow-hidden px-4 py-24 text-center sm:px-6 sm:py-28 lg:py-32">
           <Image
             src={TeamImage}
             alt=""
@@ -169,13 +169,13 @@ export default function AboutPage() {
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink-inverse via-ink-inverse/75 to-ink-inverse/45" />
-          <Reveal className="relative">
-            <span className="section-eyebrow section-eyebrow--light">About Us</span>
-            <h1 className="mx-auto mt-5 min-h-[98px] max-w-2xl text-[26px] font-bold leading-tight text-on-inverse sm:min-h-[80px] sm:text-3xl">
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-inverse via-ink-inverse/80 to-ink-inverse/50" />
+          <Reveal className="relative mx-auto max-w-4xl">
+            <span className="section-eyebrow section-eyebrow--inverse">About Us</span>
+            <h1 className="type-h1 mx-auto mt-6 min-h-[114px] max-w-3xl text-on-inverse sm:min-h-[124px] lg:min-h-[118px]">
               <Typewriter text="ERP Systems Built Around How Your Business Actually Works" speed={70} />
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-sm text-on-inverse-muted sm:text-base">
+            <p className="type-lead mx-auto mt-6 max-w-2xl text-on-inverse-muted">
               We implement and customize Zoho, Odoo, and Microsoft Dynamics 365 to
               connect your sales, finance, HR, and daily operations under one roof.
             </p>
@@ -184,11 +184,11 @@ export default function AboutPage() {
 
         <PartnerLogos />
 
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto grid max-w-5xl gap-10 sm:grid-cols-2">
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2 lg:gap-20">
             <Reveal>
-              <h2 className="text-lg font-bold text-ink">Who We Are</h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              <h2 className="type-h3 border-l-2 border-accent pl-4 text-ink">Who We Are</h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
                 VectorWave Technologies is a hands-on technology partner for
                 growing companies. Most businesses buy great software and then
                 struggle to get their teams to actually use it. We fix that gap
@@ -198,8 +198,8 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={100}>
-              <h2 className="text-lg font-bold text-ink">Our Mission</h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              <h2 className="type-h3 border-l-2 border-accent pl-4 text-ink">Our Mission</h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
                 Software should remove friction from your workday, not create new
                 headaches. Our goal is to set up the right systems properly from
                 day one, train your team so they feel confident using them, and
@@ -209,19 +209,19 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-surface-alt px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-5xl">
-            <Reveal className="mb-8">
+        <section className="bg-surface-alt px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="mb-12">
               <SectionHeading heading="What We Do" align="center" />
             </Reveal>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:gap-5">
               {whatWeDo.map((item, i) => (
-                <Reveal key={item.label} delay={i * 60}>
+                <Reveal key={item.label} delay={i * 60} className="h-full">
                   <Card align="center">
                     <CardIcon>
-                      <item.icon size={20} />
+                      <item.icon size={22} />
                     </CardIcon>
-                    <span className="text-sm font-bold text-ink">{item.label}</span>
+                    <span className="type-card text-ink">{item.label}</span>
                   </Card>
                 </Reveal>
               ))}
@@ -229,58 +229,62 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-5xl">
-            <Reveal className="mb-8">
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="mb-12">
               <SectionHeading heading="Our Perspective on ERP" align="center" />
             </Reveal>
-            <div className="grid gap-10 sm:grid-cols-2">
-              <Reveal>
-                <h3 className="text-lg font-bold text-ink">The Problem with Off-the-Shelf Setups</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                  Many companies invest heavily in ERP software only to end up
-                  back in spreadsheets because the system was never tailored to
-                  their day-to-day reality. We treat your ERP as the central
-                  backbone of your business. When configured properly, it keeps
-                  every department on the same page, protects your data
-                  accuracy, and gives you a clear view of your entire operation
-                  without chasing people for updates.
-                </p>
+            <div className="grid gap-6 md:grid-cols-2">
+              <Reveal className="h-full">
+                <Card interactive={false} padding="lg">
+                  <h3 className="type-h3 text-ink">The Problem with Off-the-Shelf Setups</h3>
+                  <p className="mt-4 text-base leading-relaxed text-ink-muted">
+                    Many companies invest heavily in ERP software only to end up
+                    back in spreadsheets because the system was never tailored to
+                    their day-to-day reality. We treat your ERP as the central
+                    backbone of your business. When configured properly, it keeps
+                    every department on the same page, protects your data
+                    accuracy, and gives you a clear view of your entire operation
+                    without chasing people for updates.
+                  </p>
+                </Card>
               </Reveal>
-              <Reveal delay={100}>
-                <h3 className="text-lg font-bold text-ink">Why Getting It Right Matters</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                  A clean ERP setup takes the guesswork out of daily management.
-                  You catch bottlenecks early, reduce manual errors, keep your
-                  books audit-ready, and gain the visibility you need to expand
-                  into new markets with confidence.
-                </p>
+              <Reveal delay={100} className="h-full">
+                <Card interactive={false} padding="lg">
+                  <h3 className="type-h3 text-ink">Why Getting It Right Matters</h3>
+                  <p className="mt-4 text-base leading-relaxed text-ink-muted">
+                    A clean ERP setup takes the guesswork out of daily management.
+                    You catch bottlenecks early, reduce manual errors, keep your
+                    books audit-ready, and gain the visibility you need to expand
+                    into new markets with confidence.
+                  </p>
+                </Card>
               </Reveal>
             </div>
           </div>
         </section>
 
-        <section className="bg-surface-alt px-4 py-14 sm:px-6 lg:px-10">
+        <section className="bg-surface-alt px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal className="mb-8">
+            <Reveal className="mb-12">
               <SectionHeading
                 heading="Meet the Team"
                 description="Good software only works when experienced people set it up. Behind every project is a practical team that cares about getting the details right."
                 align="center"
               />
             </Reveal>
-            <Reveal className="mb-4 text-xs font-bold uppercase tracking-wide text-ink-faint">
+            <Reveal className="mb-5 text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
               Leadership
             </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
               {leadership.map((person, i) => (
-                <Reveal key={person.role} delay={i * 60}>
+                <Reveal key={person.role} delay={i * 60} className="h-full">
                   <Card>
                     <CardIcon>
-                      <person.icon size={20} />
+                      <person.icon size={22} />
                     </CardIcon>
-                    <div className="mb-1 text-sm font-bold text-ink">{person.role}</div>
-                    <p className="text-xs leading-relaxed text-ink-muted">
+                    <h3 className="type-card mb-2 text-ink">{person.role}</h3>
+                    <p className="text-sm leading-relaxed text-ink-muted">
                       {person.desc}
                     </p>
                   </Card>
@@ -288,21 +292,19 @@ export default function AboutPage() {
               ))}
             </div>
 
-            <Reveal className="mb-4 mt-10 text-xs font-bold uppercase tracking-wide text-ink-faint">
+            <Reveal className="mb-5 mt-14 text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
               Our Teams
             </Reveal>
-            <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
               {departments.map((dept, i) => (
-                <Reveal key={dept.title} delay={i * 60}>
-                  <Card className="gap-4 sm:flex-row sm:items-start" padding="lg">
+                <Reveal key={dept.title} delay={i * 60} className="h-full">
+                  <Card className="gap-5 sm:flex-row sm:items-start" padding="lg">
                     <CardIcon tone="inverse">
-                      <dept.icon size={20} />
+                      <dept.icon size={22} />
                     </CardIcon>
                     <div>
-                      <div className="mb-2 text-sm font-bold text-ink sm:text-base">
-                        {dept.title}
-                      </div>
-                      <p className="text-sm leading-relaxed text-ink-muted">
+                      <h3 className="type-card mb-2 text-ink">{dept.title}</h3>
+                      <p className="text-base leading-relaxed text-ink-muted">
                         {dept.desc}
                       </p>
                     </div>
@@ -313,18 +315,20 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-5xl">
-            <Reveal className="mb-8">
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="mb-12">
               <SectionHeading heading="How We Work: Our 6-D Process" align="center" />
             </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
               {process.map((step, i) => (
-                <Reveal key={step.n} delay={i * 60}>
+                <Reveal key={step.n} delay={i * 60} className="h-full">
                   <Card>
-                    <div className="mb-2 text-xs font-bold text-primary">{step.n}</div>
-                    <div className="mb-1 text-sm font-bold text-ink">{step.title}</div>
-                    <p className="text-xs leading-relaxed text-ink-muted">{step.desc}</p>
+                    <div className="mb-4 font-[family-name:var(--font-display)] text-3xl font-bold text-primary/25 transition-colors duration-300 group-hover:text-primary">
+                      {step.n}
+                    </div>
+                    <h3 className="type-card mb-2 text-ink">{step.title}</h3>
+                    <p className="text-sm leading-relaxed text-ink-muted">{step.desc}</p>
                   </Card>
                 </Reveal>
               ))}
@@ -332,34 +336,36 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <HoverGlow as="section" className="bg-ink-inverse px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-5xl">
-            <Reveal className="mb-8">
+        <HoverGlow as="section" className="bg-ink-inverse px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="mb-12">
               <SectionHeading
                 heading="Why Companies Work With Us"
                 tone="inverse"
                 align="center"
               />
             </Reveal>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {whyChooseUs.map((item, i) => (
                 <Reveal key={item.title} delay={i * 50} className="h-full">
-                  <div className="flex h-full items-start gap-3 rounded-lg border border-ink-inverse-alt px-4 py-3 transition-colors duration-200 hover:border-primary">
-                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-primary" />
+                  <div className="flex h-full items-start gap-4 rounded-2xl border border-ink-inverse-alt bg-white/[0.02] p-5 transition-colors duration-300 hover:border-accent/50 hover:bg-white/[0.04]">
+                    <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-accent" />
                     <div>
-                      <span className="text-sm font-bold text-on-inverse">{item.title}</span>
-                      <p className="mt-1 text-xs leading-relaxed text-on-inverse-muted">{item.desc}</p>
+                      <h3 className="text-base font-bold text-on-inverse">{item.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-on-inverse-muted">{item.desc}</p>
                     </div>
                   </div>
                 </Reveal>
               ))}
             </div>
 
-            <Reveal delay={200} className="mt-10 grid grid-cols-2 gap-6 border-t border-ink-inverse-alt pt-8 sm:grid-cols-4">
+            <Reveal delay={200} className="mt-14 grid grid-cols-2 gap-8 border-t border-ink-inverse-alt pt-10 sm:grid-cols-4">
               {stats.map((s) => (
                 <div key={s.label} className="text-center">
-                  <div className="text-2xl font-bold text-on-inverse">{s.value}</div>
-                  <div className="mt-1 text-xs text-on-inverse-muted">{s.label}</div>
+                  <div className="font-[family-name:var(--font-display)] text-4xl font-bold text-on-inverse sm:text-5xl">
+                    {s.value}
+                  </div>
+                  <div className="mt-2 text-sm text-on-inverse-muted">{s.label}</div>
                 </div>
               ))}
             </Reveal>

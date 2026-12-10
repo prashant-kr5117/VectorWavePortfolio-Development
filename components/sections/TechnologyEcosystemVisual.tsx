@@ -79,7 +79,7 @@ export default function TechnologyEcosystemVisual() {
     <MotionConfig reducedMotion="user">
       <div ref={ref} className="mt-14 border-y border-on-inverse-border py-8">
         <div className="mb-6 text-center">
-          <span className="text-xs font-bold uppercase tracking-wide text-accent">
+          <span className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">
             How the pieces connect
           </span>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-on-inverse-muted">
@@ -160,7 +160,7 @@ function EcosystemStage({
       <Icon size={18} className={last ? "mb-2 text-accent" : "mb-2 text-on-inverse-faint"} />
       <div className="text-sm font-bold leading-snug text-on-inverse">{stage.label}</div>
       {stage.detail && (
-        <div className="mt-1 text-[13px] leading-snug text-on-inverse-muted">{stage.detail}</div>
+        <div className="mt-1 text-sm leading-snug text-on-inverse-muted">{stage.detail}</div>
       )}
     </motion.div>
   );

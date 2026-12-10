@@ -42,13 +42,13 @@ export default function IndustriesPage() {
     <>
       <JsonLd data={industriesJsonLd} />
       <main className="flex-1">
-        <section className="bg-surface-alt px-4 py-14 text-center sm:px-6 sm:py-16">
+        <section className="bg-surface-alt px-4 py-20 text-center sm:px-6 sm:py-24">
           <Reveal>
             <span className="section-eyebrow section-eyebrow--light">Industries</span>
-            <h1 className="mx-auto mt-5 max-w-2xl text-[26px] font-bold leading-tight text-ink sm:text-3xl">
+            <h1 className="type-h1 mx-auto mt-6 max-w-3xl text-ink">
               Business systems built around how your industry actually runs.
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-sm text-ink-muted sm:text-base">
+            <p className="type-lead mx-auto mt-6 max-w-2xl text-ink-muted">
               Different sectors move through different processes end to end.
               We implement Zoho, Odoo and Microsoft 365 around the specific
               model each one runs on, not a one-size-fits-all setup.
@@ -56,26 +56,26 @@ export default function IndustriesPage() {
           </Reveal>
         </section>
 
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal className="mb-8">
+            <Reveal className="mb-12">
               <SectionHeading heading="Industries we serve" align="center" />
             </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {industries.map((item, i) => (
-                <Reveal key={item.slug} delay={i * 50}>
+                <Reveal key={item.slug} delay={i * 50} className="h-full">
                   <Card href={`/industries/${item.slug}`} className="overflow-hidden">
                     {item.heroImage && (
-                      <div className="relative -mx-5 -mt-5 mb-4 h-28 w-[calc(100%+2.5rem)]">
+                      <div className="img-zoom relative -mx-6 -mt-6 mb-5 h-40 w-[calc(100%+3rem)]">
                         <Image src={item.heroImage} alt="" fill className="object-cover" />
                       </div>
                     )}
                     <CardIcon tone="inverse">
                       <item.icon size={18} />
                     </CardIcon>
-                    <div className="mb-1 text-sm font-bold text-ink">{item.title}</div>
-                    <p className="text-sm leading-relaxed text-ink-muted">{item.desc}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-primary">
+                    <h3 className="type-card mb-2 text-ink transition-colors duration-200 group-hover:text-primary">{item.title}</h3>
+                    <p className="text-[15px] leading-relaxed text-ink-muted">{item.desc}</p>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                       Explore {item.title}
                       <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-0.5" />
                     </span>

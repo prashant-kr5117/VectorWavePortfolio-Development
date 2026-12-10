@@ -23,7 +23,11 @@ export default function PlatformArchitectureFlow({ stages }: { stages: string[] 
           )}
           <span
             style={{ animationDelay: `${i * 70}ms` }}
-            className="animate-[fade-in-up_0.5s_ease-out_backwards] whitespace-nowrap rounded-lg border border-border bg-surface px-3.5 py-2.5 text-xs font-bold text-ink-soft sm:text-sm"
+            className={`animate-[fade-in-up_0.5s_ease-out_backwards] whitespace-nowrap rounded-xl border px-4 py-3 text-sm font-semibold transition-transform duration-300 hover:-translate-y-0.5 sm:text-[15px] ${
+              i === stages.length - 1
+                ? "border-ink-inverse bg-ink-inverse text-on-inverse shadow-md shadow-ink-inverse/20"
+                : "border-border bg-surface text-ink-soft shadow-[var(--shadow-card)]"
+            }`}
           >
             {stage}
           </span>

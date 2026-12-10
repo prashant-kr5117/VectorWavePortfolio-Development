@@ -65,31 +65,31 @@ export default async function IndustryDetailPage(props: {
       <main className="flex-1">
         {/* 1. Hero */}
         {industry.heroImage ? (
-          <section className="bg-ink-inverse px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
+          <section className="bg-ink-inverse px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
             <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
               <Reveal>
                 <Link
                   href="/industries"
-                  className="mb-6 inline-flex items-center gap-1.5 text-xs font-bold text-on-inverse-muted transition-colors duration-200 hover:text-accent"
+                  className="group mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-on-inverse-muted transition-colors duration-200 hover:text-accent"
                 >
-                  <ArrowLeft size={14} /> Back to industries
+                  <ArrowLeft size={15} className="transition-transform duration-200 group-hover:-translate-x-0.5" /> Back to industries
                 </Link>
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-on-inverse">
+                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-on-inverse">
                   <industry.icon size={26} />
                 </div>
                 <span className="section-eyebrow section-eyebrow--inverse mb-3">Industry</span>
-                <h1 className="text-[26px] font-bold leading-tight text-on-inverse sm:text-3xl">
+                <h1 className="type-h1 text-on-inverse">
                   {industry.title} systems, implemented around how you actually work.
                 </h1>
-                <p className="mt-4 max-w-lg text-sm text-on-inverse-muted sm:text-base">
+                <p className="type-lead mt-6 max-w-xl text-on-inverse-muted">
                   {industry.desc}
                 </p>
-                <BookConsultationButton className="btn btn-primary btn--md mt-6">
-                  Book a free audit <ArrowRight size={15} />
+                <BookConsultationButton className="btn btn-primary btn--md mt-9">
+                  Book a free audit <ArrowRight size={16} />
                 </BookConsultationButton>
               </Reveal>
-              <Reveal delay={120}>
-                <div className="overflow-hidden rounded-2xl border border-on-inverse-border">
+              <Reveal delay={150} from="right">
+                <div className="overflow-hidden rounded-3xl border border-on-inverse-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">
                   <Image
                     src={industry.heroImage}
                     alt={`${industry.title} — illustrative, not a specific client's site or property`}
@@ -101,59 +101,63 @@ export default async function IndustryDetailPage(props: {
             </div>
           </section>
         ) : (
-          <section className="bg-surface-alt px-4 py-14 text-center sm:px-6 sm:py-16">
+          <section className="bg-surface-alt px-4 py-20 text-center sm:px-6 sm:py-24">
             <Reveal className="mx-auto max-w-2xl">
               <Link
                 href="/industries"
-                className="mb-6 inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft transition-colors duration-200 hover:text-primary"
+                className="group mb-8 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition-colors duration-200 hover:text-primary"
               >
-                <ArrowLeft size={14} /> Back to industries
+                <ArrowLeft size={15} className="transition-transform duration-200 group-hover:-translate-x-0.5" /> Back to industries
               </Link>
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-ink-inverse text-on-inverse">
                 <industry.icon size={26} />
               </div>
               <span className="section-eyebrow section-eyebrow--light mb-3">Industry</span>
-              <h1 className="mx-auto text-[26px] font-bold leading-tight text-ink sm:text-3xl">
+              <h1 className="mx-auto type-h1 text-ink">
                 {industry.title} systems, implemented around how you actually work.
               </h1>
-              <p className="mx-auto mt-4 max-w-xl text-sm text-ink-muted sm:text-base">
+              <p className="type-lead mx-auto mt-6 max-w-2xl text-ink-muted">
                 {industry.desc}
               </p>
-              <BookConsultationButton className="btn btn-primary btn--md mt-6">
-                Book a free audit <ArrowRight size={15} />
+              <BookConsultationButton className="btn btn-primary btn--md mt-9">
+                Book a free audit <ArrowRight size={16} />
               </BookConsultationButton>
             </Reveal>
           </section>
         )}
 
         {/* 2. Business model + capabilities */}
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
-          <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-2">
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
             <Reveal>
               <span className="section-eyebrow section-eyebrow--light">How this business runs</span>
-              <h2 className="section-heading mt-4 text-ink">{industry.model}</h2>
+              <h2 className="section-heading mt-5 text-ink">{industry.model}</h2>
             </Reveal>
             <Reveal delay={80}>
-              <div className="mb-2.5 text-[10.5px] font-bold uppercase tracking-wide text-primary">
+              <div className="card p-6 sm:p-8">
+              <div className="mb-5 text-xs font-semibold uppercase tracking-[0.08em] text-primary">
                 What we typically set up
               </div>
-              <ul className="flex flex-col gap-2.5">
+              <ul className="flex flex-col gap-4">
                 {industry.caps.map((cap) => (
-                  <li key={cap} className="flex items-start gap-2.5 text-sm text-ink-muted">
-                    <Check size={15} className="mt-0.5 shrink-0 text-primary" />
+                  <li key={cap} className="flex items-start gap-3 text-base leading-relaxed text-ink-soft">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-chip text-primary">
+                      <Check size={14} strokeWidth={2.5} />
+                    </span>
                     {cap}
                   </li>
                 ))}
               </ul>
+              </div>
             </Reveal>
           </div>
         </section>
 
         {/* 3. Signature process flow */}
         {industry.flow && (
-          <section className="bg-surface-alt px-4 py-14 sm:px-6 lg:px-10">
+          <section className="bg-surface-alt px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
             <div className="mx-auto max-w-4xl text-center">
-              <Reveal className="mb-8">
+              <Reveal className="mb-12">
                 <SectionHeading
                   heading="The signature process"
                   description={`How ${industry.title.toLowerCase()} moves from start to finish, stage by stage.`}
@@ -167,13 +171,13 @@ export default async function IndustryDetailPage(props: {
 
         {/* 4. Illustrative example architecture — only where explicitly populated */}
         {relatedServices.length > 0 && (
-          <section className="px-4 py-14 sm:px-6 lg:px-10">
+          <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
             <div className="mx-auto max-w-5xl">
-              <Reveal className="mb-3 text-center">
+              <Reveal className="mb-4 text-center">
                 <span className="section-eyebrow section-eyebrow--light">
                   Illustrative Example Architecture
                 </span>
-                <h2 className="section-heading mt-4 text-ink">
+                <h2 className="section-heading mt-5 text-ink">
                   What a {industry.title.toLowerCase()} system looks like on Zoho/Odoo
                 </h2>
                 <p className="section-description mx-auto text-ink-muted">
@@ -192,24 +196,24 @@ export default async function IndustryDetailPage(props: {
                 </div>
               )}
 
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {relatedServices.map((service, i) => {
                   const platform = getPlatform(service.platform);
                   return (
-                    <Reveal key={service.slug} delay={i * 60}>
+                    <Reveal key={service.slug} delay={i * 60} className="h-full">
                       <Card href={`/services/${service.slug}`}>
                         <div className="mb-3 flex items-center justify-between">
                           <CardIcon>
                             <ServiceIcon icon={service.icon} size={18} />
                           </CardIcon>
                           {platform && (
-                            <span className="text-[10px] font-bold uppercase tracking-wide text-ink-faint">
+                            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
                               {platform.name}
                             </span>
                           )}
                         </div>
-                        <div className="mb-1 text-sm font-bold text-ink">{service.title}</div>
-                        <p className="text-xs leading-relaxed text-ink-muted">{service.short}</p>
+                        <h3 className="type-card mb-2 text-ink transition-colors duration-200 group-hover:text-primary">{service.title}</h3>
+                        <p className="text-sm leading-relaxed text-ink-muted">{service.short}</p>
                       </Card>
                     </Reveal>
                   );
@@ -220,10 +224,10 @@ export default async function IndustryDetailPage(props: {
         )}
 
         {/* 5. Management visibility */}
-        <section className="bg-ink-inverse px-4 py-14 text-center sm:px-6 lg:px-10">
-          <Reveal className="mx-auto max-w-2xl">
+        <section className="bg-ink-inverse px-4 py-20 text-center sm:px-6 lg:px-10 lg:py-24">
+          <Reveal className="mx-auto max-w-3xl">
             <span className="section-eyebrow section-eyebrow--inverse">Management visibility</span>
-            <p className="mt-4 text-lg font-bold leading-snug text-on-inverse sm:text-xl">
+            <p className="type-h3 mt-6 text-on-inverse">
               {industry.visibility}
             </p>
           </Reveal>
@@ -231,9 +235,9 @@ export default async function IndustryDetailPage(props: {
 
         {/* 6. FAQ */}
         {industry.faqs && industry.faqs.length > 0 && (
-          <section className="px-4 py-14 sm:px-6 lg:px-10">
+          <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
             <div className="mx-auto max-w-3xl">
-              <Reveal className="mb-6">
+              <Reveal className="mb-10">
                 <SectionHeading heading="Frequently asked questions" align="center" />
               </Reveal>
               <IndustryFAQ faqs={industry.faqs} />
@@ -242,18 +246,18 @@ export default async function IndustryDetailPage(props: {
         )}
 
         {/* 7. CTA */}
-        <section className="px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
           <Reveal>
-            <HoverGlow className="mx-auto max-w-3xl rounded-2xl border border-border bg-surface-alt px-6 py-14 text-center transition-all duration-300 hover:border-primary/50 sm:px-10">
-              <h2 className="text-lg font-bold text-ink sm:text-xl">
+            <HoverGlow className="mx-auto max-w-5xl rounded-3xl border border-border bg-surface-alt px-6 py-16 text-center transition-colors duration-300 hover:border-primary/40 sm:px-12 lg:py-20">
+              <h2 className="type-h2 mx-auto max-w-2xl text-ink">
                 Talk to us about your {industry.title.toLowerCase()} systems
               </h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
+              <p className="type-lead mx-auto mt-5 max-w-xl text-ink-muted">
                 Tell us how you run today and we&apos;ll design the right system
                 for your {industry.title.toLowerCase()} operation.
               </p>
-              <BookConsultationButton className="btn btn-primary btn--md mt-5">
-                Book a free audit <ArrowRight size={15} />
+              <BookConsultationButton className="btn btn-primary btn--md mt-9">
+                Book a free audit <ArrowRight size={16} />
               </BookConsultationButton>
             </HoverGlow>
           </Reveal>

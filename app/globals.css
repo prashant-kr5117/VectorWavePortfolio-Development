@@ -74,22 +74,55 @@
   --color-error-surface: var(--color-error-surface);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* Headings: Manrope (geometric, slightly warmer than Geist) over Geist body text. */
+  --font-display: var(--font-manrope), var(--font-geist-sans), Arial, Helvetica, sans-serif;
 
-  /* Documented type scale — the intended system going forward. Existing page-specific
-     heading sizes were not mass-retrofitted (out of scope for a global-foundation pass —
-     see ai-optimization/reports/WORKSTREAM-02-RESULT.md), but every new shared
-     component in this pass (Section, Card, Button) uses these tokens, and they're the
-     reference for any future page-level typography work. */
-  --text-eyebrow: 0.6875rem; /* 11px */
-  --text-eyebrow--line-height: 1.4;
-  --text-h2: 1.375rem; /* 22px, scales to 1.5rem/24px at sm: via existing sm:text-2xl pattern */
-  --text-h2--line-height: 1.3;
-  --text-h3: 1.0625rem; /* 17px */
-  --text-h3--line-height: 1.4;
-  --text-body: 0.9375rem; /* 15px */
-  --text-body--line-height: 1.6;
-  --text-body-sm: 0.8125rem; /* 13px */
-  --text-body-sm--line-height: 1.55;
+  /* Shared easing for every reveal / hover / menu transition. */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- Type scale -------------------------------------------------------------------
+   Fluid (clamp) sizes, so each step scales smoothly from mobile to desktop without
+   per-breakpoint overrides. Desktop maximum / mobile minimum:
+     display  60 / 38px   homepage hero H1
+     h1       52 / 34px   page hero H1
+     h2       40 / 28px   section headings
+     h3       26 / 20px   sub-section headings
+     card     20 / 18px   card titles
+     lead     19 / 17px   intro paragraphs
+     body     16-17px     running copy
+     small    14px        supporting text
+     eyebrow  12px        labels
+   Use the .type-* classes below rather than raw text-[..] utilities for headings. */
+:root {
+  --fs-display: clamp(2.375rem, 1.45rem + 3.4vw, 3.75rem);
+  --fs-h1: clamp(2.125rem, 1.45rem + 2.6vw, 3.25rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 1.7vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --fs-card: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+}
+
+@layer base {
+  body {
+    font-size: 1rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: rgba(48, 182, 205, 0.25);
+  }
 }
 
 html {
@@ -117,9 +150,56 @@ body {
 }
 
 @layer components {
+  /* ---- Typography ---- */
+  .type-display {
+    font-family: var(--font-display);
+    font-size: var(--fs-display);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .type-h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h1);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .type-h2,
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .type-h3 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .type-card {
+    font-family: var(--font-display);
+    font-size: var(--fs-card);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  .type-lead {
+    font-size: var(--fs-lead);
+    line-height: 1.65;
+  }
+  /* Comfortable reading measure for running copy. */
+  .measure {
+    max-width: 68ch;
+  }
+
   /* ---- Section heading pattern (eyebrow + heading + description) ---- */
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide;
+    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase;
+    letter-spacing: 0.08em;
   }
   .section-eyebrow--light {
     @apply bg-surface-chip text-primary;
@@ -127,27 +207,29 @@ body {
   .section-eyebrow--inverse {
     @apply border border-on-inverse-border bg-white/5 text-accent;
   }
-  .section-heading {
-    @apply text-xl font-bold leading-snug sm:text-2xl;
-  }
   .section-description {
-    @apply mt-1 text-sm;
+    @apply mt-4 text-base leading-relaxed sm:text-lg;
   }
 
   /* ---- Card system ---- */
   .card,
   .card-interactive {
-    @apply rounded-xl border border-border bg-surface;
+    @apply rounded-2xl border border-border bg-surface;
     box-shadow: var(--shadow-card);
   }
   .card-interactive {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:border-primary/30;
+    transition:
+      transform 0.35s var(--ease-out-soft),
+      box-shadow 0.35s var(--ease-out-soft),
+      border-color 0.35s var(--ease-out-soft);
   }
   .card-interactive:hover {
+    @apply -translate-y-1 border-primary/25;
     box-shadow: var(--shadow-card-hover);
   }
   .card-icon {
-    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-chip text-primary transition-transform duration-300;
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-chip text-primary;
+    transition: transform 0.35s var(--ease-out-soft);
   }
   .card-icon--inverse {
     @apply bg-ink-inverse text-on-inverse;
@@ -156,18 +238,49 @@ body {
     @apply scale-110;
   }
 
+  /* Smooth image zoom on hover: put on the element that clips the image. */
+  .img-zoom {
+    @apply overflow-hidden;
+  }
+  .img-zoom img {
+    transition: transform 0.7s var(--ease-out-soft);
+  }
+  .img-zoom:hover img,
+  .group:hover .img-zoom img {
+    transform: scale(1.04);
+  }
+
   /* ---- Button system ---- */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg text-sm font-bold transition-all duration-200 disabled:pointer-events-none disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold disabled:pointer-events-none disabled:opacity-60;
+    transition:
+      transform 0.25s var(--ease-out-soft),
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.25s var(--ease-out-soft);
+  }
+  .btn svg {
+    transition: transform 0.25s var(--ease-out-soft);
+  }
+  .btn:hover svg:last-child {
+    transform: translateX(3px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.98);
   }
   .btn--md {
-    @apply px-6 py-3;
+    @apply min-h-12 px-6 py-3 text-[15px];
   }
   .btn--sm {
-    @apply px-5 py-2.5 text-[13px];
+    @apply min-h-10 px-5 py-2 text-sm;
   }
   .btn-primary {
-    @apply relative overflow-hidden bg-accent text-on-inverse hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-md active:translate-y-0;
+    @apply relative overflow-hidden bg-accent text-on-inverse hover:-translate-y-0.5 hover:bg-accent-hover;
+    box-shadow: 0 1px 2px rgba(11, 27, 51, 0.08), 0 4px 14px -6px rgba(48, 182, 205, 0.55);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 2px 4px rgba(11, 27, 51, 0.08), 0 12px 24px -10px rgba(48, 182, 205, 0.7);
   }
   .btn-primary::after {
     content: "";
@@ -176,31 +289,47 @@ body {
     left: -60%;
     width: 40%;
     height: 100%;
-    background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.4), transparent);
     transform: skewX(-20deg);
   }
   .btn-primary:hover::after {
     animation: shine-sweep 0.65s ease forwards;
   }
   .btn-secondary {
-    @apply border border-border text-ink hover:-translate-y-0.5 hover:border-primary/40 hover:bg-surface-alt;
+    @apply border border-border bg-surface text-ink hover:-translate-y-0.5 hover:border-ink/25 hover:bg-surface-alt;
   }
   .btn-secondary-inverse {
-    @apply border border-on-inverse-border text-on-inverse hover:-translate-y-0.5 hover:border-on-inverse;
+    @apply border border-on-inverse-border bg-white/[0.03] text-on-inverse hover:-translate-y-0.5 hover:border-on-inverse/60 hover:bg-white/[0.07];
   }
   .btn-text {
-    @apply gap-1 font-bold text-primary hover:underline;
+    @apply gap-1.5 font-semibold text-primary;
+    text-underline-offset: 4px;
+  }
+  .btn-text:hover {
+    @apply underline;
+  }
+  .btn-text svg {
+    transition: transform 0.25s var(--ease-out-soft);
+  }
+  .btn-text:hover svg {
+    transform: translateX(3px);
   }
 
   /* ---- Form controls ---- */
   .form-label {
-    @apply mb-1 block text-xs font-bold text-ink-soft;
+    @apply mb-1.5 block text-sm font-semibold text-ink-soft;
   }
   .form-control {
-    @apply w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-ink outline-none transition-colors duration-200 placeholder:text-ink-faint focus:border-primary;
+    @apply w-full rounded-xl border border-border bg-surface px-4 py-3 text-[15px] text-ink outline-none placeholder:text-ink-faint hover:border-border-soft focus:border-primary;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .form-control:focus {
+    box-shadow: var(--shadow-control-focus);
   }
   .form-error {
-    @apply text-xs font-bold text-error;
+    @apply text-sm font-semibold text-error;
   }
 }
 

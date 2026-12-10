@@ -9,13 +9,13 @@ const components: PortableTextComponents = {
       if (!value?.asset) return null;
       const url = urlFor(value).width(1200).fit("max").url();
       return (
-        <span className="relative my-2 block h-64 w-full overflow-hidden rounded-xl sm:h-80">
+        <span className="relative my-4 block h-64 w-full overflow-hidden rounded-2xl sm:h-96">
           <Image
             src={url}
             alt={value.alt ?? ""}
             fill
             className="object-cover"
-            sizes="(min-width: 640px) 672px, 100vw"
+            sizes="(min-width: 768px) 704px, 100vw"
           />
         </span>
       );
@@ -25,7 +25,7 @@ const components: PortableTextComponents = {
     link: ({ children, value }) => (
       <a
         href={value?.href}
-        className="font-semibold text-primary underline underline-offset-2"
+        className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors duration-200 hover:decoration-primary"
         target={value?.href?.startsWith("http") ? "_blank" : undefined}
         rel={value?.href?.startsWith("http") ? "noopener noreferrer" : undefined}
       >
@@ -33,20 +33,31 @@ const components: PortableTextComponents = {
       </a>
     ),
   },
+  list: {
+    bullet: ({ children }) => (
+      <ul className="flex list-disc flex-col gap-2 pl-6 marker:text-accent">{children}</ul>
+    ),
+    number: ({ children }) => (
+      <ol className="flex list-decimal flex-col gap-2 pl-6 marker:font-semibold marker:text-primary">{children}</ol>
+    ),
+  },
+  listItem: ({ children }) => (
+    <li className="pl-1 text-base leading-[1.75] text-ink-soft sm:text-[17px]">{children}</li>
+  ),
   block: {
     h2: ({ children }) => (
-      <h2 className="mt-2 text-lg font-bold text-ink sm:text-xl">{children}</h2>
+      <h2 className="type-h3 mt-6 text-ink">{children}</h2>
     ),
     h3: ({ children }) => (
-      <h3 className="mt-2 text-base font-bold text-ink sm:text-lg">{children}</h3>
+      <h3 className="type-card mt-4 text-ink">{children}</h3>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-2 border-primary pl-4 italic text-ink-muted">
+      <blockquote className="my-2 border-l-4 border-accent bg-surface-alt py-4 pl-6 pr-4 text-lg italic leading-relaxed text-ink-soft">
         {children}
       </blockquote>
     ),
     normal: ({ children }) => (
-      <p className="text-sm leading-relaxed text-ink-soft sm:text-base">{children}</p>
+      <p className="text-base leading-[1.8] text-ink-soft sm:text-[17px]">{children}</p>
     ),
   },
 };

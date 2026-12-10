@@ -67,13 +67,13 @@ export default function RealEstatePage() {
               <span className="section-eyebrow section-eyebrow--inverse mb-4">
                 Real Estate CRM &amp; ERP Implementation
               </span>
-              <h1 className="mt-4 text-[30px] font-bold leading-[1.15] tracking-tight text-on-inverse sm:text-4xl lg:text-[44px]">
+              <h1 className="mt-4 type-h1 text-on-inverse">
                 From first enquiry to final payment,{" "}
                 <span className="bg-gradient-to-r from-accent to-[#7dd3fc] bg-clip-text text-transparent">
                   one connected system.
                 </span>
               </h1>
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-on-inverse-muted sm:text-base">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-on-inverse-muted sm:text-lg">
                 VectorWave builds real estate CRM and ERP systems on Zoho that bring every lead,
                 site visit, unit, booking and collection into one place, so your sales team
                 follows up on time and management sees the whole business live.
@@ -118,7 +118,7 @@ export default function RealEstatePage() {
                 </span>
                 <div>
                   <div className="text-xs font-bold text-ink">Live in 12 weeks</div>
-                  <div className="text-[11px] text-ink-muted">Kickoff to full rollout, client case study</div>
+                  <div className="text-xs text-ink-muted">Kickoff to full rollout, client case study</div>
                 </div>
               </div>
             </Reveal>
@@ -128,7 +128,7 @@ export default function RealEstatePage() {
         {/* 2. Signature journey */}
         <section className="border-b border-border bg-surface px-4 py-10 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-6xl">
-            <Reveal className="mb-5 text-center text-[11px] font-bold uppercase tracking-wide text-ink-faint">
+            <Reveal className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
               The complete real estate customer journey, in one system
             </Reveal>
             <Reveal>
@@ -150,7 +150,7 @@ export default function RealEstatePage() {
                       }`}
                     >
                       <span
-                        className={`flex h-4 w-4 items-center justify-center rounded-full text-[9px] ${
+                        className={`flex h-4 w-4 items-center justify-center rounded-full text-xs ${
                           i === journey.length - 1 ? "bg-accent text-ink-inverse" : "bg-surface-chip text-primary"
                         }`}
                       >
@@ -175,7 +175,7 @@ export default function RealEstatePage() {
               />
               <div className="relative mt-6 rounded-2xl border border-border bg-surface-alt p-6">
                 <Quote size={28} className="absolute -top-3.5 left-5 rounded-md bg-surface-alt px-1 text-accent" />
-                <p className="text-sm leading-relaxed text-ink-soft sm:text-[15px]">
+                <p className="text-base leading-relaxed text-ink-soft sm:text-lg">
                   A CRM (Customer Relationship Management) system for real estate is the{" "}
                   <strong className="text-ink">single place where every lead, site visit, booking and payment</strong>{" "}
                   for a project lives, replacing spreadsheets, WhatsApp chats and sticky notes.
@@ -195,7 +195,7 @@ export default function RealEstatePage() {
                       <item.icon size={19} />
                     </span>
                     <div className="text-sm font-bold text-ink">{item.title}</div>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-ink-muted">{item.text}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.text}</p>
                   </div>
                 </Reveal>
               ))}
@@ -221,14 +221,14 @@ export default function RealEstatePage() {
                   <div className="grid overflow-hidden rounded-2xl border border-border bg-surface md:grid-cols-[0.8fr_1fr_auto_1fr]">
                     <div className="flex items-center gap-3 border-b border-border p-5 md:border-b-0 md:border-r">
                       <span className="text-2xl font-bold text-border-soft">0{i + 1}</span>
-                      <h3 className="text-sm font-bold text-ink sm:text-base">{p.problem}</h3>
+                      <h3 className="type-card text-ink">{p.problem}</h3>
                     </div>
                     <div className="flex items-start gap-3 p-5">
                       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-error-surface text-error">
                         <X size={13} strokeWidth={3} />
                       </span>
                       <div>
-                        <div className="text-[10.5px] font-bold uppercase tracking-wide text-error">Before</div>
+                        <div className="text-xs font-semibold uppercase tracking-[0.08em] text-error">Before</div>
                         <p className="mt-1 text-sm text-ink-muted">{p.before}</p>
                       </div>
                     </div>
@@ -240,7 +240,7 @@ export default function RealEstatePage() {
                         <Check size={13} strokeWidth={3} />
                       </span>
                       <div>
-                        <div className="text-[10.5px] font-bold uppercase tracking-wide text-success">The VectorWave fix</div>
+                        <div className="text-xs font-semibold uppercase tracking-[0.08em] text-success">The VectorWave fix</div>
                         <p className="mt-1 text-sm text-ink-soft">{p.fix}</p>
                       </div>
                     </div>
@@ -279,10 +279,10 @@ export default function RealEstatePage() {
             <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
               <Reveal>
                 <span className="section-eyebrow section-eyebrow--inverse">Client case study</span>
-                <h2 className="mt-4 text-2xl font-bold leading-tight text-on-inverse sm:text-3xl">
+                <h2 className="mt-5 type-h2 text-on-inverse">
                   {caseStudy.title}
                 </h2>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-on-inverse-muted sm:text-base">
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-on-inverse-muted sm:text-lg">
                   {caseStudy.summary}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2">
@@ -312,14 +312,14 @@ export default function RealEstatePage() {
             <div className="mt-16">
               <Reveal className="mb-6 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wide text-accent">The challenge</div>
-                  <h3 className="mt-2 max-w-xl text-lg font-bold text-on-inverse sm:text-xl">
+                  <div className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">The challenge</div>
+                  <h3 className="mt-2 max-w-xl type-h3 text-on-inverse">
                     Inquiries poured in from dozens of channels. The tools couldn&apos;t keep up.
                   </h3>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {caseStudy.channels.map((c) => (
-                    <span key={c} className="rounded-md bg-white/5 px-2.5 py-1 text-[11px] font-bold text-on-inverse-muted">
+                    <span key={c} className="rounded-md bg-white/5 px-2.5 py-1 text-xs font-bold text-on-inverse-muted">
                       {c}
                     </span>
                   ))}
@@ -329,11 +329,11 @@ export default function RealEstatePage() {
                 {caseStudy.challenges.map((c, i) => (
                   <Reveal key={c.title} delay={i * 60}>
                     <div className="h-full rounded-xl border border-on-inverse-border bg-ink-inverse-alt/50 p-5">
-                      <span className="mb-3 flex h-7 w-7 items-center justify-center rounded-full bg-error/20 text-[11px] font-bold text-[#fca5a5]">
+                      <span className="mb-3 flex h-7 w-7 items-center justify-center rounded-full bg-error/20 text-xs font-bold text-[#fca5a5]">
                         {i + 1}
                       </span>
                       <div className="text-sm font-bold text-on-inverse">{c.title}</div>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-on-inverse-muted">{c.text}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-on-inverse-muted">{c.text}</p>
                     </div>
                   </Reveal>
                 ))}
@@ -344,8 +344,8 @@ export default function RealEstatePage() {
             <Reveal className="mt-16 rounded-2xl border border-on-inverse-border bg-white/[0.03] p-6 sm:p-8">
               <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wide text-accent">Objective</div>
-                  <h3 className="mt-2 text-lg font-bold text-on-inverse sm:text-xl">
+                  <div className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">Objective</div>
+                  <h3 className="mt-2 type-h3 text-on-inverse">
                     One connected workflow spanning the full customer journey.
                   </h3>
                   <p className="mt-3 text-sm text-on-inverse-muted">
@@ -353,7 +353,7 @@ export default function RealEstatePage() {
                   </p>
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wide text-accent">
+                  <div className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">
                     Management wanted real-time answers to
                   </div>
                   <ul className="mt-3 flex flex-col gap-2.5">
@@ -371,8 +371,8 @@ export default function RealEstatePage() {
             {/* Solution */}
             <div className="mt-16">
               <Reveal className="mb-6">
-                <div className="text-[11px] font-bold uppercase tracking-wide text-accent">The solution by VectorWave</div>
-                <h3 className="mt-2 max-w-2xl text-lg font-bold text-on-inverse sm:text-xl">
+                <div className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">The solution by VectorWave</div>
+                <h3 className="mt-2 max-w-2xl type-h3 text-on-inverse">
                   A centralized real estate management ecosystem, from lead capture to executive dashboards.
                 </h3>
               </Reveal>
@@ -385,13 +385,13 @@ export default function RealEstatePage() {
                           <s.icon size={19} />
                         </span>
                         <div>
-                          <div className="text-[10.5px] font-bold uppercase tracking-wide text-on-inverse-faint">0{i + 1}</div>
+                          <div className="text-xs font-semibold uppercase tracking-[0.08em] text-on-inverse-faint">0{i + 1}</div>
                           <div className="text-sm font-bold text-on-inverse sm:text-base">{s.title}</div>
                         </div>
                       </div>
                       <ul className="flex flex-col gap-2">
                         {s.points.map((pt) => (
-                          <li key={pt} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-on-inverse-muted">
+                          <li key={pt} className="flex items-start gap-2.5 text-sm leading-relaxed text-on-inverse-muted">
                             <Check size={14} className="mt-0.5 shrink-0 text-accent" />
                             {pt}
                           </li>
@@ -406,8 +406,8 @@ export default function RealEstatePage() {
             {/* Timeline */}
             <div className="mt-16">
               <Reveal className="mb-8">
-                <div className="text-[11px] font-bold uppercase tracking-wide text-accent">The timeline</div>
-                <h3 className="mt-2 text-lg font-bold text-on-inverse sm:text-xl">From kickoff to operational scale in 12 weeks</h3>
+                <div className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">The timeline</div>
+                <h3 className="mt-2 type-h3 text-on-inverse">From kickoff to operational scale in 12 weeks</h3>
               </Reveal>
               <ol className="relative grid gap-6 md:grid-cols-3 md:gap-5">
                 <span aria-hidden className="absolute left-[15px] top-2 h-[calc(100%-1rem)] w-px bg-on-inverse-border md:left-0 md:top-[15px] md:h-px md:w-full" />
@@ -419,7 +419,7 @@ export default function RealEstatePage() {
                       </span>
                       <div className="text-xs font-bold text-accent">{t.weeks}</div>
                       <div className="mt-1 text-sm font-bold text-on-inverse sm:text-base">{t.phase}</div>
-                      <p className="mt-2 text-[13px] leading-relaxed text-on-inverse-muted">{t.text}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-on-inverse-muted">{t.text}</p>
                     </li>
                   </Reveal>
                 ))}
@@ -430,8 +430,8 @@ export default function RealEstatePage() {
             <Reveal className="mt-16">
               <div className="grid gap-8 rounded-2xl bg-gradient-to-br from-accent/20 via-primary/10 to-transparent p-6 ring-1 ring-on-inverse-border sm:p-8 lg:grid-cols-[1fr_1fr]">
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wide text-accent">The outcome</div>
-                  <p className="mt-3 text-lg font-bold leading-snug text-on-inverse sm:text-xl">
+                  <div className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">The outcome</div>
+                  <p className="type-h3 mt-3 text-on-inverse">
                     {caseStudy.conclusion}
                   </p>
                 </div>
@@ -492,7 +492,7 @@ export default function RealEstatePage() {
                       <span className="text-sm font-bold text-ink">{z.name}</span>
                       <ArrowUpRight size={15} className="text-ink-faint transition-colors duration-200 group-hover:text-primary" />
                     </div>
-                    <p className="text-[13px] font-bold leading-snug text-primary">&ldquo;{z.angle}&rdquo;</p>
+                    <p className="text-sm font-bold leading-snug text-primary">&ldquo;{z.angle}&rdquo;</p>
                     <p className="mt-auto pt-3 text-xs leading-relaxed text-ink-muted">{z.handles}</p>
                   </Link>
                 </Reveal>
@@ -522,10 +522,10 @@ export default function RealEstatePage() {
                 className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/25 blur-[90px]"
               />
               <div className="relative">
-                <h2 className="mx-auto max-w-2xl text-xl font-bold leading-snug text-on-inverse sm:text-3xl">
+                <h2 className="mx-auto max-w-2xl type-h2 text-on-inverse">
                   Ready to connect every lead to every rupee collected?
                 </h2>
-                <p className="mx-auto mt-3 max-w-lg text-sm text-on-inverse-muted sm:text-base">
+                <p className="mx-auto mt-3 max-w-lg text-base text-on-inverse-muted sm:text-lg">
                   Tell us how your sales, inventory and collections run today. We&apos;ll map the
                   gaps and show you what a connected real estate system looks like for your projects.
                 </p>

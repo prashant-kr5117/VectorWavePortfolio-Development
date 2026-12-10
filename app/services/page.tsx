@@ -84,7 +84,7 @@ export default function ServicesPage() {
     <>
       <JsonLd data={servicesJsonLd} />
       <main className="flex-1">
-        <section className="relative overflow-hidden px-4 py-20 text-center sm:px-6 sm:py-24">
+        <section className="relative overflow-hidden px-4 py-24 text-center sm:px-6 sm:py-28 lg:py-32">
           <Image
             src={ServicesBannerImage}
             alt=""
@@ -93,14 +93,14 @@ export default function ServicesPage() {
             priority
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-ink-inverse/80" />
-          <Reveal className="relative">
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-inverse via-ink-inverse/85 to-ink-inverse/70" />
+          <Reveal className="relative mx-auto max-w-4xl">
             <span className="section-eyebrow section-eyebrow--inverse">Services</span>
-            <h1 className="mx-auto mt-5 max-w-2xl text-[26px] font-bold leading-tight text-on-inverse sm:text-3xl">
+            <h1 className="type-h1 mx-auto mt-6 max-w-4xl text-on-inverse">
               VectorWave helps organizations select, implement, customize, integrate and
               optimize business technology.
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-sm text-on-inverse-muted sm:text-base">
+            <p className="type-lead mx-auto mt-6 max-w-2xl text-on-inverse-muted">
               Zoho, Odoo, Microsoft 365 and custom development — chosen on business
               requirements, not on which platform we&apos;d rather sell.
             </p>
@@ -108,9 +108,9 @@ export default function ServicesPage() {
         </section>
 
         {/* Full platform implementation — the flagship, whole-business commitment level */}
-        <section className="bg-ink-inverse px-4 py-14 sm:px-6 lg:px-10">
+        <section className="bg-ink-inverse px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
           <div className="mx-auto max-w-6xl">
-            <Reveal className="mb-8">
+            <Reveal className="mb-12">
               <SectionHeading
                 eyebrow="Full platform implementation"
                 heading="Every function, on one connected platform"
@@ -119,25 +119,25 @@ export default function ServicesPage() {
                 align="center"
               />
             </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
               {fullPlatformSlugs.map((slug, i) => {
                 const service = getServiceBySlug(slug);
                 if (!service) return null;
                 const platform = getPlatform(service.platform);
                 return (
-                  <Reveal key={slug} delay={i * 80}>
+                  <Reveal key={slug} delay={i * 80} className="h-full">
                     <Link
                       href={`/services/${slug}`}
-                      className="group flex h-full flex-col rounded-xl border border-on-inverse-border bg-white/5 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50"
+                      className="group flex h-full flex-col rounded-2xl border border-on-inverse-border bg-white/[0.04] p-7 transition-[transform,border-color,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-accent/50 hover:bg-white/[0.07]"
                     >
-                      {platform && <PlatformLogo platform={platform} size={40} iconSize={18} />}
-                      <div className="mt-4 text-sm font-bold text-on-inverse">{service.title}</div>
-                      <p className="mt-1.5 flex-1 text-xs leading-relaxed text-on-inverse-muted">
+                      {platform && <PlatformLogo platform={platform} size={44} iconSize={20} />}
+                      <h3 className="type-card mt-5 text-on-inverse">{service.title}</h3>
+                      <p className="mt-2 flex-1 text-[15px] leading-relaxed text-on-inverse-muted">
                         {service.short}
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-accent">
+                      <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
                         Explore {platform?.name ?? service.title}
-                        <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                        <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
                       </span>
                     </Link>
                   </Reveal>
@@ -151,35 +151,35 @@ export default function ServicesPage() {
         {capabilityGroups.map((group, gi) => (
           <section
             key={group.name}
-            className={`px-4 py-14 sm:px-6 lg:px-10 ${gi % 2 === 1 ? "bg-surface-alt" : ""}`}
+            className={`px-4 py-20 sm:px-6 lg:px-10 lg:py-24 ${gi % 2 === 1 ? "bg-surface-alt" : ""}`}
           >
             <div className="mx-auto max-w-6xl">
-              <Reveal className="mb-8">
+              <Reveal className="mb-12">
                 <SectionHeading heading={group.name} description={group.description} align="center" />
               </Reveal>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {group.slugs.map((slug, i) => {
                   const service = getServiceBySlug(slug);
                   if (!service) return null;
                   const platform = getPlatform(service.platform);
                   return (
-                    <Reveal key={slug} delay={i * 60}>
+                    <Reveal key={slug} delay={i * 60} className="h-full">
                       <Card href={`/services/${slug}`} padding="md" className="overflow-hidden">
-                        <div className="relative -mx-5 -mt-5 mb-4 h-28 w-[calc(100%+2.5rem)]">
-                          <Image src={service.image} alt="" fill className="object-cover" />
+                        <div className="img-zoom relative -mx-6 -mt-6 mb-5 h-40 w-[calc(100%+3rem)]">
+                          <Image src={service.image} alt="" fill sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                         </div>
                         <div className="mb-3 flex items-center justify-between">
                           <CardIcon>
                             <ServiceIcon icon={service.icon} size={18} />
                           </CardIcon>
                           {platform && (
-                            <span className="text-[10px] font-bold uppercase tracking-wide text-ink-faint">
+                            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
                               {platform.name}
                             </span>
                           )}
                         </div>
-                        <div className="mb-1 text-sm font-bold text-ink">{service.title}</div>
-                        <p className="text-xs leading-relaxed text-ink-muted">{service.short}</p>
+                        <h3 className="type-card mb-2 text-ink transition-colors duration-200 group-hover:text-primary">{service.title}</h3>
+                        <p className="text-sm leading-relaxed text-ink-muted">{service.short}</p>
                       </Card>
                     </Reveal>
                   );
@@ -189,29 +189,29 @@ export default function ServicesPage() {
           </section>
         ))}
 
-        <section className="px-4 py-14 sm:px-6 lg:px-10">
+        <section className="px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
           <div className="mx-auto max-w-6xl">
-            <Reveal className="mb-8">
+            <Reveal className="mb-12">
               <SectionHeading
                 heading="Industries we serve"
                 description="Digital solutions built around the specific needs of the sectors we work with."
                 align="center"
               />
             </Reveal>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {industries.map((item, i) => (
-                <Reveal key={item.title} delay={i * 50}>
+                <Reveal key={item.title} delay={i * 50} className="h-full">
                   <Card id={item.slug} href={`/industries/${item.slug}`} className="scroll-mt-24 overflow-hidden">
                     {item.heroImage && (
-                      <div className="relative -mx-5 -mt-5 mb-4 h-28 w-[calc(100%+2.5rem)]">
-                        <Image src={item.heroImage} alt="" fill className="object-cover" />
+                      <div className="img-zoom relative -mx-6 -mt-6 mb-5 h-40 w-[calc(100%+3rem)]">
+                        <Image src={item.heroImage} alt="" fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                       </div>
                     )}
                     <CardIcon tone="inverse">
                       <item.icon size={18} />
                     </CardIcon>
-                    <div className="mb-1 text-sm font-bold text-ink">{item.title}</div>
-                    <p className="text-sm leading-relaxed text-ink-muted">{item.desc}</p>
+                    <h3 className="type-card mb-2 text-ink transition-colors duration-200 group-hover:text-primary">{item.title}</h3>
+                    <p className="text-[15px] leading-relaxed text-ink-muted">{item.desc}</p>
                   </Card>
                 </Reveal>
               ))}

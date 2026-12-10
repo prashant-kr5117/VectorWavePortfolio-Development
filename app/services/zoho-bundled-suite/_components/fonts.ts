@@ -9,7 +9,7 @@ import localFont from "next/font/local";
  * 600–800), so the page renders the same. Both fonts are SIL Open Font License 1.1.
  */
 export const inter = localFont({
-  src: "./fonts/inter-latin-wght.woff2",
+  src: "../../../fonts/inter-latin-wght.woff2",
   weight: "400 800",
   style: "normal",
   display: "swap",
@@ -17,7 +17,7 @@ export const inter = localFont({
 });
 
 export const manrope = localFont({
-  src: "./fonts/manrope-latin-wght.woff2",
+  src: "../../../fonts/manrope-latin-wght.woff2",
   weight: "600 800",
   style: "normal",
   display: "swap",

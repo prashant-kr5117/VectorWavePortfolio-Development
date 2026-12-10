@@ -21,7 +21,7 @@ export default function IllustrativeDashboardPreview({
       <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-7">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm font-bold text-ink">Sample booking &amp; collections dashboard</span>
-          <span className="rounded-full bg-surface-chip px-3 py-1 text-[10.5px] font-bold uppercase tracking-wide text-primary">
+          <span className="rounded-full bg-surface-chip px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-primary">
             Illustrative — sample data
           </span>
         </div>
@@ -36,7 +36,7 @@ export default function IllustrativeDashboardPreview({
         </div>
 
         <div className="mt-6 border-t border-border pt-6">
-          <div className="mb-3 text-[10.5px] font-bold uppercase tracking-wide text-ink-faint">
+          <div className="mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-ink-faint">
             Pipeline (example)
           </div>
           <div className="flex flex-col gap-2">

@@ -885,50 +885,88 @@ export const serviceCategories: ServiceCategory[] = [
   },
 
   // ---- Microsoft 365 ----
-  // intro/tools refined against current official Microsoft sources — see
-  // ai-optimization/reports/SERVICE-CONTENT-RESEARCH.md for exact sources and what changed.
+  // All five Microsoft pages use the client-supplied page copy (the "Microsoft 365" content
+  // document), including the optional per-service overrides. None of them sets `flow`, so
+  // they keep the shared Microsoft 365 architecture diagram.
   {
     slug: "microsoft-365-dynamics-suite",
     image: Microsoft365DynamicsSuiteImage,
     platform: "microsoft-365",
     title: "Microsoft 365 & Dynamics Suite",
     short: "Office apps and Dynamics 365 set up to work as one platform.",
+    heading: "Microsoft 365 and Dynamics 365 Implementation",
     intro:
-      "Microsoft 365 and Dynamics 365 already run in the background of most businesses, we just make sure they're set up to work together. We implement and connect the Microsoft apps your team needs for collaboration, sales, and finance on one shared platform.",
+      "Most businesses already pay for Microsoft 365, but Teams, Outlook, SharePoint, and Dynamics 365 often run as separate tools. We configure them to work as one system, so your team collaborates, sells, and closes the books without moving data between apps by hand.",
     problem:
-      "Microsoft 365 and Dynamics 365 often run side by side without being configured to actually work together, so teams still export data between them by hand.",
+      "When Dynamics 365 is installed beside Microsoft 365 without being connected to it, people still copy customer details from Outlook into the CRM, attach files from three different places, and export reports to Excel to see the full picture.",
+    problemDetail:
+      "Properly connected, an email, a quote, an invoice, and a shared file all point to the same record.",
     useCases: [
-      "A business already licensed for Microsoft 365 that wants Dynamics 365 connected to it, not separate",
-      "A company that wants finance, sales and collaboration on one platform",
-      "A team that wants custom internal tools without a full dev team, via Power Platform",
+      "A business already licensed for Microsoft 365 that wants Dynamics 365 connected to it instead of running alongside it",
+      "A company that wants finance, sales, and day-to-day collaboration on one platform",
+      "A team that needs internal tools like approval forms or request trackers but has no developers",
+      "An organisation with licences it is not using and wants to know what it already owns",
     ],
-    integrations: ["SharePoint & OneDrive", "Outlook & Teams", "Power BI", "Existing line-of-business systems via Power Automate"],
+    integrations: [
+      "SharePoint and OneDrive",
+      "Outlook and Teams",
+      "Power BI",
+      "Existing line-of-business systems through Power Automate",
+    ],
     icon: "boxes",
     metaTitle: "Microsoft 365 & Dynamics Suite | Connected Business Platform",
     metaDescription:
       "VectorWave connects Microsoft 365, Dynamics 365 Business Central and Sales, SharePoint, and Power Platform into one working system.",
+    toolsHeading: "What we set up",
     tools: [
       {
-        name: "Microsoft 365 Core Apps",
-        desc: "Word, Excel, PowerPoint, Outlook, and Teams set up and licensed correctly for your team.",
+        name: "Microsoft 365 core apps",
+        desc: "Word, Excel, PowerPoint, Outlook, and Teams, licensed and configured per role, with shared mailboxes, Teams structure, and sensible defaults.",
       },
       {
         name: "Dynamics 365 Business Central",
-        desc: "A connected ERP covering finance, supply chain, sales and projects, with Copilot built in for bank reconciliation, inventory forecasting and sales-line suggestions.",
+        desc: "Finance, purchasing, inventory, sales, and projects in one ERP, with Copilot assistance for tasks like bank reconciliation and inventory forecasting.",
       },
       {
         name: "Dynamics 365 Sales",
-        desc: "Manages your pipeline and customer data on the same platform as your inbox and calendar.",
+        desc: "Leads, opportunities, and forecasts that live next to your inbox and calendar.",
       },
       {
-        name: "SharePoint & OneDrive",
-        desc: "Centralised file storage and team sites so documents don't live in scattered inboxes.",
+        name: "SharePoint and OneDrive",
+        desc: "Team sites and a clear folder structure with the right permissions, so files stop living in email attachments.",
       },
       {
         name: "Power Platform",
-        desc: "Power Apps and Power Automate to build custom workflows and internal tools without a dev team.",
+        desc: "Power Apps for internal tools, Power Automate for approvals and repeat tasks, and Power BI for reporting on the data underneath.",
       },
     ],
+    toolsNote: {
+      heading: "Already on Microsoft 365?",
+      text: "If you have the licences but only use email and Teams, we review what you already pay for, find the gaps, and connect the pieces before you buy anything new.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Licence and usage review",
+        detail: "We list what you own across Microsoft 365 and Dynamics 365, check what is actually being used, and mark what is missing or overlapping.",
+      },
+      {
+        step: "Platform setup",
+        detail: "We configure Business Central or Dynamics 365 Sales around your processes, and organise SharePoint and Teams to match how your departments work.",
+      },
+      {
+        step: "Connections and automation",
+        detail: "We link Dynamics with Outlook and Teams, build Power Automate flows for approvals and handoffs, and set up Power BI reports on your live data.",
+      },
+      {
+        step: "Access, training, and support",
+        detail: "We apply role-based access and basic security policies, train each team on their own tools, and stay on after go-live to fix what comes up.",
+      },
+    ],
+    ctaHeading: "See how your Microsoft setup can work together",
+    ctaText:
+      "Tell us which Microsoft tools you use today, and we will show you what a connected setup looks like for your team.",
+    ctaLabel: "Book a free Microsoft 365 discovery call",
   },
   {
     slug: "dynamics-365-sales",
@@ -936,42 +974,74 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "microsoft-365",
     title: "Dynamics 365 Sales",
     short: "Pipeline and customer data managed right inside Outlook and Teams.",
+    heading: "Dynamics 365 Sales Implementation for Outlook and Teams",
     intro:
-      "Sell where your team already works. We configure Dynamics 365's sales tools to plug directly into Outlook and Teams, so your pipeline stays current without extra logins or duplicate data entry.",
+      "We configure Dynamics 365 Sales so your team manages leads and deals from the tools they already open every day. Pipeline updates happen from Outlook and Teams, so there is no extra login to forget and no second sheet to keep in sync.",
     problem:
-      "A sales team working out of Outlook and spreadsheets loses pipeline visibility the moment a deal moves between people.",
+      "Sales teams that run on Outlook and spreadsheets lose track of deals the moment someone changes hands.",
+    problemDetail:
+      "Notes sit in personal inboxes, follow-ups depend on memory, and the weekly forecast is rebuilt from scratch every Monday. Dynamics 365 Sales keeps the customer history, the next step, and the forecast in one record that anyone on the team can open.",
     useCases: [
-      "A business already on Microsoft 365 wanting its CRM in the same place as email and calendar",
-      "A team that wants AI-assisted deal insights drawn from email and meeting activity",
-      "A company that needs live sales reporting in Power BI",
+      "A business on Microsoft 365 that wants its CRM in the same place as email and calendar",
+      "A sales team that wants deal suggestions drawn from emails and meetings instead of manual updates",
+      "A company that needs live pipeline reporting in Power BI without exporting files",
+      "A team replacing spreadsheets or an older CRM that nobody updates",
     ],
-    integrations: ["Outlook & Teams", "Microsoft Dataverse", "Power BI", "Dynamics 365 Customer Insights"],
+    integrations: ["Outlook and Teams", "Microsoft Dataverse", "Power BI", "Dynamics 365 Customer Insights"],
     icon: "users",
     metaTitle: "Dynamics 365 Sales | CRM Inside Outlook & Teams",
     metaDescription:
       "VectorWave configures Dynamics 365 Sales, Customer Insights, Bookings, and Power BI so your pipeline stays current inside Microsoft 365.",
+    toolsHeading: "What we configure",
     tools: [
       {
         name: "Dynamics 365 Sales",
-        desc: "Tracks leads, opportunities and forecasts, with Copilot drawing on CRM data and Microsoft 365 signals like email and meeting recaps to surface next-best actions.",
+        desc: "Lead and opportunity stages built around your sales process, forecasts by owner and region, and Copilot summaries and next-step suggestions based on CRM data and Microsoft 365 activity.",
       },
       {
         name: "Dynamics 365 Customer Insights",
-        desc: "Builds customer journeys and segments from unified data, with Copilot turning plain-language requests into ready-to-use segments.",
+        desc: "Customer segments and journeys built from combined data, with Copilot helping create segments from plain-language requests.",
       },
       {
         name: "Microsoft Bookings",
-        desc: "Lets customers schedule appointments online, synced automatically with Outlook calendars.",
+        desc: "Online appointment booking for customers, synced with your team's Outlook calendars.",
       },
       {
-        name: "Microsoft Teams Sales Integration",
-        desc: "Brings CRM records, call notes, and follow-ups directly into Teams conversations.",
+        name: "Microsoft Teams integration",
+        desc: "CRM records, call notes, and follow-up tasks available inside Teams chats and meetings.",
       },
       {
         name: "Power BI",
-        desc: "Live sales dashboards and reporting built on the same data as your CRM.",
+        desc: "Pipeline, win rate, and forecast dashboards that read from the same data as your CRM.",
       },
     ],
+    toolsNote: {
+      heading: "Already on Dynamics 365?",
+      text: "If your team has the CRM but keeps working in spreadsheets, we find out why. Usually the forms are too long, the stages do not match how deals really move, or the Outlook connection was never finished. We fix those so the system gets used.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Sales process mapping",
+        detail: "We walk through how leads arrive, who owns them, and how a deal moves from first contact to closed, then turn that into stages and rules.",
+      },
+      {
+        step: "Configuration and connection",
+        detail: "We set up Dynamics 365 Sales, link it to Outlook and Teams, and keep forms short so reps fill in only what matters.",
+      },
+      {
+        step: "Data migration and reporting",
+        detail: "We import accounts, contacts, and open deals from your current tools, and build Power BI dashboards on top.",
+      },
+      {
+        step: "Training and go-live",
+        detail: "We train reps and managers on daily use, run the first few forecast cycles with you, and adjust the setup based on what the team actually does.",
+      },
+    ],
+    ctaHeading: "See how Dynamics 365 Sales fits your team",
+    ctaText:
+      "Tell us how your team tracks leads and deals today, and we will show you what that looks like inside Outlook and Teams.",
+    ctaLabel: "Book a free Dynamics 365 discovery call",
   },
   {
     slug: "microsoft-security-device-management",
@@ -979,38 +1049,75 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "microsoft-365",
     title: "Security & Device Management",
     short: "Enterprise-grade identity, device and threat protection from day one.",
+    heading: "Microsoft Security and Device Management Setup",
     intro:
-      "This is Microsoft's real strength: enterprise-grade security that most other platforms simply don't offer natively. We set up device management, identity protection, and threat detection — increasingly one connected control plane rather than separate tools — so your business is secured from day one, not patched together after the fact.",
+      "We set up Intune, Entra ID, Defender, and Purview so your laptops, phones, logins, and data are protected under one set of policies. The aim is a business that is secured from the first day, instead of adding tools one at a time after something goes wrong.",
     problem:
-      "Laptops, phones and logins managed separately make it hard to know what's actually protected, or to respond quickly when something isn't.",
+      "When laptops are set up by hand, passwords are the only protection, and nobody can say which phones hold company email, a single lost device or phishing email becomes a real incident.",
+    problemDetail:
+      "Microsoft's security tools work together and share signals, so a risky sign-in or an unmanaged device can be blocked automatically.",
     useCases: [
-      "A business without a central device-management console today",
-      "A company that needs multi-factor authentication enforced consistently",
-      "A team that needs compliance-ready data-loss prevention",
+      "A business with no central way to manage laptops and phones",
+      "A company that needs multi-factor authentication applied to every user, not just some",
+      "A team that must meet client or audit requirements for data protection",
+      "An organisation with staff on personal devices that needs control over company data without taking over the phone",
     ],
-    integrations: ["Microsoft Entra ID (identity)", "Microsoft 365 apps", "Existing endpoints (laptops, phones)", "Conditional access policies"],
+    integrations: [
+      "Microsoft Entra ID",
+      "Microsoft 365 apps",
+      "Laptops, phones, and other existing endpoints",
+      "Conditional access policies",
+    ],
     icon: "shield-check",
     metaTitle: "Microsoft Security & Device Management | Intune, Entra, Defender",
     metaDescription:
       "VectorWave sets up Microsoft Intune, Entra ID, Defender, and Purview for enterprise-grade device management and threat protection.",
+    toolsHeading: "What we configure",
     tools: [
       {
         name: "Microsoft Intune",
-        desc: "Manages and protects laptops, phones and apps from one console, and can enforce security policy even on devices not fully enrolled.",
+        desc: "Enrol laptops and phones, push apps and settings, enforce encryption and updates, and protect company data in apps even on devices that are not fully enrolled.",
       },
       {
         name: "Microsoft Entra ID",
-        desc: "Secures logins with multi-factor authentication and conditional access policies.",
+        desc: "Multi-factor authentication, conditional access rules (for example, block sign-ins from unmanaged devices or unusual locations), and role-based access to apps.",
       },
       {
         name: "Microsoft Defender",
-        desc: "Detects and blocks phishing, malware, and other threats across email and endpoints.",
+        desc: "Protection against phishing, malware, and unsafe links across email and endpoints, with alerts that route to the right person.",
       },
       {
         name: "Microsoft Purview",
-        desc: "Governs and protects sensitive data with built-in compliance and data loss prevention.",
+        desc: "Sensitivity labels, data loss prevention rules, and retention policies so confidential files and emails are handled correctly.",
       },
     ],
+    toolsNote: {
+      heading: "Already using Microsoft 365?",
+      text: "Many tenants have these tools included in their licence but switched off. We review your current licences and settings, show you what is already covered, and switch on what you are paying for but not using.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Security and licence review",
+        detail: "We check your licences, current sign-in settings, device list, and where sensitive data lives, then rank the gaps by risk.",
+      },
+      {
+        step: "Identity first",
+        detail: "We roll out multi-factor authentication and conditional access in stages, so users are protected without being locked out on day one.",
+      },
+      {
+        step: "Devices, threats, and data",
+        detail: "We enrol devices into Intune, configure Defender protection, and apply Purview labels and data loss prevention to the files that matter most.",
+      },
+      {
+        step: "Testing, training, and support",
+        detail: "We test policies on a pilot group, brief your staff on what changes for them, and stay available while the rules settle in.",
+      },
+    ],
+    ctaHeading: "See how secure your Microsoft setup really is",
+    ctaText:
+      "Tell us what devices and accounts your team uses today, and we will show you which protections you have and which you are missing.",
+    ctaLabel: "Book a free Microsoft security discovery call",
   },
   {
     slug: "business-central-finance",
@@ -1018,42 +1125,78 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "microsoft-365",
     title: "Business Central Finance",
     short: "Accounting, purchasing and reporting on live business data.",
+    heading: "Dynamics 365 Business Central Finance Implementation",
     intro:
-      "Dynamics 365 Business Central brings your finance function onto the same platform as sales and operations, so reporting reflects what's actually happening in the business, not last month's export.",
+      "We set up Business Central so your accounts, purchasing, and stock all post to the same ledger as they happen. Month-end becomes a check, not a rebuild, and the numbers your managers see in the morning are the numbers from yesterday, and not from last quarter's spreadsheet.",
     problem:
-      "Finance running separately from sales and operations means reports reflect last month, not what's happening now.",
+      "Most growing businesses reach a point where the accounting software can't keep up. Invoices are typed in twice, stock counts don't match the books, and every report starts with someone exporting the data to Excel and fixing it by hand.",
+    problemDetail:
+      "Business Central replaces that with one system where a purchase order, a goods receipt, and a vendor bill all link to the same record, so the finance team can trust what it sees without chasing other teams for updates.",
     useCases: [
-      "A business outgrowing entry-level accounting software",
-      "A company that needs purchasing and inventory tied directly to the ledger",
-      "A team that wants Copilot-assisted bank reconciliation and forecasting",
+      "A business that has outgrown Tally, QuickBooks, or a similar entry-level package",
+      "A group with more than one company that needs intercompany entries and consolidated reporting",
+      "A trading or manufacturing business where stock value and the ledger never seem to agree",
+      "A finance team spending the first week of every month on reconciliations",
     ],
-    integrations: ["Dynamics 365 Sales", "Power BI", "Bank feeds", "Microsoft 365 (Excel/Outlook)"],
+    integrations: ["Dynamics 365 Sales", "Power BI", "Bank feeds", "Excel and Outlook", "Dynamics 365 HR"],
     icon: "calculator",
     metaTitle: "Business Central Finance | Dynamics 365 Accounting & Reporting",
     metaDescription:
       "VectorWave implements Dynamics 365 Business Central's finance, purchasing, and inventory apps with live Power BI reporting built in.",
+    toolsHeading: "What we configure",
     tools: [
       {
-        name: "Business Central Finance",
-        desc: "Core accounting, multi-entity ledgers and financial reporting, with Copilot-assisted bank reconciliation built in.",
+        name: "Core finance",
+        desc: "Chart of accounts, dimensions for departments, projects, or branches, fixed assets, budgets, and multi-company setup with consolidation. For Indian entities, we configure GST, TDS, and TCS through Business Central's India localisation.",
       },
       {
-        name: "Business Central Sales & Purchasing",
-        desc: "Connects quotes, orders, and vendor bills directly to the general ledger.",
+        name: "Sales and purchasing",
+        desc: "Quotes, orders, invoices, and vendor bills that post straight to the ledger, with credit limits and payment terms applied automatically.",
       },
       {
-        name: "Business Central Inventory",
-        desc: "Tracks stock and costing in real time, tied to purchasing and sales.",
+        name: "Inventory and costing",
+        desc: "Item records, warehouse locations, and costing methods, so stock value updates every time goods come in or go out.",
       },
       {
-        name: "Power BI Financial Reporting",
-        desc: "Live dashboards for cash flow, budgets, and performance built on live data.",
+        name: "Bank and cash",
+        desc: "Bank feeds, Copilot-assisted reconciliation, and cash flow forecasting, so matching statements takes minutes instead of days.",
       },
       {
-        name: "Approvals & Workflow",
-        desc: "Automated approval chains for invoices, expenses, and purchase orders.",
+        name: "Approvals",
+        desc: "Approval chains for purchase orders, vendor payments, and expenses, routed by amount or department and approved from Outlook or Teams.",
+      },
+      {
+        name: "Power BI reporting",
+        desc: "Dashboards for cash position, receivables, budget versus actual, and margins, built on live Business Central data.",
       },
     ],
+    toolsNote: {
+      heading: "Moving from another accounting system?",
+      text: "We bring across your opening balances, open invoices, customers, vendors, and item lists, and run the old and new systems side by side for a period so you can compare the figures before switching over fully.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Process and data review",
+        detail: "We map how money and stock move through your business today, look at your current chart of accounts, and agree what the new structure should report on.",
+      },
+      {
+        step: "Build and migrate",
+        detail: "We configure finance, purchasing, and inventory to match your processes, then migrate and check your master data and opening balances.",
+      },
+      {
+        step: "Reports and approvals",
+        detail: "We set up approval workflows and build the Power BI dashboards your management team actually asked for.",
+      },
+      {
+        step: "Parallel run, training, and support",
+        detail: "Your team works in Business Central alongside the old system, we train each role on its own tasks, and we stay with you through the first month-end close.",
+      },
+    ],
+    ctaHeading: "Find out what Business Central would change for your finance team",
+    ctaText:
+      "Tell us what you use today and where the month-end delays come from, and we'll show you what moving to Business Central would involve.",
+    ctaLabel: "Book a free Business Central discovery call",
   },
   {
     slug: "dynamics-365-hr",
@@ -1061,42 +1204,78 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "microsoft-365",
     title: "Dynamics 365 HR",
     short: "Recruitment, leave and performance in one connected system.",
+    heading: "Dynamics 365 Human Resources Implementation",
     intro:
-      "From recruitment through performance reviews, we configure Dynamics 365 Human Resources so employee data, leave, and reporting sit in one place instead of scattered spreadsheets and forms.",
+      "We set up Dynamics 365 Human Resources so every employee record, leave request, and review lives in one place, and staff can handle routine requests themselves. Your HR team spends less time answering “how much leave do I have left?” and more time on the work that needs to be done.",
     problem:
-      "Recruitment, leave and performance tracked in separate spreadsheets and forms slow down onboarding and make workforce reporting unreliable.",
+      "In many companies, HR runs on a master spreadsheet, an email inbox, and a shared folder of scanned documents.",
+    problemDetail:
+      "Leave balances are worked out by hand, managers approve requests over WhatsApp, and a simple headcount report takes a day to put together. Dynamics 365 Human Resources gives each employee a single profile, applies your leave and benefit rules automatically, and keeps a proper history of every change.",
     useCases: [
-      "A business consolidating HR data currently spread across spreadsheets",
-      "A company that wants structured recruiting and onboarding workflows",
-      "A team that needs workforce reporting tied to live headcount data",
+      "A company with 50 or more employees still managing HR in spreadsheets",
+      "A business with staff across several offices or countries, each with its own leave rules",
+      "An HR team that needs a reliable audit trail for contracts, compliance, and certifications",
+      "Leadership that wants accurate headcount and attrition figures without waiting for a manual report",
     ],
-    integrations: ["Microsoft 365 (Outlook, Teams)", "Power BI", "Dynamics 365 Finance / Business Central (where implemented)", "Payroll systems"],
+    integrations: ["Microsoft Teams and Outlook", "Power BI", "Your payroll provider", "Business Central"],
     icon: "user-cog",
     metaTitle: "Dynamics 365 HR | Recruitment, Leave & Performance",
     metaDescription:
       "VectorWave configures Dynamics 365 Human Resources so employee records, leave, and performance reviews sit in one connected system.",
+    toolsHeading: "What we configure",
     tools: [
       {
-        name: "Employee Records",
-        desc: "A central profile for every employee, covering contracts, roles, and org structure.",
+        name: "Employee records and org structure",
+        desc: "Personal details, contracts, positions, reporting lines, and documents in one profile, with history kept for every change.",
       },
       {
-        name: "Recruitment & Onboarding",
-        desc: "Manages job requisitions, candidate tracking, and structured onboarding plans.",
+        name: "Leave and absence",
+        desc: "Leave types, accrual rules, holiday calendars by location, and approvals that go straight to the right manager.",
       },
       {
-        name: "Leave & Absence Management",
-        desc: "Handles time off requests, balances, and approvals with self-service access.",
+        name: "Employee and manager self-service",
+        desc: "Staff apply for leave, update their details, and view their documents themselves. Managers approve requests and see their team's information without asking HR.",
       },
       {
-        name: "Performance Management",
-        desc: "Runs goal tracking and review cycles tied to individual and team performance.",
+        name: "Benefits and compensation",
+        desc: "Salary structures, pay grades, and benefit plans with eligibility rules, so changes are applied consistently.",
       },
       {
-        name: "Workforce Reporting",
-        desc: "Power BI backed reporting on headcount and workforce trends.",
+        name: "Performance and development",
+        desc: "Goals, review cycles, skills, and training records tied to each employee and position.",
+      },
+      {
+        name: "Workforce reporting",
+        desc: "Power BI dashboards for headcount, joiners and leavers, absence trends, and cost by department.",
       },
     ],
+    toolsNote: {
+      heading: "Already running payroll elsewhere?",
+      text: "Dynamics 365 Human Resources doesn't need to replace your payroll provider. We connect it so employee changes, leave, and compensation data flow to payroll automatically instead of being re-entered each month.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "HR process review",
+        detail: "We go through your current policies, leave rules, approval routes, and where employee data is kept today, and agree what needs to move and what can be cleaned up.",
+      },
+      {
+        step: "Configuration",
+        detail: "We set up your organisation structure, positions, leave plans, and compensation rules to match your actual policies, location by location.",
+      },
+      {
+        step: "Data migration and integrations",
+        detail: "We bring across employee records and leave balances, check them with your HR team, and connect payroll, Outlook, and Teams.",
+      },
+      {
+        step: "Rollout, training, and support",
+        detail: "We test with HR and a group of managers first, then roll out self-service to all staff with short role-based training, and stay available while people settle in.",
+      },
+    ],
+    ctaHeading: "See how much of your HR admin could run on its own",
+    ctaText:
+      "Tell us how you manage employee records and leave today, and we'll show you what a Dynamics 365 setup would look like for your team.",
+    ctaLabel: "Book a free Dynamics 365 HR discovery call",
   },
 
   // ---- Custom Development ----

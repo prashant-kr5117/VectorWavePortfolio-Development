@@ -1279,9 +1279,9 @@ export const serviceCategories: ServiceCategory[] = [
   },
 
   // ---- Custom Development ----
-  // Content preserved verbatim from before Workstream 4 — not flagged as weak/generic
-  // by Stage 2, and describes VectorWave's own build practice rather than a third-party
-  // product needing external verification. Only problem/useCases/integrations were added.
+  // All four Custom Development pages use the client-supplied page copy (the "Mobile App
+  // Development" content document), including the optional per-service overrides. None of
+  // them sets `flow`, so they keep the shared Custom Development architecture diagram.
   {
     slug: "mobile-app-development",
     image: MobileAppDevelopmentImage,
@@ -1289,41 +1289,72 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Mobile App Development",
     short: "Native and cross-platform apps built around how your team works.",
     intro:
-      "We design and build mobile apps for iOS and Android that extend your business systems into the field, whether that's a sales team, service technicians, or customers who need self-service on the go. Every app is built to talk to the platforms you already run, not as a bolt-on.",
+      "We design, build, and launch mobile apps that your customers and field teams actually use. Instead of treating a mobile app like a shrunken website, we focus on fast load times, offline reliability, and clean screens that get users from open to action in a few taps.",
     problem:
-      "Field teams without mobile access to CRM or ERP data end up re-entering the same information back at a desk.",
+      "Many businesses hit a ceiling when customers or staff have to pinch-zoom a mobile browser or rely on phone calls and WhatsApp messages to place orders, log field updates, or check account status.",
+    problemDetail:
+      "A dedicated mobile app puts your service directly on their home screen and connects straight to your backend systems.",
     useCases: [
-      "Field sales or service teams who need CRM/ERP access on the go",
-      "A business that needs offline-capable data capture",
-      "A company that wants a customer-facing self-service app",
+      "Customer-facing ordering and booking apps: Retail brands, clinics, and service businesses that want repeat bookings, push notifications, and saved payment details without relying on third-party marketplaces.",
+      "Field service and delivery apps: Teams on the road who need to log job status, capture signatures, scan barcodes, or upload photos even when mobile signal drops.",
+      "B2B portals and dealer apps: Distributors and wholesalers giving buyers a faster way to check live stock, view custom pricing, and reorder on the go.",
+      "MVP launches for funded startups: Founders who need a stable, App Store-ready product built cleanly so it can scale without a full rewrite six months later.",
     ],
-    integrations: ["Existing CRM/ERP (Zoho, Odoo, Dynamics 365)", "Push notification services", "Backend APIs", "App Store / Google Play"],
+    integrations: ["Zoho", "Odoo", "Shopify", "Stripe & Razorpay", "Firebase", "REST & GraphQL APIs"],
     icon: "smartphone",
     metaTitle: "Mobile App Development | iOS & Android Apps",
     metaDescription:
       "VectorWave builds native and cross-platform mobile apps connected to your CRM or ERP, built for field teams, sales, and customer self-service.",
+    toolsHeading: "What we build",
     tools: [
       {
-        name: "iOS & Android Apps",
-        desc: "Native or cross-platform builds tailored to your workflow, published and maintained end to end.",
+        name: "Cross-platform and native apps",
+        desc: "Built in Flutter, React Native, Swift, or Kotlin depending on your performance needs, hardware integrations, and budget.",
       },
       {
-        name: "Field & Sales Apps",
-        desc: "Mobile access to CRM and ERP data, so field teams can update records, capture signatures, and log visits without a laptop.",
+        name: "Offline-first data sync",
+        desc: "Local storage and background syncing so field staff can keep working in basements, warehouses, or low-signal areas without losing entries.",
       },
       {
-        name: "Offline-First Design",
-        desc: "Apps that keep working without a connection and sync automatically once back online.",
+        name: "Payments, maps, and hardware access",
+        desc: "Clean integrations with Razorpay, Stripe, UPI, GPS tracking, camera/QR scanners, and biometric login.",
       },
       {
-        name: "App Store Management",
-        desc: "Handles submission, updates, and compliance across the Apple App Store and Google Play.",
+        name: "Backend APIs and admin dashboards",
+        desc: "A web-based control panel for your internal team to manage users, push notifications, orders, and app content without touching code.",
       },
       {
-        name: "Push Notifications & Alerts",
-        desc: "Keep customers and staff informed in real time, tied directly to backend events.",
+        name: "App Store and Google Play publishing",
+        desc: "Full handling of developer accounts, store assets, privacy compliance, and review submissions until your app is live.",
       },
     ],
+    toolsNote: {
+      heading: "Already running an ERP or CRM?",
+      text: "Your mobile app shouldn't create a separate island of data. We connect your app directly to Zoho, Odoo, Shopify, or your existing database so orders, stock levels, and customer updates sync in real time.",
+    },
+    implementationLabel: "How we build it",
+    implementation: [
+      {
+        step: "Scope and user flows",
+        detail: "We map out every screen, user role, and edge case before writing code, so you know exact timelines and costs upfront.",
+      },
+      {
+        step: "Interactive prototype",
+        detail: "You test clickable screens on your phone early, allowing us to adjust layouts and navigation before development locks in.",
+      },
+      {
+        step: "App and backend development",
+        detail: "We build in two-week sprints with working test builds shared via TestFlight and Firebase App Distribution so you see steady progress.",
+      },
+      {
+        step: "Testing, store launch, and support",
+        detail: "We test across real Android and iOS devices, handle store approvals, and stay on for OS updates, bug fixes, and feature additions.",
+      },
+    ],
+    ctaHeading: "Ready to put your business on your customers' home screen?",
+    ctaText:
+      "Tell us what your users need to do on mobile, and we'll map out the right architecture, timeline, and build plan.",
+    ctaLabel: "Book a free mobile app consultation",
   },
   {
     slug: "web-development",
@@ -1331,47 +1362,82 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "custom-development",
     title: "Web Development",
     short: "Websites, e-commerce and web apps — designed, built and maintained end to end.",
+    heading: "Custom Websites, E-Commerce, and Web Applications",
     intro:
-      "We design and build fast, modern websites, online stores and web applications — from a marketing site that turns visitors into leads to a full customer portal or custom web app. Built on current frameworks, accessible and SEO-ready, and, when you need it, wired straight into the CRM, ERP or tools running behind the scenes.",
+      "We build fast, reliable websites and web applications engineered to bring in enquiries, process orders, and handle day-to-day operations. Every site is built with clean code, clear page structure, and fast load speeds on both desktop and mobile.",
     problem:
-      "Most business websites are slow, awkward to update and disconnected from the tools the team actually runs on — so they leak leads and create manual work.",
+      "Outgrowing a slow template site or running core business workflows across disconnected tools holds growth back.",
+    problemDetail:
+      "Whether you need a high-converting company website, an online store that handles complex catalogues, or a custom web portal for clients and staff, we build around how your business actually operates.",
     useCases: [
-      "A business that needs a new or rebuilt marketing website",
-      "A team launching or replatforming an online store",
-      "A company that needs a customer portal or custom web app",
-      "A site that should feed leads and orders straight into a CRM or ERP",
+      "B2B and service company websites: Businesses whose current site looks dated, loads slowly on mobile, or fails to turn visitors into qualified leads.",
+      "Custom e-commerce stores: Brands that need multi-currency pricing, bulk order rules, custom product builders, or tight inventory sync with their warehouse.",
+      "Client and vendor portals: Companies tired of emailing invoices, order updates, and documents back and forth who want a secure login area for customers or suppliers.",
+      "Internal web tools and dashboards: Operations teams replacing fragile spreadsheets with custom browser-based workflows, approval screens, and live reporting.",
     ],
-    integrations: ["CMS / headless content", "Payment gateways", "Zoho / Odoo / Microsoft 365 (via API)", "Email & marketing tools", "Analytics"],
+    integrations: [
+      "Zoho CRM",
+      "Odoo",
+      "Shopify",
+      "WordPress",
+      "Next.js",
+      "Stripe & Razorpay",
+      "Google Analytics & Search Console",
+    ],
     icon: "globe",
     metaTitle: "Web Development | Websites, E-Commerce & Web Apps",
     metaDescription:
       "VectorWave designs and builds business websites, online stores, customer portals and web apps — fast, SEO-ready, and integrated with your CRM or ERP when you need it.",
+    toolsHeading: "What we build",
     tools: [
       {
-        name: "Business Websites",
-        desc: "Fast, SEO-ready marketing sites on modern frameworks, designed to convert visitors into leads and easy for your team to keep updated.",
+        name: "Marketing and corporate websites",
+        desc: "Custom-designed sites built on Next.js, React, or WordPress with fast Core Web Vitals, clean SEO structure, and an easy CMS for your team.",
       },
       {
-        name: "E-Commerce",
-        desc: "Online stores with checkout, payments and catalogue management — optionally connected to live inventory and pricing so nothing is synced by hand.",
+        name: "E-commerce platforms",
+        desc: "Shopify, WooCommerce, and headless storefronts built for quick checkout, accurate tax and shipping rules, and automated order routing.",
       },
       {
-        name: "Web Apps & Portals",
-        desc: "Custom web applications and self-service login areas — dashboards, invoices, tickets or order status — built around how your business works.",
+        name: "Custom web applications",
+        desc: "Role-based portals, SaaS products, and booking platforms built with secure authentication, clean databases, and scalable cloud hosting.",
       },
       {
-        name: "Design & UX",
-        desc: "Interface and experience design from wireframe to production, matched to your brand and tuned for speed and accessibility.",
+        name: "API and third-party integrations",
+        desc: "Direct connections to your CRM, accounting software, payment gateways, and shipping aggregators so data moves without manual entry.",
       },
       {
-        name: "API & Integration",
-        desc: "Connects the site to Zoho, Odoo, Microsoft 365, payment gateways or any third-party system when you want data flowing automatically.",
-      },
-      {
-        name: "Ongoing Support & Hosting",
-        desc: "Monitoring, updates, security patching and hosting so the site stays fast and secure after launch.",
+        name: "Speed, security, and SEO foundations",
+        desc: "SSL, automated backups, clean schema markup, image optimization, and technical SEO baked in from day one.",
       },
     ],
+    toolsNote: {
+      heading: "Already have a site that feels sluggish or hard to update?",
+      text: "We don't always need to start from zero. We can audit your current site, fix performance bottlenecks, rebuild key landing pages, or migrate you off a rigid platform without losing your search rankings.",
+    },
+    implementationLabel: "How we build it",
+    implementation: [
+      {
+        step: "Discovery and sitemap",
+        detail: "We review your goals, audience, and current traffic, then lock down the page structure, features, and content plan.",
+      },
+      {
+        step: "Design and copy layout",
+        detail: "We design clean, responsive page layouts tailored to your brand, focusing on readability and clear calls to action.",
+      },
+      {
+        step: "Development and integration",
+        detail: "We build the frontend and backend, connect your forms, payments, and CRM, and test across major browsers and screen sizes.",
+      },
+      {
+        step: "Launch, handover, and care",
+        detail: "We handle DNS, hosting setup, and analytics tracking, train your team to edit content, and remain available for ongoing updates.",
+      },
+    ],
+    ctaHeading: "See what a faster, sharper web presence can do for your pipeline",
+    ctaText:
+      "Share your current website or project brief, and we'll walk you through a practical plan to build or upgrade it.",
+    ctaLabel: "Book a free web project discovery call",
   },
   {
     slug: "ai-integration",
@@ -1379,42 +1445,82 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "custom-development",
     title: "AI Integration",
     short: "Practical AI embedded into the apps and workflows you already use.",
+    heading: "Practical AI Integration for Daily Business Operations",
     intro:
-      "Most businesses don't need a chatbot for the sake of it, they need AI that removes a specific bottleneck. We identify where AI actually pays off in your operations and build it directly into your CRM, ERP, or internal tools, from automated data entry to intelligent document processing.",
+      "We build and connect AI tools into the software your team already uses so repetitive research, document handling, and customer queries get done in seconds. No hype or standalone novelty bots, just targeted automation tied to your real business data.",
     problem:
-      "Repetitive data entry and manual document processing take up time a small team doesn't have to spare.",
+      "Most teams know AI could save them hours each week, yet staff still copy-paste between browser tabs, manually sort incoming emails, or dig through PDFs and SOPs to answer routine questions.",
+    problemDetail:
+      "When AI is wired directly into your CRM, helpdesk, and internal documents, it handles the first pass reliably while keeping your team in control.",
     useCases: [
-      "A business with high-volume manual data entry",
-      "A team that wants forecasts or trends surfaced automatically from existing CRM/ERP data",
-      "A company exploring an internal AI assistant trained on its own processes",
+      "Customer support teams: Businesses answering the same product, policy, or order-status questions all day who want instant, accurate draft replies or automated resolution.",
+      "Sales and operations teams: Staff spending hours qualifying inbound leads, summarizing call notes, or extracting data from purchase orders, invoices, and PDFs.",
+      "Companies with large internal knowledge bases: Growing teams where new hires constantly interrupt senior staff to find pricing rules, technical specs, or company policies.",
+      "Service businesses handling high enquiry volume: Teams that need inbound emails and form submissions categorized, enriched, and routed to the right owner automatically.",
     ],
-    integrations: ["Existing CRM/ERP (Zoho, Odoo, Dynamics 365)", "Document/email sources", "BI dashboards", "Third-party AI model providers"],
+    integrations: [
+      "OpenAI",
+      "Anthropic Claude",
+      "Zoho CRM & Desk",
+      "Odoo",
+      "Google Workspace",
+      "Microsoft 365",
+      "Slack & Webhooks",
+    ],
     icon: "sparkles",
     metaTitle: "AI Integration | Practical AI for Business Systems",
     metaDescription:
       "VectorWave embeds AI into your CRM, ERP, and internal tools to automate data entry, surface insights, and remove real bottlenecks.",
+    toolsHeading: "What we implement",
     tools: [
       {
-        name: "AI-Assisted Workflows",
-        desc: "Automates repetitive data entry, tagging, and routing inside your existing systems.",
+        name: "Private knowledge base assistants",
+        desc: "RAG-powered search and chat trained strictly on your SOPs, product manuals, and past tickets, with source citations and zero guesswork.",
       },
       {
-        name: "Document & Data Extraction",
-        desc: "Pulls structured data out of invoices, forms, and emails automatically.",
+        name: "Document and email processing",
+        desc: "Automated extraction of line items, dates, and customer details from PDFs, invoices, and forms straight into your ERP or CRM.",
       },
       {
-        name: "Predictive Insights",
-        desc: "Surfaces trends and forecasts inside your CRM or BI dashboards using your own data.",
+        name: "AI-assisted support and inbox triage",
+        desc: "Smart routing, sentiment detection, and context-aware reply drafts inside your helpdesk or shared inbox.",
       },
       {
-        name: "Custom AI Assistants",
-        desc: "Internal tools trained on your business processes to answer questions and handle routine requests.",
+        name: "Lead qualification and CRM enrichment",
+        desc: "Automatic scoring, company lookup, and summary notes added to every new lead before a salesperson makes the first call.",
       },
       {
-        name: "Model Integration",
-        desc: "Connects leading AI providers securely into your existing applications.",
+        name: "Guardrails and human-in-the-loop approvals",
+        desc: "Strict permission controls, data privacy rules, and approval steps so AI never sends unverified pricing or promises.",
       },
     ],
+    toolsNote: {
+      heading: "Worried about data privacy or inaccurate answers?",
+      text: "Your business data stays isolated and is never used to train public models. We restrict AI responses to your verified documents and set clear fallback rules so uncertain queries go straight to a human.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Workflow audit",
+        detail: "We shadow how your team handles tickets, documents, or leads today and pick the one or two bottlenecks with the clearest time savings.",
+      },
+      {
+        step: "Data prep and prototype",
+        detail: "We clean and index your source documents or connect a sandbox of your CRM, then test accuracy on real historical examples.",
+      },
+      {
+        step: "Integration and guardrails",
+        detail: "We embed the workflow into your existing tools, set up confidence thresholds, and configure human review where needed.",
+      },
+      {
+        step: "Team rollout and tuning",
+        detail: "We train your staff on how to review and use the system, monitor accuracy over the first few weeks, and refine prompts as edge cases appear.",
+      },
+    ],
+    ctaHeading: "Find out where AI can save your team hours each week",
+    ctaText:
+      "Tell us which repetitive task slows your team down most, and we'll show you how a focused AI workflow would handle it.",
+    ctaLabel: "Book a free AI workflow assessment",
   },
   {
     slug: "whatsapp-automation",
@@ -1422,42 +1528,82 @@ export const serviceCategories: ServiceCategory[] = [
     platform: "custom-development",
     title: "WhatsApp Automation",
     short: "Automated messaging and chat flows built into WhatsApp Business.",
+    heading: "WhatsApp Business API and Workflow Automation",
     intro:
-      "WhatsApp is often the fastest way to reach customers, but manual replies don't scale. We set up WhatsApp Business API automation for order updates, support flows, and marketing messages, connected directly to your CRM so conversations stay in context.",
+      "We set up official WhatsApp Business API workflows that answer customer enquiries, send order updates, book appointments, and sync every conversation with your CRM. Your customers get instant replies on the app they already check all day, without your team glued to a shared phone.",
     problem:
-      "Manually replying to every order update, booking confirmation or FAQ on WhatsApp doesn't scale as volume grows.",
+      "Running business communication on a personal WhatsApp number or the basic mobile app breaks down fast once message volume grows.",
+    problemDetail:
+      "Leads slip through the cracks, chat history lives on one employee's phone, and staff spend hours typing the same replies and payment reminders. Official WhatsApp automation gives your whole team a shared inbox and automated journeys tied to your backend systems.",
     useCases: [
-      "A business fielding high WhatsApp message volume manually today",
-      "A company that wants order/appointment confirmations sent automatically",
-      "A team that needs WhatsApp conversations logged against the right CRM record",
+      "High-intent lead follow-up: Businesses running Meta or Google ads who lose prospects when replies take hours instead of seconds.",
+      "E-commerce and retail brands: Stores that want automated order confirmations, shipping updates, COD verification, and abandoned cart recovery on WhatsApp.",
+      "Clinics, salons, and service providers: Teams booking appointments, sending automated reminders, and collecting feedback without manual phone calls.",
+      "B2B distributors and finance teams: Companies sending automated payment reminders, invoices, and dispatch alerts straight from their ERP.",
     ],
-    integrations: ["Zoho / Odoo / Dynamics 365 CRM", "WhatsApp Business API", "Order/booking systems", "Live agent handoff"],
+    integrations: [
+      "Meta WhatsApp Business API",
+      "Zoho CRM",
+      "Odoo",
+      "Shopify",
+      "WooCommerce",
+      "Razorpay & Stripe",
+      "Make & Zapier",
+    ],
     icon: "message-circle",
     metaTitle: "WhatsApp Automation | Business API & Chat Flows",
     metaDescription:
       "VectorWave sets up WhatsApp Business API automation for order updates, support flows, and CRM-connected customer conversations.",
+    toolsHeading: "What we set up",
     tools: [
       {
-        name: "WhatsApp Business API Setup",
-        desc: "Verified business accounts and messaging infrastructure configured end to end.",
+        name: "Official WhatsApp Business API onboarding",
+        desc: "Green-tick verification guidance, business profile setup, and compliant message template approvals.",
       },
       {
-        name: "Automated Chat Flows",
-        desc: "Order confirmations, appointment reminders, and FAQs handled without a human reply.",
+        name: "Automated lead capture and qualification",
+        desc: "Instant replies to ad clicks and website enquiries that ask qualifying questions, share brochures, and assign hot leads to sales reps.",
       },
       {
-        name: "CRM-Connected Messaging",
-        desc: "Conversations sync directly into Zoho, Odoo, or Dynamics so context is never lost.",
+        name: "Transactional alerts and reminders",
+        desc: "Automated order updates, delivery tracking, appointment reminders, and invoice notifications triggered directly by your CRM or ERP.",
       },
       {
-        name: "Broadcast & Campaigns",
-        desc: "Sends targeted updates and promotions to opted-in customer segments.",
+        name: "Interactive catalogues and payment links",
+        desc: "Guided product selection, quote requests, and instant Razorpay or Stripe payment collection inside the WhatsApp chat.",
       },
       {
-        name: "Support Handoff",
-        desc: "Routes complex conversations to a live agent with full chat history intact.",
+        name: "Shared multi-agent team inbox",
+        desc: "One central dashboard where multiple staff members can view chat history, add internal notes, and take over from automation seamlessly.",
       },
     ],
+    toolsNote: {
+      heading: "Already using Zoho, Odoo, or Shopify?",
+      text: "We connect WhatsApp directly to your existing stack so new leads create CRM records automatically, order statuses trigger messages without manual clicks, and full chat logs stay attached to each customer profile.",
+    },
+    implementationLabel: "How we implement it",
+    implementation: [
+      {
+        step: "Use-case and flow mapping",
+        detail: "We map out your customer journeys, qualification questions, and notification triggers, and draft your Meta message templates.",
+      },
+      {
+        step: "API setup and verification",
+        detail: "We configure your WhatsApp Business API account, connect your phone number, and submit templates for approval.",
+      },
+      {
+        step: "Bot logic and CRM integration",
+        detail: "We build the automated conversation flows, connect your CRM, e-commerce store, or ERP, and configure agent routing rules.",
+      },
+      {
+        step: "Testing, launch, and handover",
+        detail: "We test every trigger end to end, train your sales and support team on the shared inbox, and monitor delivery rates after launch.",
+      },
+    ],
+    ctaHeading: "Turn WhatsApp into a reliable sales and support channel",
+    ctaText:
+      "Tell us how your team handles WhatsApp enquiries today, and we'll show you what an automated setup would look like for your business.",
+    ctaLabel: "Book a free WhatsApp automation demo",
   },
 ];
 
